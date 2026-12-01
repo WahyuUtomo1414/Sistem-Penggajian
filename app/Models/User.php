@@ -8,10 +8,11 @@ use Filament\Panel;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
-#[Fillable(['name', 'email', 'password'])]
+#[Fillable(['name', 'email', 'password', 'employee_id', 'active'])]
 #[Hidden(['password', 'remember_token'])]
 class User extends Authenticatable implements FilamentUser
 {
@@ -28,7 +29,16 @@ class User extends Authenticatable implements FilamentUser
         return [
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
+            'active' => 'boolean',
         ];
+    }
+
+    /**
+     * @return BelongsTo<MsEmployee, $this>
+     */
+    public function employee(): BelongsTo
+    {
+        return $this->belongsTo(MsEmployee::class, 'employee_id');
     }
 
     public function canAccessPanel(Panel $panel): bool
@@ -37,6 +47,6 @@ class User extends Authenticatable implements FilamentUser
             return false;
         }
 
-        return (bool) ($this->getAttribute('active') ?? false);
+        return (bool) $this->active;
     }
 }

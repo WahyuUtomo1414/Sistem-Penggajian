@@ -1,6 +1,6 @@
 # Task 02 — Migration, Enum dan Model Domain
 
-Status: [ ] Belum dikerjakan. Dependensi: 01.
+Status: [~] Terimplementasi & termigrasi ke MySQL (verifikasi form/duplikasi lewat browser pada Task 04–05). Dependensi: 01.
 
 ## Tujuan
 
