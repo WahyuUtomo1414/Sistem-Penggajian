@@ -1,6 +1,6 @@
 # Tema Sidebar Filament
 
-Status: spesifikasi visual, belum diterapkan. Scope sesuai permintaan: **ambil tema sidebar Sanitra saja, login tetap bawaan Filament**.
+Status: terimplementasi (`resources/css/filament/dashboard/theme.css` melalui `viteTheme()`, `darkMode(false)` pada `DashboardPanelProvider`). Scope sesuai permintaan: **ambil tema sidebar Sanitra saja, login tetap bawaan Filament**.
 
 ## 1. Acuan yang dipilih
 

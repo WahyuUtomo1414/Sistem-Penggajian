@@ -1,0 +1,53 @@
+@import '../../../../vendor/filament/filament/resources/css/theme.css';
+
+@source '../../../../app/Filament/**/*';
+@source '../../../../resources/views/filament/**/*';
+
+/* Scoped Forest Green Sidebar Theme (login, topbar, buttons, tables, modals remain Filament default) */
+.fi-sidebar {
+    --payroll-sidebar-bg: #052e16;
+    --payroll-sidebar-accent: #f59e0b;
+    --payroll-sidebar-group: rgba(183, 196, 164, 0.78);
+    --payroll-sidebar-hover: rgba(255, 255, 255, 0.12);
+    background-color: var(--payroll-sidebar-bg);
+}
+
+.fi-sidebar .fi-sidebar-header,
+.fi-sidebar .fi-sidebar-nav,
+.fi-sidebar .fi-sidebar-footer {
+    background-color: var(--payroll-sidebar-bg);
+}
+
+.fi-sidebar .fi-sidebar-header .fi-logo,
+.fi-sidebar .fi-sidebar-header .fi-icon-btn,
+.fi-sidebar .fi-sidebar-item-label,
+.fi-sidebar .fi-sidebar-item-icon,
+.fi-sidebar .fi-sidebar-group-btn,
+.fi-sidebar .fi-sidebar-group-collapse-btn {
+    color: #ffffff;
+}
+
+.fi-sidebar .fi-sidebar-group-label {
+    color: var(--payroll-sidebar-group);
+}
+
+.fi-sidebar .fi-sidebar-item-btn,
+.fi-sidebar .fi-sidebar-group-btn {
+    border-radius: 0.75rem;
+}
+
+.fi-sidebar .fi-sidebar-item-btn:hover,
+.fi-sidebar .fi-sidebar-group-btn:hover,
+.fi-sidebar .fi-sidebar-item.fi-active > .fi-sidebar-item-btn {
+    background-color: var(--payroll-sidebar-hover);
+}
+
+.fi-sidebar .fi-sidebar-item.fi-active > .fi-sidebar-item-btn {
+    box-shadow: inset 3px 0 0 var(--payroll-sidebar-accent);
+    font-weight: 600;
+}
+
+.fi-sidebar .fi-sidebar-item.fi-active > .fi-sidebar-item-btn .fi-sidebar-item-label,
+.fi-sidebar .fi-sidebar-item.fi-active > .fi-sidebar-item-btn .fi-sidebar-item-icon {
+    color: #ffffff;
+}

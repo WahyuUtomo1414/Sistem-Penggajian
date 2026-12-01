@@ -1,6 +1,6 @@
 # Task 12 — Tema Sidebar
 
-Status: [ ] Belum dikerjakan. Dependensi: 11.
+Status: [~] Terimplementasi & build Vite sukses (verifikasi visual desktop/mobile pada Task 13). Dependensi: 11.
 
 ## Tujuan dan acuan
 

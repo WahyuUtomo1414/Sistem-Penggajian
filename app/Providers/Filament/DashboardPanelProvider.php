@@ -26,6 +26,8 @@ class DashboardPanelProvider extends PanelProvider
             ->default()
             ->id('dashboard')
             ->path('dashboard')
+            ->viteTheme('resources/css/filament/dashboard/theme.css')
+            ->darkMode(false)
             ->brandName(fn (): string => (string) config('app.name', 'Sistem Penggajian'))
             ->login()
             ->colors([
