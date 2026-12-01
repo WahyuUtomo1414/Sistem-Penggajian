@@ -1,6 +1,6 @@
 # Task 01 — Base Model dan Trait Audit
 
-Status: [ ] Belum dikerjakan. Dependensi: 00.
+Status: [~] Terimplementasi (menunggu verifikasi browser pada Task 04–05). Dependensi: 00.
 
 ## Tujuan
 
