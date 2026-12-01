@@ -68,4 +68,23 @@ class MoneyFormatter
 
         return (int) $parts[0];
     }
+
+    public static function fromWholeRupiahInt(int $amount): string
+    {
+        return "{$amount}.000000";
+    }
+
+    /**
+     * @param  iterable<int|string>  $amounts
+     */
+    public static function sumCanonical(iterable $amounts): string
+    {
+        $total = 0;
+
+        foreach ($amounts as $amount) {
+            $total += self::toWholeRupiahInt($amount);
+        }
+
+        return self::fromWholeRupiahInt($total);
+    }
 }

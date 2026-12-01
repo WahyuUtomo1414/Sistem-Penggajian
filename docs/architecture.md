@@ -192,7 +192,7 @@ Generate memilih roster yang memenuhi BR-04/05; approve membandingkan roster dan
 
 ## 7. Perhitungan dan PDF
 
-`PayrollCalculator` adalah fungsi murni: tidak query DB, tidak mengubah model. Input berasal dari snapshot, output komponen dan total. Hindari float; pilih aritmetika decimal atau integer Rupiah dengan batas nilai yang aman pada PHP sebelum implementasi. Pertahankan validasi seluruh nominal Rupiah bulat meskipun kolom decimal memiliki enam angka pecahan.
+`PayrollCalculator` adalah fungsi murni: tidak query DB, tidak mengubah model. Input berasal dari snapshot, output komponen dan total. Strategi aritmetika final: **integer 64-bit Rupiah bulat** tanpa `float`, dengan batas input `MoneyFormatter::MAX_RUPIAH = 999.999.999.999` per komponen (aman dari overflow hingga `PHP_INT_MAX` pada PHP 64-bit) dan hasil kanonis disimpan pada kolom `decimal(20,6)` dengan enam nol desimal. Validasi menolak nilai negatif dan pecahan.
 
 Controller PDF memeriksa session, active user, permission dan ownership; data diambil dari snapshot. Jangan menyediakan PDF lewat storage public. Rendering hanya memformat angka; formula tidak diulang di Blade.
 
