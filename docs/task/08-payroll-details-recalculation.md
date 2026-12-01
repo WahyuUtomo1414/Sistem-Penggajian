@@ -1,6 +1,6 @@
 # Task 08 — Komponen Detail dan Hitung Ulang Draft
 
-Status: [ ] Belum dikerjakan. Dependensi: 07.
+Status: [~] Terimplementasi (verifikasi browser menyeluruh setelah Task 09). Dependensi: 07.
 
 ## Tujuan dan acuan
 
