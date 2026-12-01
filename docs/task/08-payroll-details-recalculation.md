@@ -16,7 +16,6 @@ Finance dapat mengisi bonus/potongan tambahan dan menyegarkan snapshot draft sec
 | `app/Filament/Resources/TransPayrollHds/RelationManagers/DetailsRelationManager.php` | Modal Detail/Ubah Komponen |
 | `app/Filament/Resources/TransPayrollHds/Pages/ViewTransPayrollHd.php` | Hitung Ulang dan Ubah Catatan |
 | `app/Traits/NotifiesServiceErrors.php` | Pemetaan error modal bila diperlukan |
-| `tests/Feature/RecalculatePayrollTest.php` | Perubahan sumber/roster dan input yang dipertahankan |
 
 ## Langkah kerja
 

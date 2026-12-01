@@ -18,7 +18,6 @@ Melengkapi rekap Finance, dashboard sederhana per role dan penelusuran aktivitas
 | `app/Filament/Widgets/{AdminAttendanceOverview,FinancePayrollOverview,EmployeePayslipOverview}.php` | Widget per role |
 | `app/Filament/Pages/ActivityLog.php` dan view bila diperlukan | Pembaca log read-only dengan scope domain |
 | Service master/user/attendance/payroll terkait | Lengkapi event log yang belum tercatat, bukan menunda log inti sampai task ini |
-| `tests/Feature/PayrollReportingTest.php` | Filter, total dan izin widget/log |
 
 ## Langkah kerja
 

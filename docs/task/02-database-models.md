@@ -25,7 +25,6 @@ Menerjemahkan database.md menjadi schema yang dapat dimigrasikan, dengan relasi 
 | `app/Models/{MsPosition,MsEmployee,MsStatus,TransAttendance,TransPayrollHd,TransPayrollDt}.php` | Tabel eksplisit, cast dan relasi |
 | `app/Models/User.php` | employee(), active cast dan relasi akun |
 | `app/Enums/{RoleName,PayrollStatus,AutoCodePrefix}.php` | Nilai tetap, label dan metadata |
-| `tests/Feature/PayrollSchemaTest.php` | Constraint/relasi pada DB testing |
 
 Kurung kurawal pada path adalah singkatan beberapa file, bukan satu nama file literal.
 
@@ -46,7 +45,7 @@ Kurung kurawal pada path adalah singkatan beberapa file, bukan satu nama file li
 - [ ] Duplikasi employee/period, header period, dan detail header/employee ditolak DB.
 - [ ] FK dan relasi tidak orphan; soft delete tidak membebaskan unique key.
 - [ ] Nominal dan rekening tidak kehilangan presisi/nol awal.
-- [ ] Migration dan rollback diuji hanya pada DB testing disposable; status pelaksanaan pada DB lokal dilaporkan terpisah.
+- [ ] Schema ditinjau terhadap database.md dan status migration lokal dilaporkan; duplikasi serta relasi diperiksa lewat form/list setelah Resource tersedia. Browser tidak membuktikan rollback migration, sehingga aspek tersebut tidak boleh diklaim teruji.
 
 ## Di luar task
 
@@ -180,7 +179,7 @@ Alasan potongan ditaruh pada `other_deduction_notes`; catatan bonus pada `notes`
 
 Kode di atas adalah hasil yang diharapkan pada database demo bersih; tetap gunakan generator, bukan hardcode nomor transaksi. November paid disiapkan agar Karyawan bisa melihat slip final, Desember draft agar Finance bisa mencoba edit, hitung ulang dan pengesahan. Belum ada metadata approved/paid pada draft Desember.
 
-Untuk November, panggil generate → update komponen → approve → mark paid sebagai actor Finance. Gunakan waktu sistem untuk approved_at/paid_at dan tanggal pembayaran pada hari seed dijalankan, yang tidak mendahului pengesahan. Bulan penggajian boleh berbeda dari tanggal pembayaran. Jangan memalsukan tanggal approval ke November atau menggunakan pembayaran November jika approval baru dilakukan Desember. Dataset dua bulan ini dijalankan pada/sesudah 1 Desember 2026 atau memakai waktu terkontrol khusus environment testing.
+Untuk November, panggil generate → update komponen → approve → mark paid sebagai actor Finance. Gunakan waktu sistem untuk approved_at/paid_at dan tanggal pembayaran pada hari seed dijalankan, yang tidak mendahului pengesahan. Bulan penggajian boleh berbeda dari tanggal pembayaran. Jangan memalsukan tanggal approval ke November atau menggunakan pembayaran November jika approval baru dilakukan Desember. Dataset dua bulan ini dijalankan pada/sesudah 1 Desember 2026 pada lingkungan demo terpisah; jangan mengubah waktu sistem untuk memaksa skenario browser.
 
 Contoh perhitungan EMP0003:
 

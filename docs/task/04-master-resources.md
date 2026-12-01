@@ -18,7 +18,6 @@ Membuat pengelolaan jabatan, karyawan dan akun yang siap dipakai untuk payroll. 
 | `app/Services/Master/SavePositionService.php`, `SaveEmployeeService.php` | Save master dan generator kode dalam satu transaksi |
 | `app/Traits/NotifiesServiceErrors.php` | Error bisnis/validasi dari service ke UI |
 | `lang/id/validation.php` | Pesan dan nama atribut Indonesia |
-| `tests/Feature/MasterManagementTest.php` | Validasi dan izin pengelolaan master/akun |
 
 ## Langkah kerja
 

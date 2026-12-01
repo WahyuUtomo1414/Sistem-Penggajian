@@ -48,6 +48,10 @@ Sebelum dipakai: set debug off, HTTPS pada hosting, direktori storage/cache dapa
 
 Tidak membutuhkan queue worker atau scheduler khusus selama seluruh fitur versi pertama sinkron dan tanpa email. Jika nanti menambah proses latar belakang, perbarui kontrak audit actor dan prosedur operasional terlebih dahulu.
 
-## 6. Definisi selesai
+## 6. Kebijakan pengujian
+
+Pengujian hanya melalui browser sesuai keputusan pemilik. Jangan menambah/menjalankan unit test, feature test backend, PHPUnit, Pest atau `php artisan test`. Bandingkan hitungan dengan acuan manual lewat UI/PDF; verifikasi tiga role dengan sesi browser terpisah. Lihat [testing.md](testing.md). Dependency/test bawaan tidak perlu dihapus.
+
+## 7. Definisi selesai
 
 Seluruh FR/BR yang diterapkan memiliki hasil uji tercatat; nominal dan snapshot benar; izin dan PDF privat teruji; tidak ada hardcoded credential; sidebar sesuai scope; dokumentasi diperbarui menjadi status aktual. Jangan menandai tahap selesai hanya karena Resource sudah bisa dibuka atau migration berhasil.

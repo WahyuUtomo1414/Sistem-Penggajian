@@ -16,8 +16,6 @@ Membuat rekap absensi bulanan dan penguncian periode yang akan dipakai bersama o
 | `app/Services/Attendance/DeleteAttendanceService.php` | Soft delete jika belum approved/paid |
 | `app/Services/Attendance/RestoreAttendanceService.php` | Restore tanpa menabrak unique/lock |
 | `app/Filament/Resources/TransAttendances/` | Resource, Pages, Schemas dan Tables |
-| `tests/Feature/AttendanceManagementTest.php` | Validasi bulanan dan mutasi terkunci |
-| `tests/Feature/PeriodLockTest.php` | Uji lock dengan database target |
 
 ## Langkah kerja
 
@@ -36,7 +34,7 @@ Membuat rekap absensi bulanan dan penguncian periode yang akan dipakai bersama o
 - [ ] Jumlah hari salah dan perubahan pasangan existing ditolak server-side.
 - [ ] Rekap sumber approved/paid tidak dapat diubah/dihapus, termasuk request langsung.
 - [ ] Record soft-deleted dipulihkan, bukan disalin dengan unique key sama.
-- [ ] Lock pertama periode bekerja walau header payroll belum ada.
+- [ ] Setelah UI payroll tersedia, jalankan generate dan simpan absensi hampir bersamaan lewat dua sesi browser ketika header belum ada; catat hasil dan batas verifikasi timing.
 - [ ] Nomor PAY mengikuti bulan payroll, bukan bulan saat tombol diklik.
 
 Di luar task: pembuatan batch payroll dan perhitungan nominal gaji.

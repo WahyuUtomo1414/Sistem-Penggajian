@@ -12,7 +12,6 @@ Menyediakan satu sumber formula tanpa query DB atau dependensi Filament. Ikuti [
 | --- | --- |
 | `app/Support/PayrollCalculator.php` | Kalkulasi murni komponen/hasil |
 | `app/Support/MoneyFormatter.php` | Format Indonesia untuk UI/PDF, terpisah dari perhitungan |
-| `tests/Unit/PayrollCalculatorTest.php` | Hasil normal, nol, negatif dan batas nominal |
 | `docs/architecture.md` | Catat strategi aritmetika dan batas input final |
 
 ## Langkah kerja
@@ -26,9 +25,11 @@ Menyediakan satu sumber formula tanpa query DB atau dependensi Filament. Ikuti [
 
 ## Kriteria selesai
 
+Kalkulator tidak diuji dengan unit test. Setelah UI payroll pada task 07–08 tersedia, masukkan variasi komponen melalui browser, lalu bandingkan hasil layar/PDF dengan hitungan manual. Sebelum itu hanya tinjau kontrak/rumus kode; kriteria hasil hitungan tetap pending.
+
 - [ ] Contoh acuan menghasilkan kotor 3.400.000, potongan 150.000, bersih 3.250.000.
 - [ ] Net nol valid; net negatif dan nominal pecahan ditolak.
-- [ ] Kasus nol alpa/bonus/tunjangan dan batas nominal diuji.
+- [ ] Kasus nol alpa/bonus/tunjangan dan batas nominal diuji melalui form payroll setelah tersedia.
 - [ ] Tidak ada query database, mutasi model, atau cast float pada kalkulator.
 - [ ] Batas input yang menjamin tidak overflow terdokumentasi dan dipakai kembali di form/service.
 

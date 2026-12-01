@@ -16,7 +16,6 @@ Finance dapat memilih bulan dan menghasilkan satu header draft dengan seluruh de
 | `app/Filament/Resources/TransPayrollHds/Schemas/` | Form generate dan infolist batch |
 | `app/Filament/Resources/TransPayrollHds/Tables/` | Tabel ringkasan dan filter |
 | `app/Filament/Resources/TransPayrollHds/RelationManagers/DetailsRelationManager.php` | Tabel detail read-only awal |
-| `tests/Feature/GeneratePayrollTest.php` | Generate, snapshot, kelengkapan dan atomic rollback |
 
 ## Langkah kerja
 
@@ -34,7 +33,7 @@ Finance dapat memilih bulan dan menghasilkan satu header draft dengan seluruh de
 - [ ] Sepuluh karyawan eligible dengan rekap lengkap menghasilkan satu header dan sepuluh detail.
 - [ ] Absensi beda bulan tidak masuk; foreign key employee/attendance cocok.
 - [ ] Satu rekap kurang membuat seluruh generate gagal tanpa sisa header/detail.
-- [ ] Dua request periode sama menghasilkan satu batch; diuji dengan koneksi/request bersamaan pada MySQL.
+- [ ] Dua request periode sama menghasilkan satu batch; dicoba lewat dua sesi browser hampir bersamaan pada aplikasi dengan MySQL; catat batas timing.
 - [ ] Total header sama dengan detail dan seluruh audit actor benar.
 - [ ] Admin/Karyawan tidak dapat membuka atau menjalankan generate.
 

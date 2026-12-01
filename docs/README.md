@@ -30,6 +30,7 @@ Status: **rancangan untuk implementasi**, 1 Desember 2026. File-file ini belum m
 - Base model menyatukan audit dan soft delete; bukan tabel bernama basemodel.
 - Filament modular, service untuk business logic, Eloquent untuk relasi/cast, enum untuk nilai tetap.
 - Kustomisasi visual hanya sidebar; halaman login menggunakan bawaan Filament.
+- Pengujian melalui browser saja (manual/black-box atau otomatisasi browser); tanpa unit test/feature test backend.
 
 ## Sumber acuan dan prioritas
 

@@ -18,7 +18,6 @@ Karyawan dapat melihat/mengunduh slip sendiri yang paid, dan Finance dapat mence
 | `resources/views/pdf/partials/` | Header/footer bersama bila diperlukan |
 | `routes/web.php` | Route terautentikasi unduh/cetak |
 | `app/Policies/TransPayrollDtPolicy.php` | Ownership/status untuk akses pribadi dan global Finance |
-| `tests/Feature/PayslipAccessTest.php` | URL langsung, status, pemilik, soft delete |
 
 ## Langkah kerja
 

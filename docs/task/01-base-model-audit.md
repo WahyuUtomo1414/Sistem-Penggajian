@@ -20,7 +20,6 @@ Menyatukan audit/soft delete pada base model, serta kolom umum pada trait migrat
 | `app/Traits/AuditedBySoftDelete.php` | Pengisian actor, relasi dan accessor audit |
 | `app/Traits/MasterTableColumns.php` | active, FK audit, timestamps, softDeletes |
 | `app/Traits/TransactionTableColumns.php` | Audit dan status_id opsional via withStatus |
-| `tests/Feature/DomainAuditTest.php` | Pengujian audit pada model konkret/fixture testing |
 
 ## Langkah kerja
 
@@ -33,6 +32,8 @@ Menyatukan audit/soft delete pada base model, serta kolom umum pada trait migrat
 7. Child master menggabungkan parent casts; jangan memasang ulang audit/soft delete di semua child.
 
 ## Verifikasi dan kriteria selesai
+
+Task fondasi ini belum mempunyai UI sendiri. Verifikasi audit lewat create/edit/delete/restore Resource pada task 04–09 setelah tersedia; tinjauan kode/struktur file boleh dilakukan lebih dulu, tetapi bukan bukti pengujian perilaku. Jangan membuat unit test atau feature test backend.
 
 - [ ] Create/update mengisi actor yang benar.
 - [ ] Soft delete mengisi deleted_by; restore mengosongkannya.

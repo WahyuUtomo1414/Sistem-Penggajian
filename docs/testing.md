@@ -4,7 +4,9 @@ Status: skenario belum dijalankan. Tidak mengklaim fitur lulus sebelum implement
 
 ## 1. Strategi
 
-Gunakan pengujian manual/black-box untuk bahan skripsi dan uji otomatis terarah untuk hitungan, izin, transisi dan transaksi. Framework uji mengikuti repo dan keputusan implementasi; tidak mewarisi larangan PHPUnit proyek Sanitra karena ini proyek berbeda. UI dapat diuji lewat browser setelah aplikasi siap.
+Sesuai keputusan pemilik, **pengujian dilakukan lewat browser saja**: manual/black-box atau otomatisasi browser bila diperlukan. Jangan membuat atau menjalankan unit test, feature test backend, PHPUnit, Pest, atau `php artisan test`. Tidak perlu menghapus dependency/file test bawaan Laravel hanya untuk menerapkan keputusan ini.
+
+Hitungan diperiksa dengan membandingkan rincian di layar/PDF terhadap contoh manual. Izin diuji dengan sesi terpisah per role, URL langsung dan action aplikasi. Otomatisasi, jika dipakai, tetap menjalankan alur pengguna melalui browser; tidak menambah suite pengujian backend.
 
 Gunakan database testing terpisah dan data fiktif. Pastikan DB target sebelum menjalankan tes yang mengubah data. Uji locking final memakai MySQL target; hasil SQLite tidak membuktikan row lock MySQL benar.
 
@@ -50,7 +52,9 @@ Tambahkan kasus nol alpa, nol bonus, nol seluruh komponen, dan potongan sama den
 - Gagal simpan detail di tengah generate membatalkan header, detail, total dan log bisnis yang belum commit.
 - Dua mark-paid tidak menggandakan kejadian pembayaran atau mengubah metadata final.
 
-Gunakan dua koneksi/request nyata untuk pengujian konkurensi. Tes berurutan tidak membuktikan perlindungan race condition.
+Gunakan dua sesi browser terpisah yang mengirim aksi hampir bersamaan. Percobaan berurutan tidak membuktikan perlindungan race condition. Jika timing tidak dapat dibuat bertepatan, catat batas pengujian; jangan mengklaim lock sudah terbukti dari klik biasa.
+
+Rollback internal dan constraint database tidak seluruhnya dapat dibuktikan dari layar. Periksa gejala melalui daftar/detail setelah kegagalan yang wajar terjadi di UI, lalu catat aspek yang belum terverifikasi. Jangan membuat endpoint pemicu error, mengubah source production, atau menambah tes backend hanya untuk memaksa skenario.
 
 ## 5. Visual dan PDF
 

@@ -24,7 +24,7 @@ Kerjakan berurutan. Satu file task menjelaskan satu paket pekerjaan yang bisa di
 | [ ] | [13 — Penerimaan menyeluruh](13-acceptance-testing.md) | 00–12 | Bukti uji, perbaikan, kesiapan demo |
 | [ ] | [14 — Persiapan rilis](14-release-readiness.md) | 13 | Konfigurasi dan panduan operasional |
 
-Dependensi adalah urutan pengerjaan, bukan instruksi memakai beberapa agent. Menulis/menjalankan tes terarah dilakukan pada task terkait; task 13 menggabungkan hasil dan menguji alur lintas modul.
+Dependensi adalah urutan pengerjaan, bukan instruksi memakai beberapa agent. Pengujian tiap task dilakukan melalui browser ketika UI pendukung tersedia; task fondasi yang belum mempunyai UI diverifikasi secara bertahap setelah Resource tersedia. Task 13 menggabungkan hasil dan menguji alur lintas modul. Tidak membuat/menjalankan unit test atau feature test backend.
 
 ## Aturan penggunaan
 
@@ -32,7 +32,7 @@ Dependensi adalah urutan pengerjaan, bukan instruksi memakai beberapa agent. Men
 2. Baca AGENTS.md yang berlaku. Saat bootstrap mengubah instruksi, baca ulang sebelum melanjutkan.
 3. Jangan menganggap task ini izin menjalankan deployment, destructive reset database, atau mengisi data nyata. Pastikan target lingkungan dan lingkup pekerjaan aktif.
 4. Gunakan data fiktif dan database testing terpisah; jangan mencetak `.env`, password atau token.
-5. Selesaikan kriteria penerimaan dan catat hasil verifikasi. Jangan menandai task selesai hanya karena file sudah dibuat.
+5. Gunakan browser saja untuk pengujian; tidak menjalankan PHPUnit, Pest atau `php artisan test`. Selesaikan kriteria penerimaan dan catat hasil verifikasi. Jangan menandai task selesai hanya karena file sudah dibuat.
 6. Jika keputusan produk berubah, perbarui dokumen induk dan task terdampak sebelum implementasi.
 
 ## Format laporan setelah task

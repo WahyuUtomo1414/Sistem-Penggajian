@@ -17,7 +17,6 @@ Melengkapi Draft → Disahkan → Dibayar, pembukaan kembali sebelum paid, serta
 | `app/Services/Payroll/RestorePayrollService.php` | Pulihkan batch yang sama dan cek sumber |
 | `app/Filament/Resources/TransPayrollHds/Pages/ViewTransPayrollHd.php` | Action, konfirmasi dan modal |
 | `app/Filament/Resources/TransPayrollHds/Tables/TransPayrollHdsTable.php` | Badge, filter status/recycle bin draft |
-| `tests/Feature/PayrollLifecycleTest.php` | Transisi, locking, metadata dan restore |
 
 ## Langkah kerja
 

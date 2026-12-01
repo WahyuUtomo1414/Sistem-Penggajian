@@ -24,7 +24,6 @@ Menerapkan Admin, Finance dan Karyawan dengan akses sesuai matriks, serta data a
 | `database/seeders/DatabaseSeeder.php` | Urutan bootstrap, role, actor, status, demo opsional |
 | `config/permission.php`, konfigurasi Shield/activitylog bila dibutuhkan | Guard dan integrasi paket |
 | `database/migrations/` migration paket yang dipublikasikan | Tabel role/permission/activity log |
-| `tests/Feature/PayrollAuthorizationTest.php` | Izin actor dan ownership |
 
 ## Langkah kerja
 
@@ -40,7 +39,7 @@ Menerapkan Admin, Finance dan Karyawan dengan akses sesuai matriks, serta data a
 
 ## Verifikasi dan kriteria selesai
 
-- [ ] Izin matriks diuji lewat policy, bukan hanya menu.
+- [ ] Izin matriks diuji lewat browser dengan sesi tiap role, URL langsung dan action; bukan hanya visibilitas menu.
 - [ ] Admin tidak dapat mutasi payroll; Finance tidak dapat assign role.
 - [ ] Karyawan tidak dapat mengakses record milik orang lain.
 - [ ] Seeder dapat diulang tanpa duplikasi dan tanpa mengubah data final.
