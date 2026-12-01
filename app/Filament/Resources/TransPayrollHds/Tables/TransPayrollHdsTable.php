@@ -4,8 +4,12 @@ namespace App\Filament\Resources\TransPayrollHds\Tables;
 
 use App\Enums\PayrollStatus;
 use App\Models\TransPayrollHd;
+use App\Services\Payroll\RestorePayrollService;
 use App\Support\MoneyFormatter;
+use DomainException;
+use Filament\Actions\RestoreAction;
 use Filament\Actions\ViewAction;
+use Filament\Notifications\Notification;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Filters\TrashedFilter;
@@ -83,6 +87,32 @@ class TransPayrollHdsTable
             ])
             ->recordActions([
                 ViewAction::make()->label('Lihat'),
+                RestoreAction::make()
+                    ->label('Pulihkan')
+                    ->visible(fn (TransPayrollHd $record): bool => $record->trashed() && $record->isDraft() && (bool) auth()->user()?->can('restore', $record))
+                    ->using(function (TransPayrollHd $record): bool {
+                        try {
+                            $result = app(RestorePayrollService::class)->execute($record);
+
+                            if ($result['needs_recalculate']) {
+                                Notification::make()
+                                    ->warning()
+                                    ->title('Draft dipulihkan — perlu hitung ulang')
+                                    ->body('Data sumber berubah sejak draft dihapus. Jalankan Hitung Ulang sebelum mengesahkan.')
+                                    ->send();
+                            }
+
+                            return true;
+                        } catch (DomainException $exception) {
+                            Notification::make()
+                                ->danger()
+                                ->title('Gagal memulihkan draft')
+                                ->body($exception->getMessage())
+                                ->send();
+
+                            return false;
+                        }
+                    }),
             ]);
     }
 }

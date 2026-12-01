@@ -4,13 +4,21 @@ namespace App\Filament\Resources\TransPayrollHds\Pages;
 
 use App\Filament\Resources\TransPayrollHds\TransPayrollHdResource;
 use App\Models\TransPayrollHd;
+use App\Services\Payroll\ApprovePayrollService;
+use App\Services\Payroll\DeletePayrollService;
+use App\Services\Payroll\MarkPayrollPaidService;
 use App\Services\Payroll\RecalculatePayrollService;
+use App\Services\Payroll\RestorePayrollService;
+use App\Services\Payroll\ReturnPayrollToDraftService;
 use App\Services\Payroll\UpdatePayrollNotesService;
+use App\Support\MoneyFormatter;
 use DomainException;
 use Filament\Actions\Action;
+use Filament\Forms\Components\DatePicker;
 use Filament\Forms\Components\Textarea;
 use Filament\Notifications\Notification;
 use Filament\Resources\Pages\ViewRecord;
+use Illuminate\Validation\ValidationException;
 use Livewire\Attributes\On;
 
 class ViewTransPayrollHd extends ViewRecord
@@ -20,11 +28,18 @@ class ViewTransPayrollHd extends ViewRecord
     #[On('refreshPayrollHeader')]
     public function refreshPayrollHeader(): void
     {
+        $this->record = $this->record->fresh(['status', 'approvedBy', 'paidBy', 'createdBy', 'updatedBy', 'deletedBy']);
         $this->refreshFormData([
+            'status_id',
             'employee_count',
             'total_gross',
             'total_deduction',
             'total_net',
+            'approved_by',
+            'approved_at',
+            'paid_by',
+            'paid_at',
+            'payment_date',
             'notes',
         ]);
     }
@@ -54,7 +69,7 @@ class ViewTransPayrollHd extends ViewRecord
                     try {
                         $result = app(RecalculatePayrollService::class)->execute($record);
                         $this->record = $result['payroll'];
-                        $this->refreshFormData(['employee_count', 'total_gross', 'total_deduction', 'total_net']);
+                        $this->refreshPayrollHeader();
 
                         $summaryParts = ["Diperbarui: {$result['updated']} karyawan."];
 
@@ -104,7 +119,7 @@ class ViewTransPayrollHd extends ViewRecord
 
                     try {
                         $this->record = app(UpdatePayrollNotesService::class)->execute($record, $data['notes'] ?? null);
-                        $this->refreshFormData(['notes']);
+                        $this->refreshPayrollHeader();
 
                         Notification::make()
                             ->success()
@@ -114,6 +129,222 @@ class ViewTransPayrollHd extends ViewRecord
                         Notification::make()
                             ->danger()
                             ->title('Gagal memperbarui catatan')
+                            ->body($exception->getMessage())
+                            ->send();
+                    }
+                }),
+
+            Action::make('approve')
+                ->label('Sahkan Penggajian')
+                ->icon('heroicon-o-check-badge')
+                ->color('success')
+                ->requiresConfirmation()
+                ->modalHeading('Sahkan Batch Penggajian')
+                ->modalDescription(function (): string {
+                    /** @var TransPayrollHd $record */
+                    $record = $this->getRecord();
+                    $periodLabel = $record->period->translatedFormat('F Y');
+                    $net = MoneyFormatter::format($record->total_net);
+
+                    return "Penggajian {$periodLabel} untuk {$record->employee_count} karyawan dengan total gaji bersih {$net} akan disahkan. Setelah disahkan, rincian slip dan rekap absensi periode ini akan terkunci.";
+                })
+                ->visible(function (): bool {
+                    /** @var TransPayrollHd $record */
+                    $record = $this->getRecord();
+
+                    return ! $record->trashed()
+                        && $record->isDraft()
+                        && (bool) auth()->user()?->can('approve', $record);
+                })
+                ->action(function (): void {
+                    /** @var TransPayrollHd $record */
+                    $record = $this->getRecord();
+
+                    try {
+                        $this->record = app(ApprovePayrollService::class)->execute($record);
+                        $this->refreshPayrollHeader();
+
+                        Notification::make()
+                            ->success()
+                            ->title('Batch penggajian berhasil disahkan')
+                            ->body('Rincian slip dan rekap absensi periode ini kini terkunci.')
+                            ->send();
+                    } catch (DomainException $exception) {
+                        Notification::make()
+                            ->danger()
+                            ->title('Pengesahan ditolak')
+                            ->body($exception->getMessage())
+                            ->send();
+                    }
+                }),
+
+            Action::make('returnToDraft')
+                ->label('Kembalikan ke Draft')
+                ->icon('heroicon-o-arrow-uturn-left')
+                ->color('warning')
+                ->modalHeading('Kembalikan Penggajian ke Draft')
+                ->modalDescription('Metadata pengesahan akan dikosongkan dan rekap absensi periode ini akan terbuka kembali untuk koreksi.')
+                ->visible(function (): bool {
+                    /** @var TransPayrollHd $record */
+                    $record = $this->getRecord();
+
+                    return ! $record->trashed()
+                        && $record->isApproved()
+                        && (bool) auth()->user()?->can('returnToDraft', $record);
+                })
+                ->form([
+                    Textarea::make('reason')
+                        ->label('Alasan Pengembalian')
+                        ->required()
+                        ->rows(3)
+                        ->placeholder('Jelaskan alasan pengembalian batch ke status Draft'),
+                ])
+                ->action(function (array $data): void {
+                    /** @var TransPayrollHd $record */
+                    $record = $this->getRecord();
+
+                    try {
+                        $this->record = app(ReturnPayrollToDraftService::class)->execute($record, (string) ($data['reason'] ?? ''));
+                        $this->refreshPayrollHeader();
+
+                        Notification::make()
+                            ->success()
+                            ->title('Batch dikembalikan ke Draft')
+                            ->body('Alasan telah dicatat dan rekap absensi kembali dapat dikoreksi.')
+                            ->send();
+                    } catch (ValidationException $exception) {
+                        throw $exception;
+                    } catch (DomainException $exception) {
+                        Notification::make()
+                            ->danger()
+                            ->title('Gagal mengembalikan ke Draft')
+                            ->body($exception->getMessage())
+                            ->send();
+                    }
+                }),
+
+            Action::make('markPaid')
+                ->label('Tandai Dibayar')
+                ->icon('heroicon-o-currency-dollar')
+                ->color('success')
+                ->modalHeading('Tandai Seluruh Batch Dibayar')
+                ->modalDescription('Pastikan pembayaran seluruh karyawan dalam batch ini telah selesai dilakukan. Status Dibayar bersifat final dan slip akan tersedia bagi karyawan.')
+                ->visible(function (): bool {
+                    /** @var TransPayrollHd $record */
+                    $record = $this->getRecord();
+
+                    return ! $record->trashed()
+                        && $record->isApproved()
+                        && (bool) auth()->user()?->can('markPaid', $record);
+                })
+                ->form([
+                    DatePicker::make('payment_date')
+                        ->label('Tanggal Pembayaran Aktual')
+                        ->required()
+                        ->native(false)
+                        ->displayFormat('d/m/Y')
+                        ->default(fn (): string => now()->toDateString())
+                        ->maxDate(fn () => now()->endOfDay())
+                        ->helperText('Tidak boleh melewati hari ini dan tidak boleh sebelum tanggal pengesahan.'),
+                ])
+                ->action(function (array $data): void {
+                    /** @var TransPayrollHd $record */
+                    $record = $this->getRecord();
+
+                    try {
+                        $this->record = app(MarkPayrollPaidService::class)->execute($record, (string) ($data['payment_date'] ?? ''));
+                        $this->refreshPayrollHeader();
+
+                        Notification::make()
+                            ->success()
+                            ->title('Batch penggajian ditandai Dibayar')
+                            ->body('Slip gaji kini dapat diakses oleh masing-masing karyawan.')
+                            ->send();
+                    } catch (ValidationException $exception) {
+                        throw $exception;
+                    } catch (DomainException $exception) {
+                        Notification::make()
+                            ->danger()
+                            ->title('Gagal menandai Dibayar')
+                            ->body($exception->getMessage())
+                            ->send();
+                    }
+                }),
+
+            Action::make('deleteDraft')
+                ->label('Hapus Draft')
+                ->icon('heroicon-o-trash')
+                ->color('danger')
+                ->requiresConfirmation()
+                ->modalHeading('Hapus Batch Draft')
+                ->modalDescription('Header dan seluruh detail slip draft akan dipindahkan ke Data Terhapus dan masih dapat dipulihkan kembali.')
+                ->visible(function (): bool {
+                    /** @var TransPayrollHd $record */
+                    $record = $this->getRecord();
+
+                    return ! $record->trashed()
+                        && $record->isDraft()
+                        && (bool) auth()->user()?->can('delete', $record);
+                })
+                ->action(function (): void {
+                    /** @var TransPayrollHd $record */
+                    $record = $this->getRecord();
+
+                    try {
+                        app(DeletePayrollService::class)->execute($record);
+
+                        Notification::make()
+                            ->success()
+                            ->title('Batch draft berhasil dihapus')
+                            ->send();
+
+                        $this->redirect(static::getResource()::getUrl('index'));
+                    } catch (DomainException $exception) {
+                        Notification::make()
+                            ->danger()
+                            ->title('Gagal menghapus draft')
+                            ->body($exception->getMessage())
+                            ->send();
+                    }
+                }),
+
+            Action::make('restoreDraft')
+                ->label('Pulihkan Draft')
+                ->icon('heroicon-o-arrow-uturn-up')
+                ->color('success')
+                ->requiresConfirmation()
+                ->modalHeading('Pulihkan Batch Draft')
+                ->modalDescription('Header dan himpunan detail draft yang terhapus akan dipulihkan kembali.')
+                ->visible(function (): bool {
+                    /** @var TransPayrollHd $record */
+                    $record = $this->getRecord();
+
+                    return $record->trashed()
+                        && $record->isDraft()
+                        && (bool) auth()->user()?->can('restore', $record);
+                })
+                ->action(function (): void {
+                    /** @var TransPayrollHd $record */
+                    $record = $this->getRecord();
+
+                    try {
+                        $result = app(RestorePayrollService::class)->execute($record);
+                        $this->record = $result['payroll'];
+                        $this->refreshPayrollHeader();
+
+                        $body = $result['needs_recalculate']
+                            ? 'Data sumber telah berubah sejak dihapus. Jalankan Hitung Ulang sebelum mengesahkan.'
+                            : 'Batch draft dan rincian slip berhasil dipulihkan.';
+
+                        Notification::make()
+                            ->status($result['needs_recalculate'] ? 'warning' : 'success')
+                            ->title('Batch draft dipulihkan')
+                            ->body($body)
+                            ->send();
+                    } catch (DomainException $exception) {
+                        Notification::make()
+                            ->danger()
+                            ->title('Gagal memulihkan draft')
                             ->body($exception->getMessage())
                             ->send();
                     }

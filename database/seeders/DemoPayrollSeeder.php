@@ -7,7 +7,13 @@ use App\Models\MsEmployee;
 use App\Models\MsPosition;
 use App\Models\SysCodeSequence;
 use App\Models\TransAttendance;
+use App\Models\TransPayrollDt;
+use App\Models\TransPayrollHd;
 use App\Models\User;
+use App\Services\Payroll\ApprovePayrollService;
+use App\Services\Payroll\GeneratePayrollService;
+use App\Services\Payroll\MarkPayrollPaidService;
+use App\Services\Payroll\UpdatePayrollDetailService;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Auth;
 use RuntimeException;
@@ -29,6 +35,7 @@ class DemoPayrollSeeder extends Seeder
         $this->call(DemoUserSeeder::class);
 
         $this->seedAttendances();
+        $this->seedPayrollBatches();
     }
 
     protected function seedPositions(): void
@@ -196,6 +203,95 @@ class DemoPayrollSeeder extends Seeder
 
         if ($sequence->last_number < $minNumber) {
             $sequence->update(['last_number' => $minNumber]);
+        }
+    }
+
+    protected function seedPayrollBatches(): void
+    {
+        $finance = User::query()->where('email', 'bima@example.test')->first();
+
+        if ($finance === null) {
+            throw new RuntimeException('Akun Finance demo (bima@example.test) tidak ditemukan.');
+        }
+
+        Auth::setUser($finance);
+
+        $generateService = app(GeneratePayrollService::class);
+        $updateDetailService = app(UpdatePayrollDetailService::class);
+        $approveService = app(ApprovePayrollService::class);
+        $markPaidService = app(MarkPayrollPaidService::class);
+
+        // 1. November 2026 — paid
+        if (! TransPayrollHd::withTrashed()->whereDate('period', '2026-11-01')->exists()) {
+            $novHeader = $generateService->execute([
+                'period' => '2026-11-01',
+                'notes' => 'Batch penggajian demo November 2026',
+            ]);
+
+            $novAdjustments = [
+                'EMP0003' => [
+                    'bonus' => '100000',
+                    'other_deduction' => '50000',
+                    'other_deduction_notes' => 'Potongan koreksi administrasi demo',
+                    'notes' => 'Bonus kinerja demo',
+                ],
+                'EMP0007' => [
+                    'bonus' => '200000',
+                    'other_deduction' => '0',
+                    'other_deduction_notes' => null,
+                    'notes' => 'Bonus kinerja demo',
+                ],
+                'EMP0009' => [
+                    'bonus' => '0',
+                    'other_deduction' => '100000',
+                    'other_deduction_notes' => 'Potongan koreksi administrasi demo',
+                    'notes' => null,
+                ],
+            ];
+
+            foreach ($novAdjustments as $employeeCode => $adjustment) {
+                /** @var TransPayrollDt $detail */
+                $detail = $novHeader->details()->where('employee_code', $employeeCode)->firstOrFail();
+                $updateDetailService->execute($novHeader, $detail, $adjustment);
+            }
+
+            $novHeader = $approveService->execute($novHeader->refresh());
+            $markPaidService->execute($novHeader, now()->toDateString());
+        }
+
+        // 2. Desember 2026 — draft
+        if (! TransPayrollHd::withTrashed()->whereDate('period', '2026-12-01')->exists()) {
+            $decHeader = $generateService->execute([
+                'period' => '2026-12-01',
+                'notes' => 'Batch penggajian demo Desember 2026',
+            ]);
+
+            $decAdjustments = [
+                'EMP0003' => [
+                    'bonus' => '150000',
+                    'other_deduction' => '0',
+                    'other_deduction_notes' => null,
+                    'notes' => 'Bonus kinerja demo',
+                ],
+                'EMP0007' => [
+                    'bonus' => '100000',
+                    'other_deduction' => '0',
+                    'other_deduction_notes' => null,
+                    'notes' => 'Bonus kinerja demo',
+                ],
+                'EMP0008' => [
+                    'bonus' => '0',
+                    'other_deduction' => '25000',
+                    'other_deduction_notes' => 'Potongan koreksi administrasi demo',
+                    'notes' => null,
+                ],
+            ];
+
+            foreach ($decAdjustments as $employeeCode => $adjustment) {
+                /** @var TransPayrollDt $detail */
+                $detail = $decHeader->details()->where('employee_code', $employeeCode)->firstOrFail();
+                $updateDetailService->execute($decHeader, $detail, $adjustment);
+            }
         }
     }
 
