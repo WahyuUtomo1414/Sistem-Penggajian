@@ -1,6 +1,6 @@
 # Task 03 — Role, Policy dan Data Awal
 
-Status: [~] Terimplementasi & seeder idempotent lulus di MySQL (verifikasi akses 3 role lewat browser pada Task 04–05). Dependensi: 02.
+Status: [x] Selesai (seeder idempotent & verifikasi 3 role di browser lulus). Dependensi: 02.
 
 ## Tujuan
 

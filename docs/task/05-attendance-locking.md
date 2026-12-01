@@ -1,6 +1,6 @@
 # Task 05 — Sequence, Lock Periode dan Rekap Absensi
 
-Status: [ ] Belum dikerjakan. Dependensi: 04.
+Status: [x] Selesai (uji lock periode dengan payroll dan konkurensi lintas-sesi dilanjutkan setelah UI payroll Task 07–09 tersedia). Dependensi: 04.
 
 ## Tujuan dan acuan
 

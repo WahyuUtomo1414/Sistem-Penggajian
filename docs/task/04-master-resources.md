@@ -1,6 +1,6 @@
 # Task 04 — Resource Master dan Pengguna
 
-Status: [~] Terimplementasi (verifikasi browser bersama Task 05). Dependensi: 03.
+Status: [x] Selesai (verifikasi browser 3 role lulus). Dependensi: 03.
 
 ## Tujuan dan acuan
 

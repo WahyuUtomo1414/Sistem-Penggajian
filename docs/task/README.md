@@ -9,11 +9,11 @@ Kerjakan berurutan. Satu file task menjelaskan satu paket pekerjaan yang bisa di
 | Status | Task | Dependensi | Hasil utama |
 | --- | --- | --- | --- |
 | [x] | [00 — Setup dan panel](00-setup-panel.md) | — | Dependency kompatibel, login Filament standar |
-| [ ] | [01 — Base model dan audit](01-base-model-audit.md) | 00 | Pewarisan domain, trait audit dan migration |
-| [ ] | [02 — Schema dan model domain](02-database-models.md) | 01 | Migration, relasi, enum dan constraint |
-| [ ] | [03 — Role, policy dan seeder](03-permissions-seeding.md) | 02 | Tiga role, batas record, data awal |
-| [ ] | [04 — Master dan akun](04-master-resources.md) | 03 | Resource jabatan/karyawan/pengguna |
-| [ ] | [05 — Sequence, lock dan absensi](05-attendance-locking.md) | 04 | Rekap bulanan yang menjaga periode terkunci |
+| [x] | [01 — Base model dan audit](01-base-model-audit.md) | 00 | Pewarisan domain, trait audit dan migration |
+| [x] | [02 — Schema dan model domain](02-database-models.md) | 01 | Migration, relasi, enum dan constraint |
+| [x] | [03 — Role, policy dan seeder](03-permissions-seeding.md) | 02 | Tiga role, batas record, data awal |
+| [x] | [04 — Master dan akun](04-master-resources.md) | 03 | Resource jabatan/karyawan/pengguna |
+| [x] | [05 — Sequence, lock dan absensi](05-attendance-locking.md) | 04 | Rekap bulanan yang menjaga periode terkunci |
 | [ ] | [06 — Kalkulator gaji](06-payroll-calculator.md) | 02 | Hitungan murni tanpa float |
 | [ ] | [07 — Generate payroll](07-payroll-generation.md) | 05, 06 | Batch draft dan snapshot seluruh karyawan |
 | [ ] | [08 — Detail dan hitung ulang](08-payroll-details-recalculation.md) | 07 | Edit bonus/potongan dan sinkronisasi draft |
