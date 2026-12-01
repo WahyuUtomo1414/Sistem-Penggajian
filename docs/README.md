@@ -18,6 +18,7 @@ Status: **rancangan untuk implementasi**, 1 Desember 2026. File-file ini belum m
 | [seeding.md](seeding.md) | Urutan data awal dan data demonstrasi |
 | [testing.md](testing.md) | Skenario penerimaan, hitungan, izin, dan konkurensi |
 | [implementation.md](implementation.md) | Tahapan pengerjaan dan persiapan menjalankan aplikasi |
+| [task/README.md](task/README.md) | Task implementasi per file, dependensi, target file dan kriteria selesai |
 
 ## Keputusan inti
 
