@@ -1,6 +1,6 @@
 # Task 07 — Generate Batch Payroll
 
-Status: [ ] Belum dikerjakan. Dependensi: 05 dan 06.
+Status: [~] Terimplementasi (verifikasi browser menyeluruh setelah Task 09). Dependensi: 05 dan 06.
 
 ## Tujuan dan acuan
 
