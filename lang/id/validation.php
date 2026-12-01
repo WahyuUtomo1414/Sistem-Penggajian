@@ -1,0 +1,48 @@
+<?php
+
+return [
+    'required' => ':attribute wajib diisi.',
+    'email' => ':attribute harus berupa alamat email yang valid.',
+    'unique' => ':attribute sudah digunakan.',
+    'integer' => ':attribute harus berupa bilangan bulat.',
+    'numeric' => ':attribute harus berupa angka.',
+    'min' => [
+        'numeric' => ':attribute minimal bernilai :min.',
+        'string' => ':attribute minimal terdiri dari :min karakter.',
+    ],
+    'max' => [
+        'numeric' => ':attribute maksimal bernilai :max.',
+        'string' => ':attribute maksimal terdiri dari :max karakter.',
+    ],
+    'date' => ':attribute harus berupa tanggal yang valid.',
+    'after_or_equal' => ':attribute tidak boleh sebelum :date.',
+
+    'attributes' => [
+        'code' => 'Kode',
+        'name' => 'Nama',
+        'basic_salary' => 'Gaji Pokok',
+        'position_allowance' => 'Tunjangan Jabatan',
+        'absence_deduction_per_day' => 'Potongan Alpa per Hari',
+        'description' => 'Keterangan',
+        'position_id' => 'Jabatan',
+        'joined_at' => 'Tanggal Masuk',
+        'resigned_at' => 'Tanggal Keluar',
+        'email' => 'Alamat Email',
+        'phone' => 'Telepon',
+        'address' => 'Alamat',
+        'bank_name' => 'Nama Bank',
+        'bank_account_number' => 'Nomor Rekening',
+        'bank_account_name' => 'Nama Pemilik Rekening',
+        'password' => 'Kata Sandi',
+        'role' => 'Peran',
+        'employee_id' => 'Karyawan',
+        'active' => 'Status Aktif',
+        'period' => 'Periode',
+        'working_days' => 'Hari Kerja',
+        'present_days' => 'Hadir',
+        'permission_days' => 'Izin',
+        'sick_days' => 'Sakit',
+        'absent_days' => 'Alpa',
+        'notes' => 'Catatan',
+    ],
+];
