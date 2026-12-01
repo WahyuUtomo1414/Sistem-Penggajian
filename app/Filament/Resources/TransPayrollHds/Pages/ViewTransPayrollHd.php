@@ -349,6 +349,27 @@ class ViewTransPayrollHd extends ViewRecord
                             ->send();
                     }
                 }),
+
+            Action::make('printRecap')
+                ->label('Cetak Rekap')
+                ->icon('heroicon-o-printer')
+                ->color('gray')
+                ->visible(function (): bool {
+                    /** @var TransPayrollHd $record */
+                    $record = $this->getRecord();
+
+                    return ! $record->trashed() && (bool) auth()->user()?->can('Access:PayrollReport');
+                })
+                ->url(function (): string {
+                    /** @var TransPayrollHd $record */
+                    $record = $this->getRecord();
+
+                    return route('payroll.report.pdf', [
+                        'period' => $record->period->toDateString(),
+                        'status' => $record->statusEnum()?->value ?? 'all',
+                    ]);
+                })
+                ->openUrlInNewTab(),
         ];
     }
 }
