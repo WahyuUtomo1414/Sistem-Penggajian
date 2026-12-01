@@ -4,9 +4,17 @@ Status: rencana; tahap saat ini menghasilkan dokumentasi saja. Lihat [README.md]
 
 ## 1. Inventaris awal
 
-Repo berisi kerangka Laravel dan migration bawaan. Filament, domain payroll, role/permission, activity log, PDF, base model dan trait belum dianggap terpasang hanya karena disebut pada dokumen ini. Periksa composer.json/composer.lock serta kode ketika mulai implementasi.
-
-AGENTS.md repo meminta bootstrap Laravel Boost sebelum perubahan aplikasi. Baca ulang aturan tersebut pada awal implementasi, lakukan setup yang diperlukan pada tahap kode, dan baca ulang AGENTS.md jika diperbarui oleh installer. Tidak perlu memasang paket hanya untuk menulis dokumentasi ini.
+Status aktual (Task 00 selesai):
+- Runtime lokal: PHP 8.4.16 (`/opt/homebrew/opt/php@8.4/bin/php`), Composer 2.9.3, MySQL 9.5.0 (`sistem_penggajian`).
+- Paket terpasang (verifikasi `composer.lock`):
+  - `laravel/framework` `v13.44.1`
+  - `filament/filament` `v5.12.3` (`livewire/livewire` `v4.4.10`)
+  - `spatie/laravel-permission` `v8.5.2`
+  - `spatie/laravel-activitylog` `v5.1.6`
+  - `barryvdh/laravel-dompdf` `v3.1.2`
+  - `laravel/boost` `v2.11.1` (dev)
+- Panel Filament `dashboard` (`/dashboard`) menggunakan login standar bawaan Filament, locale `id`, timezone `Asia/Jakarta`, tanpa registrasi publik.
+- Jalankan aplikasi lokal: `/opt/homebrew/opt/php@8.4/bin/php artisan serve --port=8000` lalu buka `http://127.0.0.1:8000/dashboard`.
 
 ## 2. Urutan pekerjaan
 

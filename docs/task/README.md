@@ -8,7 +8,7 @@ Kerjakan berurutan. Satu file task menjelaskan satu paket pekerjaan yang bisa di
 
 | Status | Task | Dependensi | Hasil utama |
 | --- | --- | --- | --- |
-| [ ] | [00 — Setup dan panel](00-setup-panel.md) | — | Dependency kompatibel, login Filament standar |
+| [x] | [00 — Setup dan panel](00-setup-panel.md) | — | Dependency kompatibel, login Filament standar |
 | [ ] | [01 — Base model dan audit](01-base-model-audit.md) | 00 | Pewarisan domain, trait audit dan migration |
 | [ ] | [02 — Schema dan model domain](02-database-models.md) | 01 | Migration, relasi, enum dan constraint |
 | [ ] | [03 — Role, policy dan seeder](03-permissions-seeding.md) | 02 | Tiga role, batas record, data awal |

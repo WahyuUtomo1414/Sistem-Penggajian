@@ -1,6 +1,6 @@
 # Task 00 — Setup Dependency dan Panel
 
-Status: [ ] Belum dikerjakan. Dependensi: tidak ada.
+Status: [x] Selesai (verifikasi browser lulus). Dependensi: tidak ada.
 
 ## Tujuan
 
@@ -35,11 +35,11 @@ Menyiapkan fondasi aplikasi dan satu panel Filament dengan login bawaan, tanpa m
 
 ## Verifikasi dan kriteria selesai
 
-- [ ] Dependency resolve dan aplikasi bisa boot pada lingkungan development.
-- [ ] Panel serta halaman login standar tampil, asset tidak error.
-- [ ] Tidak ada kredensial atau file `.env` yang masuk commit.
-- [ ] Versi aktual dan prosedur lokal dicatat; akses panel tidak terbuka untuk pengunjung anonim.
-- [ ] Tidak ada migration domain atau data nyata yang diubah tanpa konteks implementasi yang jelas.
+- [x] Dependency resolve dan aplikasi bisa boot pada lingkungan development.
+- [x] Panel serta halaman login standar tampil, asset tidak error.
+- [x] Tidak ada kredensial atau file `.env` yang masuk commit.
+- [x] Versi aktual dan prosedur lokal dicatat; akses panel tidak terbuka untuk pengunjung anonim.
+- [x] Tidak ada migration domain atau data nyata yang diubah tanpa konteks implementasi yang jelas.
 
 ## Di luar task
 
