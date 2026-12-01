@@ -7,6 +7,7 @@ use App\Models\TransPayrollHd;
 use App\Services\Payroll\UpdatePayrollDetailService;
 use App\Support\MoneyFormatter;
 use DomainException;
+use Filament\Actions\Action;
 use Filament\Actions\EditAction;
 use Filament\Actions\ViewAction;
 use Filament\Forms\Components\Placeholder;
@@ -195,6 +196,13 @@ class DetailsRelationManager extends RelationManager
                         }
                     })
                     ->successNotificationTitle('Komponen slip gaji berhasil diperbarui.'),
+                Action::make('downloadPdf')
+                    ->label('Unduh Slip')
+                    ->icon('heroicon-o-arrow-down-tray')
+                    ->color('success')
+                    ->visible(fn (TransPayrollDt $record): bool => (bool) auth()->user()?->can('download', $record))
+                    ->url(fn (TransPayrollDt $record): string => route('payroll.payslip.pdf', $record))
+                    ->openUrlInNewTab(),
             ]);
     }
 }
