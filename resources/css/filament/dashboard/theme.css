@@ -11,6 +11,7 @@
 @media (min-width: 1024px) {
     .fi-topbar-start {
         width: var(--sidebar-width, 20rem);
+        margin-inline-start: -1.5rem;
         justify-content: center;
     }
 
