@@ -50,3 +50,33 @@ Seluruh perbaikan di atas telah diuji ulang lewat browser dan berstatus **Lulus*
 
 - **Konkurensi dua sesi bersamaan (race condition)**: Mekanisme lock periode (`PayrollPeriodLockService` via `lockForUpdate()` pada `sys_code_sequence`) dan constraint unique MySQL telah diterapkan di seluruh service, namun simulasi klik serentak pada milidetik yang sama oleh dua sesi browser paralel belum dieksekusi dalam sesi otomatis tunggal ini.
 - **Klaim efisiensi waktu / kepuasan pengguna**: Tidak diklaim karena belum dilakukan pengukuran lapangan terhadap responden.
+
+
+---
+
+## 5. Hasil Pengujian Ulang Browser — Commit `6b15998` (2 Desember 2026)
+
+Pengujian ulang dilakukan pada `http://127.0.0.1:8099/dashboard` (PHP `8.4.16`, Laravel `13.44.1`, Filament `5.12.3`, MySQL `9.5.0`) mencakup branding **PT Bintang Mandiri Cendrawasih**, perbaikan `45c5b8b` (BUG-01/02/03), redirect guest PDF, serta skenario checklist yang sebelumnya belum tercakup.
+
+| ID / Variasi | Role | Langkah & Input | Hasil Aktual | Status |
+| --- | --- | --- | --- | --- |
+| Branding & Guest PDF | Anonim / Finance | Buka `/dashboard/payslips/1/pdf` tanpa login; cek `/dashboard/login`, favicon, dan sidebar `/dashboard` | Guest dialihkan ke `/dashboard/login` (HTTP 200, tanpa 500); favicon `bmc-favicon.png` (200); login menampilkan logo BMC + `PT Bintang Mandiri Cendrawasih` + tombol merah; dashboard menampilkan logo saja di header dan sidebar `#18181b` + aksen `#ef4444`; 0 console error | Lulus |
+| T-01 (gagal & nonaktif) | Anonim / Admin | Login password salah (`WrongPassword999!`); nonaktifkan `joko@example.test` lalu coba login | Keduanya ditolak pada `/dashboard/login` (`Kredensial yang diberikan tidak dapat ditemukan.`); akun `joko@example.test` diaktifkan kembali | Lulus |
+| T-02 | Admin | Buat user `Karyawan` tanpa `Karyawan Terkait`; buat user email duplikat `citra@example.test` | Ditolak (`karyawan Terkait wajib diisi.` dan `Alamat Email sudah digunakan oleh akun lain.`) | Lulus |
+| T-03 / BUG-01 | Admin | Input `Gaji Pokok`: `1.000`, `1.500`, `1,500`, `-50000`, `1000.5`, `1e5`; lalu valid `1500000` & `0` | Seluruh input ambigu/negatif/pecahan/eksponen ditolak; input valid tersimpan (`JOB0004`) sebagai `Rp1.500.000` & `Rp0` | Lulus |
+| T-06 | Finance | Generate batch periode `Januari 2027` (rekap belum ada) | Ditolak atomik (`Rekap absensi Januari 2027 belum tersedia untuk: EMP0001..EMP0010`); daftar batch tetap 2 | Lulus |
+| T-08 | Finance | Generate ulang periode `Desember 2026` (sudah ada batch) | Ditolak (`Batch penggajian untuk periode ini sudah tersedia.`) | Lulus |
+| T-10 | Admin + Finance | Ubah absensi `EMP0003` Des (`Hadir 21, Alpa 2`) → cek draft → coba `Sahkan` → `Hitung Ulang` → kembalikan absensi & `Hitung Ulang` | Snapshot draft tidak berubah otomatis (`Rp2.860.000`); `Sahkan` ditolak (`Data sumber berubah...`); `Hitung Ulang` memperbarui ke `Rp2.820.000` (bonus `Rp150.000` terjaga, total batch `Rp29.785.000`); setelah revert kembali `Rp2.860.000` / `Rp29.825.000` | Lulus |
+| T-12 (alasan kosong) | Finance | `Kembalikan ke Draft` dengan `Alasan Pengembalian` kosong | Ditolak validasi `required`, modal tetap terbuka | Lulus |
+| T-13 (tanggal masa depan) | Finance | `Tandai Dibayar` dengan tanggal masa depan `2026-12-03` | Datepicker menonaktifkan tanggal masa depan & submit ditolak validasi | Lulus |
+| T-16 (approved) | Karyawan | Saat Des 2026 berstatus `Disahkan`, buka `/dashboard/my-payslips` & `/dashboard/payslips/13/pdf` | Hanya Nov 2026 (`paid`) yang tampil; PDF Des 2026 dibalas HTTP `403` | Lulus |
+| T-17 | Admin + Karyawan | Ubah `JOB0003` `Gaji Pokok` `2500000` → `2600000`, cek slip `paid` Nov `EMP0003`, lalu kembalikan ke `2500000` | Detail slip Nov `EMP0003` tetap menampilkan snapshot `Gaji Pokok Rp2.500.000` & `Gaji Bersih Rp2.720.000` | Lulus |
+| T-18 (generate saat trashed) | Finance | Hapus draft Des 2026 → coba generate Des 2026 → pulihkan dari `Draft Terhapus` | Generate ditolak dengan arahan memulihkan dari `Data Terhapus`; `Pulihkan` mengembalikan 10 detail (`Rp29.825.000`) | Lulus |
+| T-19 / BUG-03 | Admin | Hapus `JOB0004` → pulihkan → hapus lagi; cek `JOB0001` terpakai; cek `Riwayat Aktivitas` | `JOB0001` tanpa tombol `Hapus`; event `Data master dihapus (soft delete)` & `Data master dipulihkan` untuk `JOB0004` tercatat dengan actor `Alya Pratama` | Lulus |
+| T-20 (filter Disahkan) | Finance | Filter `Laporan Penggajian` Des 2026 + status `Disahkan` | Menampilkan judul `Disahkan (Belum Dicatat Dibayar)` dengan total `Rp29.825.000` | Lulus |
+| T-21 (ubah peran Admin terakhir) | Admin | Ubah peran `alya@example.test` menjadi `Finance` | Ditolak (`Tidak dapat menonaktifkan atau mengubah peran Admin aktif terakhir.`) | Lulus |
+
+### Sisa Batas Pengujian yang Belum Dieksekusi
+- **T-07 (karyawan masa kerja parsial)**: belum diuji dengan fixture karyawan masuk/keluar tengah bulan agar dataset acuan 10 karyawan tetap bersih.
+- **T-13 (tandai dibayar tanggal valid via UI)**: belum dieksekusi pada periode terpisah di luar dataset November/Desember (Desember dipertahankan tetap `Draft` untuk demo).
+- **Konkurensi dua sesi serentak (race condition)** dan **rerun CLI seeder (BUG-02)**: belum dijalankan dalam sesi browser tunggal ini.

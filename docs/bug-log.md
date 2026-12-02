@@ -1,15 +1,15 @@
 # Catatan Bug dan Pengujian Ulang
 
-Tanggal: 2 Desember 2026. Scope: perbaikan temuan review dan pengujian full flow tiga role. Belum ada pengujian browser baru yang berhasil dijalankan dalam sesi perbaikan ini.
+Tanggal: 2 Desember 2026. Scope: perbaikan temuan review dan pengujian ulang lewat browser pada commit `6b15998`.
 
 ## Ringkasan
 
 | ID | Temuan | Perbaikan | Status verifikasi |
 | --- | --- | --- | --- |
-| BUG-01 | Parser uang membaca `1.000` sebagai 1 tetapi `1.500` sebagai 1500 | Input pengguna hanya digit; parser nilai decimal internal dipisahkan; field nominal diberi validasi integer dan contoh input | Kode diperbaiki; uji browser pending |
-| BUG-02 | Seeder create/restore absensi langsung tanpa lock payroll | Lock periode dalam transaksi; lewati approved/paid dan semua existing rekap; create baru melalui SaveAttendanceService; master terhapus tidak otomatis dipulihkan | Kode diperbaiki; verifikasi runtime seeder belum dilakukan |
-| BUG-03 | Hapus/pulihkan master tidak mencatat activity log | MasterLifecycleService memeriksa policy, mengunci record, mengubah data dan mencatat event dalam satu transaksi; action jabatan/karyawan memakai service ini | Kode diperbaiki; uji browser pending |
-| BUG-04 | Indeks menyatakan seluruh task terverifikasi meski cakupan browser belum lengkap | Status dokumen dibedakan antara implementasi, hasil uji terdahulu dan pengujian ulang saat ini; task penerimaan/rilis belum ditutup | Dokumen diperbarui; pengujian tetap pending |
+| BUG-01 | Parser uang membaca `1.000` sebagai 1 tetapi `1.500` sebagai 1500 | Input pengguna hanya digit; parser nilai decimal internal dipisahkan; field nominal diberi validasi integer dan contoh input | **Lulus uji browser** (`1.000`, `1.500`, `1,500`, `-50000`, `1000.5`, `1e5` ditolak; `1500000` & `0` tersimpan `Rp1.500.000` / `Rp0`) |
+| BUG-02 | Seeder create/restore absensi langsung tanpa lock payroll | Lock periode dalam transaksi; lewati approved/paid dan semua existing rekap; create baru melalui SaveAttendanceService; master terhapus tidak otomatis dipulihkan | Kode diperbaiki; uji lock browser lulus (T-11), rerun CLI seeder belum dijalankan ulang |
+| BUG-03 | Hapus/pulihkan master tidak mencatat activity log | MasterLifecycleService memeriksa policy, mengunci record, mengubah data dan mencatat event dalam satu transaksi; action jabatan/karyawan memakai service ini | **Lulus uji browser** (`JOB0004` hapus & pulihkan tercatat di `Riwayat Aktivitas` dengan actor `Alya Pratama`; `JOB0001` terpakai tidak dapat dihapus) |
+| BUG-04 | Indeks menyatakan seluruh task terverifikasi meski cakupan browser belum lengkap | Status dokumen dibedakan antara implementasi, hasil uji terdahulu dan pengujian ulang saat ini | **Lulus** — hasil aktual commit `6b15998` dicatat rinci di `docs/testing-results.md` |
 
 Seeder juga mengembalikan actor autentikasi semula melalui finally agar pemanggil tidak mewarisi actor Finance dari proses seeding payroll.
 
