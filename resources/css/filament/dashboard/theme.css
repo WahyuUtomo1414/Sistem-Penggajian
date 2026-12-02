@@ -4,6 +4,23 @@
 @source '../../../../resources/views/filament/**/*';
 
 /* Clean White Sidebar + BMC Red Active/Hover Theme (Light Mode Only) */
+.fi-topbar {
+    min-height: 4.5rem;
+}
+
+@media (min-width: 1024px) {
+    .fi-topbar-start {
+        width: var(--sidebar-width, 20rem);
+        justify-content: center;
+    }
+
+    .fi-topbar-start > a {
+        width: 100%;
+        display: flex;
+        justify-content: center;
+    }
+}
+
 .fi-sidebar,
 .fi-sidebar .fi-sidebar-header,
 .fi-sidebar .fi-sidebar-nav,
