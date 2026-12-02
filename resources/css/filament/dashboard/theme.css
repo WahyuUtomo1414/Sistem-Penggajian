@@ -3,50 +3,64 @@
 @source '../../../../app/Filament/**/*';
 @source '../../../../resources/views/filament/**/*';
 
-/* Scoped Charcoal + BMC Red Sidebar Theme (harmonizes with PT Bintang Mandiri Cendrawasih logo; login/topbar/tables remain Filament default) */
-.fi-sidebar {
-    --payroll-sidebar-bg: #18181b;
-    --payroll-sidebar-accent: #ef4444;
-    --payroll-sidebar-group: rgba(212, 212, 216, 0.72);
-    --payroll-sidebar-hover: rgba(255, 255, 255, 0.10);
-    background-color: var(--payroll-sidebar-bg);
-}
-
+/* Clean White Sidebar + BMC Red Active/Hover Theme (Light Mode Only) */
+.fi-sidebar,
 .fi-sidebar .fi-sidebar-header,
 .fi-sidebar .fi-sidebar-nav,
 .fi-sidebar .fi-sidebar-footer {
-    background-color: var(--payroll-sidebar-bg);
+    background-color: #ffffff;
 }
 
-.fi-sidebar .fi-sidebar-header .fi-icon-btn,
-.fi-sidebar .fi-sidebar-item-label,
-.fi-sidebar .fi-sidebar-item-icon,
-.fi-sidebar .fi-sidebar-group-btn,
-.fi-sidebar .fi-sidebar-group-collapse-btn {
-    color: #ffffff;
+.fi-sidebar {
+    border-right: 1px solid #e5e7eb;
+}
+
+.fi-sidebar .fi-sidebar-item-label {
+    color: #374151;
+    font-weight: 500;
+}
+
+.fi-sidebar .fi-sidebar-item-icon {
+    color: #6b7280;
 }
 
 .fi-sidebar .fi-sidebar-group-label {
-    color: var(--payroll-sidebar-group);
+    color: #9ca3af;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.fi-sidebar .fi-sidebar-group-collapse-btn {
+    color: #9ca3af;
 }
 
 .fi-sidebar .fi-sidebar-item-btn,
 .fi-sidebar .fi-sidebar-group-btn {
-    border-radius: 0.75rem;
+    border-radius: 0.625rem;
+    transition: background-color 150ms ease, color 150ms ease;
 }
 
-.fi-sidebar .fi-sidebar-item-btn:hover,
-.fi-sidebar .fi-sidebar-group-btn:hover,
-.fi-sidebar .fi-sidebar-item.fi-active > .fi-sidebar-item-btn {
-    background-color: var(--payroll-sidebar-hover);
+/* Hover state (inactive items) */
+.fi-sidebar .fi-sidebar-item:not(.fi-active) > .fi-sidebar-item-btn:hover {
+    background-color: #fef2f2;
 }
 
-.fi-sidebar .fi-sidebar-item.fi-active > .fi-sidebar-item-btn {
-    box-shadow: inset 3px 0 0 var(--payroll-sidebar-accent);
-    font-weight: 600;
+.fi-sidebar .fi-sidebar-item:not(.fi-active) > .fi-sidebar-item-btn:hover .fi-sidebar-item-label,
+.fi-sidebar .fi-sidebar-item:not(.fi-active) > .fi-sidebar-item-btn:hover .fi-sidebar-item-icon {
+    color: #dc2626;
+}
+
+/* Active item state — solid BMC Red */
+.fi-sidebar .fi-sidebar-item.fi-active > .fi-sidebar-item-btn,
+.fi-sidebar .fi-sidebar-item.fi-active > .fi-sidebar-item-btn:hover {
+    background-color: #dc2626;
+    box-shadow: 0 1px 2px rgba(220, 38, 38, 0.25);
 }
 
 .fi-sidebar .fi-sidebar-item.fi-active > .fi-sidebar-item-btn .fi-sidebar-item-label,
 .fi-sidebar .fi-sidebar-item.fi-active > .fi-sidebar-item-btn .fi-sidebar-item-icon {
     color: #ffffff;
+    font-weight: 600;
 }

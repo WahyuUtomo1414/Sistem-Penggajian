@@ -8,16 +8,16 @@ Tema diselaraskan dengan logo merah **PT Bintang Mandiri Cendrawasih (BMC)** aga
 
 | Elemen | Nilai |
 | --- | --- |
-| Latar sidebar/header/nav/footer | `#18181b` (Charcoal Gelap) |
-| Teks/ikon menu | `#ffffff` |
-| Label grup | `rgba(212, 212, 216, 0.72)` |
-| Hover dan item aktif | `rgba(255, 255, 255, 0.10)` |
-| Penanda item aktif | Strip kiri merah BMC `#ef4444`, 3px |
-| Primary Filament | `Color::Red` |
-| Halaman Login | Logo BMC + nama `PT Bintang Mandiri Cendrawasih` |
-| Dashboard (Sidebar Header) | Logo BMC saja (dalam kontainer putih membulat) |
+| Latar sidebar/header/nav/footer | `#ffffff` (Putih bersih, border kanan `#e5e7eb`) |
+| Teks/ikon menu default | Teks `#374151`, ikon `#6b7280` |
+| Label grup | `#9ca3af` |
+| Hover item menu | Latar `#fef2f2`, teks & ikon `#dc2626` |
+| Item menu aktif | Latar merah BMC `#dc2626`, teks & ikon `#ffffff` |
+| Primary Filament | `Color::Red` (Light mode only, `darkMode(false)`) |
+| Halaman Login | Logo BMC + nama `PT Bintang Mandiri Cendrawasih` di bawahnya |
+| Dashboard (Header Logo) | Logo BMC + nama `PT Bintang Mandiri Cendrawasih` di bawahnya |
 | Favicon | Logo BMC saja (`public/images/bmc-favicon.png`) |
-| Radius tombol menu | `0.75rem` |
+| Radius tombol menu | `0.625rem` |
 
 ## 2. Batas kustomisasi
 
