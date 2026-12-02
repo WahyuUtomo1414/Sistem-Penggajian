@@ -22,12 +22,18 @@ use Filament\Support\Exceptions\Halt;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Validation\ValidationException;
 
 class DetailsRelationManager extends RelationManager
 {
     protected static string $relationship = 'details';
 
     protected static ?string $title = 'Rincian Slip Gaji Karyawan';
+
+    public function isReadOnly(): bool
+    {
+        return false;
+    }
 
     public function infolist(Schema $schema): Schema
     {
@@ -185,6 +191,16 @@ class DetailsRelationManager extends RelationManager
                             $this->dispatch('refreshPayrollHeader');
 
                             return $updated;
+                        } catch (ValidationException $exception) {
+                            $messages = collect($exception->errors())->flatten()->implode(' ');
+
+                            Notification::make()
+                                ->danger()
+                                ->title('Validasi komponen gagal')
+                                ->body($messages)
+                                ->send();
+
+                            throw new Halt;
                         } catch (DomainException $exception) {
                             Notification::make()
                                 ->danger()

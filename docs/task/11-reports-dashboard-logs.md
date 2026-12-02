@@ -1,6 +1,6 @@
 # Task 11 — Laporan, Dashboard dan Pembaca Log
 
-Status: [~] Terimplementasi (verifikasi browser menyeluruh pada Task 13). Dependensi: 10.
+Status: [x] Selesai (terverifikasi lewat browser pada Task 13). Dependensi: 10.
 
 ## Tujuan dan acuan
 

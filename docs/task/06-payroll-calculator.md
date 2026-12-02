@@ -1,6 +1,6 @@
 # Task 06 — Kalkulator Gaji
 
-Status: [~] Terimplementasi (verifikasi hasil hitungan lewat UI payroll & PDF pada Task 07–10). Dependensi: 02.
+Status: [x] Selesai (terverifikasi lewat UI payroll, modal komponen, dan PDF pada Task 13). Dependensi: 02.
 
 ## Tujuan dan acuan
 

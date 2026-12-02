@@ -1,6 +1,6 @@
 # Task 10 — Slip Pribadi dan PDF
 
-Status: [~] Terimplementasi (verifikasi browser & PDF menyeluruh pada Task 13). Dependensi: 09.
+Status: [x] Selesai (terverifikasi lewat browser & unduhan PDF pada Task 13). Dependensi: 09.
 
 ## Tujuan dan acuan
 

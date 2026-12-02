@@ -102,17 +102,10 @@ class ActivityLog extends Page implements HasTable
                 TextColumn::make('causer.name')
                     ->label('Pelaku')
                     ->placeholder('Sistem'),
-                TextColumn::make('properties')
+                TextColumn::make('summary')
                     ->label('Ringkasan Detail')
-                    ->formatStateUsing(function ($state): string {
-                        if (is_array($state)) {
-                            $items = $state;
-                        } elseif (is_object($state) && method_exists($state, 'toArray')) {
-                            $items = $state->toArray();
-                        } else {
-                            return '—';
-                        }
-
+                    ->state(function (Activity $record): string {
+                        $items = $record->properties?->toArray() ?? [];
                         $parts = [];
 
                         foreach ($items as $key => $value) {

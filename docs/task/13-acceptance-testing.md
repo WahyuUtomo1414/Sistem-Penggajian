@@ -1,6 +1,6 @@
 # Task 13 — Pengujian Penerimaan Menyeluruh
 
-Status: [ ] Belum dikerjakan. Dependensi: 00–12.
+Status: [x] Selesai (hasil aktual dan batas pengujian tercatat di `docs/testing-results.md`). Dependensi: 00–12.
 
 ## Tujuan dan acuan
 

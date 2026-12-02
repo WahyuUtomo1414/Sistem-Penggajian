@@ -28,20 +28,7 @@ class ViewTransPayrollHd extends ViewRecord
     #[On('refreshPayrollHeader')]
     public function refreshPayrollHeader(): void
     {
-        $this->record = $this->record->fresh(['status', 'approvedBy', 'paidBy', 'createdBy', 'updatedBy', 'deletedBy']);
-        $this->refreshFormData([
-            'status_id',
-            'employee_count',
-            'total_gross',
-            'total_deduction',
-            'total_net',
-            'approved_by',
-            'approved_at',
-            'paid_by',
-            'paid_at',
-            'payment_date',
-            'notes',
-        ]);
+        $this->redirect(static::getResource()::getUrl('view', ['record' => $this->getRecord()]), navigate: true);
     }
 
     protected function getHeaderActions(): array

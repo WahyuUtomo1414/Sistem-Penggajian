@@ -1,6 +1,6 @@
 # Task 09 — Pengesahan, Pembayaran, Hapus dan Pulihkan Draft
 
-Status: [~] Terimplementasi & 2 batch demo terverifikasi di MySQL (verifikasi browser menyeluruh pada Task 13). Dependensi: 08.
+Status: [x] Selesai (terverifikasi lewat browser pada Task 13). Dependensi: 08.
 
 ## Tujuan dan acuan
 
