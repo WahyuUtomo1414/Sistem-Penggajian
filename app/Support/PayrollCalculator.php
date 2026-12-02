@@ -35,11 +35,11 @@ class PayrollCalculator
             ]);
         }
 
-        $basicCanonical = MoneyFormatter::normalizeWholeRupiah($basicSalary, 'basic_salary', 'Gaji Pokok');
-        $allowanceCanonical = MoneyFormatter::normalizeWholeRupiah($positionAllowance, 'position_allowance', 'Tunjangan Jabatan');
-        $bonusCanonical = MoneyFormatter::normalizeWholeRupiah($bonus, 'bonus', 'Bonus');
-        $deductionRateCanonical = MoneyFormatter::normalizeWholeRupiah($absenceDeductionPerDay, 'absence_deduction_per_day', 'Potongan Alpa per Hari');
-        $otherDeductionCanonical = MoneyFormatter::normalizeWholeRupiah($otherDeduction, 'other_deduction', 'Potongan Tambahan');
+        $basicCanonical = MoneyFormatter::normalizeCanonicalRupiah($basicSalary, 'basic_salary', 'Gaji Pokok');
+        $allowanceCanonical = MoneyFormatter::normalizeCanonicalRupiah($positionAllowance, 'position_allowance', 'Tunjangan Jabatan');
+        $bonusCanonical = MoneyFormatter::normalizeCanonicalRupiah($bonus, 'bonus', 'Bonus');
+        $deductionRateCanonical = MoneyFormatter::normalizeCanonicalRupiah($absenceDeductionPerDay, 'absence_deduction_per_day', 'Potongan Alpa per Hari');
+        $otherDeductionCanonical = MoneyFormatter::normalizeCanonicalRupiah($otherDeduction, 'other_deduction', 'Potongan Tambahan');
 
         $basicInt = MoneyFormatter::toWholeRupiahInt($basicCanonical);
         $allowanceInt = MoneyFormatter::toWholeRupiahInt($allowanceCanonical);

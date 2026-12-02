@@ -27,8 +27,7 @@ class MoneyFormatter
             ]);
         }
 
-        $raw = is_string($value) ? trim($value) : (string) $value;
-        $raw = preg_replace('/\s+/', '', $raw) ?? '';
+        $raw = is_string($value) ? trim($value) : (is_int($value) ? (string) $value : '');
 
         if (str_starts_with($raw, '-')) {
             throw ValidationException::withMessages([
@@ -36,17 +35,13 @@ class MoneyFormatter
             ]);
         }
 
-        if (preg_match('/^\d+(\.0+)?$/', $raw) === 1) {
-            $wholePart = explode('.', $raw)[0];
-        } elseif (preg_match('/^\d{1,3}(\.\d{3})+$/', $raw) === 1) {
-            $wholePart = str_replace('.', '', $raw);
-        } else {
+        if (preg_match('/^\d+$/D', $raw) !== 1) {
             throw ValidationException::withMessages([
-                $field => "{$label} harus berupa bilangan Rupiah bulat nonnegatif.",
+                $field => "{$label} harus berupa angka Rupiah bulat tanpa titik, koma, atau pemisah ribuan. Contoh: 1500000.",
             ]);
         }
 
-        $wholePart = ltrim($wholePart, '0');
+        $wholePart = ltrim($raw, '0');
         $wholePart = $wholePart === '' ? '0' : $wholePart;
 
         if (strlen($wholePart) > strlen((string) self::MAX_RUPIAH) || (int) $wholePart > self::MAX_RUPIAH) {
@@ -56,6 +51,18 @@ class MoneyFormatter
         }
 
         return "{$wholePart}.000000";
+    }
+
+    /** Database decimal strings are internal values, never ambiguous user input. */
+    public static function normalizeCanonicalRupiah(int|string $value, string $field, string $label): string
+    {
+        $raw = (string) $value;
+
+        if (preg_match('/^(\d+)\.0{6}$/D', $raw, $matches) === 1) {
+            $raw = $matches[1];
+        }
+
+        return self::normalizeWholeRupiah($raw, $field, $label);
     }
 
     public static function toWholeRupiahInt(int|string $amount): int

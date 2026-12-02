@@ -45,30 +45,33 @@ class MsPositionForm
                         ->prefix('Rp')
                         ->required()
                         ->numeric()
+                        ->integer()
                         ->minValue(0)
                         ->step(1)
                         ->formatStateUsing(fn ($state): ?string => $state !== null ? (string) MoneyFormatter::toWholeRupiahInt($state) : null)
-                        ->helperText('Masukkan nominal Rupiah bulat nonnegatif.'),
+                        ->helperText('Masukkan angka tanpa titik/koma. Contoh: 1500000.'),
                     TextInput::make('position_allowance')
                         ->label('Tunjangan Jabatan')
                         ->prefix('Rp')
                         ->required()
                         ->default(0)
                         ->numeric()
+                        ->integer()
                         ->minValue(0)
                         ->step(1)
                         ->formatStateUsing(fn ($state): ?string => $state !== null ? (string) MoneyFormatter::toWholeRupiahInt($state) : '0')
-                        ->helperText('Masukkan nominal Rupiah bulat nonnegatif.'),
+                        ->helperText('Masukkan angka tanpa titik/koma. Contoh: 1500000.'),
                     TextInput::make('absence_deduction_per_day')
                         ->label('Potongan Alpa per Hari')
                         ->prefix('Rp')
                         ->required()
                         ->default(0)
                         ->numeric()
+                        ->integer()
                         ->minValue(0)
                         ->step(1)
                         ->formatStateUsing(fn ($state): ?string => $state !== null ? (string) MoneyFormatter::toWholeRupiahInt($state) : '0')
-                        ->helperText('Tarif potongan untuk setiap hari alpa.'),
+                        ->helperText('Tarif per hari alpa, tanpa titik/koma. Contoh: 50000.'),
                 ]),
         ]);
     }

@@ -1,5 +1,15 @@
 # Hasil Pengujian Penerimaan (Browser-Only)
 
+## Status pengujian ulang setelah review
+
+Perbaikan BUG-01 sampai BUG-04 sedang dituntaskan pada 2 Desember 2026; lihat [bug-log.md](bug-log.md). **Seluruh hasil Lulus di bawah adalah hasil sesi sebelumnya, bukan hasil retest kode yang baru diperbaiki.**
+
+Full flow T-01–T-22, visual/PDF dan konkurensi dua sesi perlu dijalankan ulang. Laporan sesi terdahulu belum mencatat hasil eksplisit T-02, T-03, T-06, T-07, T-08, T-10, T-13 dan T-17. Ketiadaan catatan tidak dianggap lulus maupun otomatis gagal.
+
+Pada sesi perbaikan ini, browser belum dapat dipakai karena server lokal ditolak membuka port, launch Chromium lokal gagal, dan browser bawaan tidak tersedia. Tidak ada skenario baru yang ditandai Lulus. Lint PHP dan Pint hanya pemeriksaan kode, bukan pengujian perilaku aplikasi.
+
+---
+
 Tanggal pengujian: **2 Desember 2026**
 Lingkungan: PHP `8.4.16`, Laravel `13.44.1`, Filament `5.12.3`, MySQL `9.5.0` (`sistem_penggajian`), server lokal `http://127.0.0.1:8099`.
 Strategi: Pengujian dilakukan **hanya melalui browser** terhadap 3 akun demo fiktif (`alya@example.test`, `bima@example.test`, `citra@example.test`), tanpa unit test / feature test backend (`phpunit` / `artisan test`), sesuai kebijakan [testing.md](testing.md).

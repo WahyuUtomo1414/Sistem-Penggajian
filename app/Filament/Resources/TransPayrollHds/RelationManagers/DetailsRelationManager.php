@@ -162,6 +162,8 @@ class DetailsRelationManager extends RelationManager
                             ->required()
                             ->default(0)
                             ->numeric()
+                            ->integer()
+                            ->helperText('Angka tanpa titik/koma. Contoh: 150000.')
                             ->minValue(0)
                             ->step(1)
                             ->formatStateUsing(fn ($state): string => $state !== null ? (string) MoneyFormatter::toWholeRupiahInt($state) : '0'),
@@ -171,6 +173,8 @@ class DetailsRelationManager extends RelationManager
                             ->required()
                             ->default(0)
                             ->numeric()
+                            ->integer()
+                            ->helperText('Angka tanpa titik/koma. Contoh: 150000.')
                             ->minValue(0)
                             ->step(1)
                             ->formatStateUsing(fn ($state): string => $state !== null ? (string) MoneyFormatter::toWholeRupiahInt($state) : '0'),

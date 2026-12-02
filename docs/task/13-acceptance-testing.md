@@ -1,6 +1,6 @@
 # Task 13 — Pengujian Penerimaan Menyeluruh
 
-Status: [x] Selesai (hasil aktual dan batas pengujian tercatat di `docs/testing-results.md`). Dependensi: 00–12.
+Status: [ ] Pengujian ulang full flow dan konkurensi browser pending setelah perbaikan review. Hasil terdahulu tetap dicatat di `docs/testing-results.md`; kendala terbaru di `docs/bug-log.md`. Dependensi: 00–12.
 
 ## Tujuan dan acuan
 

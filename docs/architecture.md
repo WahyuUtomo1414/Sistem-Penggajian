@@ -1,6 +1,6 @@
 # Arsitektur Aplikasi Penggajian
 
-Status: rancangan, belum diimplementasikan. Scope [prd.md](prd.md), schema [database.md](database.md).
+Status: pola arsitektur telah diimplementasikan; perbaikan review terbaru menunggu verifikasi browser. Scope [prd.md](prd.md), schema [database.md](database.md).
 
 ## 1. Prinsip
 
@@ -41,6 +41,7 @@ app/
     TransactionTableColumns.php
     NotifiesServiceErrors.php
   Services/
+    Master/MasterLifecycleService.php
     Attendance/SaveAttendanceService.php
     Attendance/DeleteAttendanceService.php
     Attendance/RestoreAttendanceService.php
@@ -191,6 +192,10 @@ Urutan mutasi payroll/absensi: **lock periode → lock header jika ada → sumbe
 Generate memilih roster yang memenuhi BR-04/05; approve membandingkan roster dan semua snapshot terhadap sumber terkini. Recalculate mempertahankan input Finance pada detail yang tetap masuk roster dan menampilkan perubahan anggota batch. Jangan menggunakan hash saja tanpa mendefinisikan kolom apa yang dibandingkan.
 
 ## 7. Perhitungan dan PDF
+
+Kontrak nominal aktual: `MoneyFormatter::normalizeWholeRupiah()` hanya menerima digit dari input pengguna (tanpa titik/koma/pemisah ribuan). Kalkulator membaca angka internal lewat `normalizeCanonicalRupiah()`, yang menerima string decimal database dengan enam nol di belakang titik. Kedua jalur dipisahkan agar input `1.000` tidak ambigu.
+
+Hapus/pulihkan master jabatan/karyawan memakai `MasterLifecycleService`: otorisasi ulang setelah row lock, pemeriksaan status terhapus, perubahan data dan activity log dalam satu transaction. `Filament/Support/MasterLifecycleActions` hanya menghubungkan action UI ke service dan menampilkan penolakan bisnis.
 
 `PayrollCalculator` adalah fungsi murni: tidak query DB, tidak mengubah model. Input berasal dari snapshot, output komponen dan total. Strategi aritmetika final: **integer 64-bit Rupiah bulat** tanpa `float`, dengan batas input `MoneyFormatter::MAX_RUPIAH = 999.999.999.999` per komponen (aman dari overflow hingga `PHP_INT_MAX` pada PHP 64-bit) dan hasil kanonis disimpan pada kolom `decimal(20,6)` dengan enam nol desimal. Validasi menolak nilai negatif dan pecahan.
 

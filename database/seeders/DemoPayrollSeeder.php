@@ -10,12 +10,15 @@ use App\Models\TransAttendance;
 use App\Models\TransPayrollDt;
 use App\Models\TransPayrollHd;
 use App\Models\User;
+use App\Services\Attendance\SaveAttendanceService;
 use App\Services\Payroll\ApprovePayrollService;
 use App\Services\Payroll\GeneratePayrollService;
 use App\Services\Payroll\MarkPayrollPaidService;
 use App\Services\Payroll\UpdatePayrollDetailService;
+use App\Services\Shared\PayrollPeriodLockService;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use RuntimeException;
 
 class DemoPayrollSeeder extends Seeder
@@ -26,16 +29,19 @@ class DemoPayrollSeeder extends Seeder
             throw new RuntimeException('DemoPayrollSeeder tidak boleh dijalankan di environment production.');
         }
 
-        $admin = $this->resolveAdminActor();
-        Auth::setUser($admin);
+        $previousActor = Auth::user();
 
-        $this->seedPositions();
-        $this->seedEmployees();
+        try {
+            Auth::setUser($this->resolveAdminActor());
 
-        $this->call(DemoUserSeeder::class);
-
-        $this->seedAttendances();
-        $this->seedPayrollBatches();
+            $this->seedPositions();
+            $this->seedEmployees();
+            $this->call(DemoUserSeeder::class);
+            $this->seedAttendances();
+            $this->seedPayrollBatches();
+        } finally {
+            $previousActor !== null ? Auth::setUser($previousActor) : Auth::forgetUser();
+        }
     }
 
     protected function seedPositions(): void
@@ -72,7 +78,7 @@ class DemoPayrollSeeder extends Seeder
 
             if ($existing !== null) {
                 if ($existing->trashed()) {
-                    $existing->restore();
+                    throw new RuntimeException('Data master demo telah dihapus. Pulihkan secara eksplisit melalui aplikasi sebelum menjalankan seeder.');
                 }
 
                 continue;
@@ -112,7 +118,7 @@ class DemoPayrollSeeder extends Seeder
 
             if ($existing !== null) {
                 if ($existing->trashed()) {
-                    $existing->restore();
+                    throw new RuntimeException('Data master demo telah dihapus. Pulihkan secara eksplisit melalui aplikasi sebelum menjalankan seeder.');
                 }
 
                 continue;
@@ -168,29 +174,37 @@ class DemoPayrollSeeder extends Seeder
                 throw new RuntimeException("Karyawan {$code} tidak ditemukan saat seed absensi.");
             }
 
-            $existing = TransAttendance::withTrashed()
-                ->where('employee_id', $employeeId)
-                ->whereDate('period', $period)
-                ->first();
+            DB::transaction(function () use ($employeeId, $period, $workingDays, $presentDays, $permissionDays, $sickDays, $absentDays): void {
+                $periodService = app(PayrollPeriodLockService::class);
+                $normalized = $periodService->normalizePeriod($period);
+                $periodService->lockPeriod($normalized);
 
-            if ($existing !== null) {
-                if ($existing->trashed()) {
-                    $existing->restore();
+                // Reruns never modify approved/paid periods or resurrect intentionally deleted data.
+                if ($periodService->isPeriodLocked($normalized)) {
+                    return;
                 }
 
-                continue;
-            }
+                $existing = TransAttendance::withTrashed()
+                    ->where('employee_id', $employeeId)
+                    ->whereDate('period', $period)
+                    ->lockForUpdate()
+                    ->first();
 
-            TransAttendance::query()->create([
-                'employee_id' => $employeeId,
-                'period' => $period,
-                'working_days' => $workingDays,
-                'present_days' => $presentDays,
-                'permission_days' => $permissionDays,
-                'sick_days' => $sickDays,
-                'absent_days' => $absentDays,
-                'notes' => 'Rekap absensi demo',
-            ]);
+                if ($existing !== null) {
+                    return;
+                }
+
+                app(SaveAttendanceService::class)->execute([
+                    'employee_id' => $employeeId,
+                    'period' => $period,
+                    'working_days' => $workingDays,
+                    'present_days' => $presentDays,
+                    'permission_days' => $permissionDays,
+                    'sick_days' => $sickDays,
+                    'absent_days' => $absentDays,
+                    'notes' => 'Rekap absensi demo',
+                ]);
+            });
         }
     }
 

@@ -1,6 +1,6 @@
 # Dokumentasi Sistem Informasi Penggajian
 
-Status: **terimplementasi penuh (Task 00–14 selesai, verifikasi browser lulus pada 2 Desember 2026; deployment ke hosting belum dilakukan)**.
+Status: **fitur Task 00–12 dan dokumen rilis telah diimplementasikan; perbaikan review sudah ditulis, tetapi regresi browser menyeluruh Task 13 serta kesiapan rilis Task 14 masih pending. Deployment ke hosting belum dilakukan.** Hasil browser terdahulu bukan bukti retest perbaikan terbaru; lihat [bug-log.md](bug-log.md).
 
 ## Urutan baca
 
@@ -17,6 +17,7 @@ Status: **terimplementasi penuh (Task 00–14 selesai, verifikasi browser lulus 
 | [filament-features.md](filament-features.md) | Dashboard, laporan, PDF slip, dan activity log |
 | [seeding.md](seeding.md) | Urutan data awal dan data demonstrasi |
 | [testing.md](testing.md) | Skenario penerimaan, hitungan, izin, dan konkurensi |
+| [bug-log.md](bug-log.md) | Temuan review, perbaikan, kendala dan status retest aktual |
 | [implementation.md](implementation.md) | Tahapan pengerjaan dan persiapan menjalankan aplikasi |
 | [task/README.md](task/README.md) | Task implementasi per file, dependensi, target file dan kriteria selesai |
 

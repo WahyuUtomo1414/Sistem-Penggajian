@@ -1,6 +1,6 @@
 # Daftar Task Implementasi Penggajian
 
-Status: **seluruh task (00–14) selesai diimplementasikan dan terverifikasi lewat browser** (deployment produksi belum dilakukan).
+Status: **Task 00–12 telah diimplementasikan dan dokumen operasional tersedia. Full flow browser setelah perbaikan review belum dijalankan; Task 13 dan kesiapan rilis Task 14 belum ditutup.** Lihat [catatan bug](../bug-log.md). Deployment produksi belum dilakukan.
 
 Kerjakan berurutan. Satu file task menjelaskan satu paket pekerjaan yang bisa ditinjau. Path file di setiap task relatif terhadap root repo `sistem penggajian`; nama migration memakai timestamp yang ditetapkan saat dibuat.
 
@@ -21,8 +21,8 @@ Kerjakan berurutan. Satu file task menjelaskan satu paket pekerjaan yang bisa di
 | [x] | [10 — Slip pribadi dan PDF](10-personal-payslips-pdf.md) | 09 | Slip privat dan unduhan terotorisasi |
 | [x] | [11 — Laporan, dashboard dan log](11-reports-dashboard-logs.md) | 10 | Rekap, widget scoped, pembaca audit log |
 | [x] | [12 — Tema sidebar](12-sidebar-theme.md) | 11 | Sidebar hijau tua, login tetap bawaan |
-| [x] | [13 — Penerimaan menyeluruh](13-acceptance-testing.md) | 00–12 | Bukti uji, perbaikan, kesiapan demo |
-| [x] | [14 — Persiapan rilis](14-release-readiness.md) | 13 | Konfigurasi dan panduan operasional |
+| [ ] | [13 — Penerimaan menyeluruh](13-acceptance-testing.md) | 00–12 | Retest full flow dan konkurensi browser pending |
+| [ ] | [14 — Persiapan rilis](14-release-readiness.md) | 13 | Dokumen tersedia; kesiapan rilis menunggu retest |
 
 Dependensi adalah urutan pengerjaan, bukan instruksi memakai beberapa agent. Pengujian tiap task dilakukan melalui browser ketika UI pendukung tersedia; task fondasi yang belum mempunyai UI diverifikasi secara bertahap setelah Resource tersedia. Task 13 menggabungkan hasil dan menguji alur lintas modul. Tidak membuat/menjalankan unit test atau feature test backend.
 

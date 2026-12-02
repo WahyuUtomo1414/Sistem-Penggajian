@@ -1,6 +1,8 @@
 # Data Awal dan Data Demonstrasi
 
-Status: rencana, belum menjalankan seeder. Acuan [database.md](database.md) dan [permissions.md](permissions.md).
+Status: seeder telah diimplementasikan. Rerun setelah perbaikan review belum diverifikasi pada sesi ini. Acuan [database.md](database.md) dan [permissions.md](permissions.md).
+
+Catatan perbaikan review 2 Desember 2026: DemoPayrollSeeder mengunci periode sebelum memeriksa rekap; periode approved/paid dan rekap existing dilewati. Rekap baru pada periode terbuka dibuat melalui SaveAttendanceService. Master terhapus tidak dipulihkan diam-diam. Seeder memulihkan actor autentikasi pemanggil dalam finally. Lihat [bug-log.md](bug-log.md) untuk status verifikasi aktual.
 
 ## 1. Urutan
 

@@ -2,10 +2,9 @@
 
 namespace App\Filament\Resources\MsPositions\Tables;
 
+use App\Filament\Support\MasterLifecycleActions;
 use App\Support\MoneyFormatter;
-use Filament\Actions\DeleteAction;
 use Filament\Actions\EditAction;
-use Filament\Actions\RestoreAction;
 use Filament\Actions\ViewAction;
 use Filament\Tables\Columns\IconColumn;
 use Filament\Tables\Columns\TextColumn;
@@ -71,8 +70,8 @@ class MsPositionsTable
             ->recordActions([
                 ViewAction::make()->label('Lihat'),
                 EditAction::make()->label('Ubah'),
-                DeleteAction::make()->label('Hapus'),
-                RestoreAction::make()->label('Pulihkan'),
+                MasterLifecycleActions::delete(),
+                MasterLifecycleActions::restore(),
             ]);
     }
 }

@@ -1,6 +1,6 @@
 # Tahapan Implementasi dan Persiapan Operasional
 
-Status: rencana; tahap saat ini menghasilkan dokumentasi saja. Lihat [README.md](README.md).
+Status: fitur dan dokumen operasional telah dibuat. Perbaikan review sedang dituntaskan; pengujian ulang browser menyeluruh belum dapat dijalankan pada lingkungan sesi ini. Lihat [README.md](README.md) dan [bug-log.md](bug-log.md).
 
 ## 1. Inventaris awal
 
