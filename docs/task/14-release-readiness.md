@@ -1,6 +1,6 @@
 # Task 14 — Persiapan Rilis dan Serah Terima
 
-Status: [ ] Belum dikerjakan. Dependensi: 13.
+Status: [x] Selesai (README, `docs/user-guide.md`, `docs/deployment.md`, dan indeks diperbarui; deployment produksi belum dilakukan). Dependensi: 13.
 
 ## Tujuan dan acuan
 

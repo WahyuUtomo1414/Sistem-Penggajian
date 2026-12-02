@@ -1,6 +1,6 @@
 # Dokumentasi Sistem Informasi Penggajian
 
-Status: **rancangan untuk implementasi**, 1 Desember 2026. File-file ini belum menunjukkan fitur yang sudah terpasang. Repo masih kerangka Laravel; Filament, trait, base model, service, dan migration domain belum dibuat.
+Status: **terimplementasi penuh (Task 00–14 selesai, verifikasi browser lulus pada 2 Desember 2026; deployment ke hosting belum dilakukan)**.
 
 ## Urutan baca
 
