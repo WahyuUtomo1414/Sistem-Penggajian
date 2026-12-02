@@ -12,7 +12,7 @@
             padding: 20px;
         }
         .header {
-            border-bottom: 2px solid #052e16;
+            border-bottom: 2px solid #b91c1c;
             padding-bottom: 10px;
             margin-bottom: 14px;
         }
@@ -23,7 +23,7 @@
         .company-name {
             font-size: 16px;
             font-weight: bold;
-            color: #052e16;
+            color: #b91c1c;
         }
         .doc-title {
             font-size: 14px;
@@ -76,7 +76,7 @@
             font-weight: bold;
             background-color: #f3f4f6;
             padding: 6px 8px;
-            border-left: 3px solid #052e16;
+            border-left: 3px solid #b91c1c;
             margin-bottom: 6px;
         }
         .data-table th, .data-table td {
@@ -101,8 +101,8 @@
             font-weight: bold;
         }
         .net-box {
-            border: 2px solid #052e16;
-            background-color: #f0fdf4;
+            border: 2px solid #b91c1c;
+            background-color: #fef2f2;
             padding: 10px 12px;
             margin-top: 8px;
             margin-bottom: 14px;
@@ -114,12 +114,12 @@
         .net-label {
             font-size: 13px;
             font-weight: bold;
-            color: #052e16;
+            color: #991b1b;
         }
         .net-amount {
             font-size: 15px;
             font-weight: bold;
-            color: #052e16;
+            color: #991b1b;
             text-align: right;
             white-space: nowrap;
         }

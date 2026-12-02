@@ -17,6 +17,7 @@ Status: **fitur Task 00–12 dan dokumen rilis telah diimplementasikan; perbaika
 | [filament-features.md](filament-features.md) | Dashboard, laporan, PDF slip, dan activity log |
 | [seeding.md](seeding.md) | Urutan data awal dan data demonstrasi |
 | [testing.md](testing.md) | Skenario penerimaan, hitungan, izin, dan konkurensi |
+| [testing-checklist.md](testing-checklist.md) | Daftar 22 skenario, histori cakupan, urutan full flow dan status retest |
 | [bug-log.md](bug-log.md) | Temuan review, perbaikan, kendala dan status retest aktual |
 | [implementation.md](implementation.md) | Tahapan pengerjaan dan persiapan menjalankan aplikasi |
 | [task/README.md](task/README.md) | Task implementasi per file, dependensi, target file dan kriteria selesai |

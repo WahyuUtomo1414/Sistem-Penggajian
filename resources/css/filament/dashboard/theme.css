@@ -3,12 +3,12 @@
 @source '../../../../app/Filament/**/*';
 @source '../../../../resources/views/filament/**/*';
 
-/* Scoped Forest Green Sidebar Theme (login, topbar, buttons, tables, modals remain Filament default) */
+/* Scoped Charcoal + BMC Red Sidebar Theme (harmonizes with PT Bintang Mandiri Cendrawasih logo; login/topbar/tables remain Filament default) */
 .fi-sidebar {
-    --payroll-sidebar-bg: #052e16;
-    --payroll-sidebar-accent: #f59e0b;
-    --payroll-sidebar-group: rgba(183, 196, 164, 0.78);
-    --payroll-sidebar-hover: rgba(255, 255, 255, 0.12);
+    --payroll-sidebar-bg: #18181b;
+    --payroll-sidebar-accent: #ef4444;
+    --payroll-sidebar-group: rgba(212, 212, 216, 0.72);
+    --payroll-sidebar-hover: rgba(255, 255, 255, 0.10);
     background-color: var(--payroll-sidebar-bg);
 }
 
@@ -18,7 +18,6 @@
     background-color: var(--payroll-sidebar-bg);
 }
 
-.fi-sidebar .fi-sidebar-header .fi-logo,
 .fi-sidebar .fi-sidebar-header .fi-icon-btn,
 .fi-sidebar .fi-sidebar-item-label,
 .fi-sidebar .fi-sidebar-item-icon,

@@ -1,6 +1,6 @@
 # Rencana Pengujian dan Penerimaan
 
-Status: skenario belum dijalankan. Tidak mengklaim fitur lulus sebelum implementasi tersedia. Acuan [srs.md](srs.md).
+Status: rencana cakupan pengujian. Sebagian skenario pernah diuji sebelum perbaikan; hasil historis ada di [testing-results.md](testing-results.md). Full flow setelah commit 45c5b8b masih pending. Daftar langkah, variasi yang belum tercatat dan checklist pelaksanaan ada di [testing-checklist.md](testing-checklist.md). Acuan [srs.md](srs.md).
 
 ## 1. Strategi
 

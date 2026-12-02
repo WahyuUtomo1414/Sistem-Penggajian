@@ -28,10 +28,13 @@ class DashboardPanelProvider extends PanelProvider
             ->path('dashboard')
             ->viteTheme('resources/css/filament/dashboard/theme.css')
             ->darkMode(false)
-            ->brandName(fn (): string => (string) config('app.name', 'Sistem Penggajian'))
+            ->brandName(fn (): string => (string) config('app.name', 'PT Bintang Mandiri Cendrawasih'))
+            ->brandLogo(fn () => view('filament.brand-logo'))
+            ->brandLogoHeight(fn (): string => request()->routeIs('filament.dashboard.auth.*') ? '5.75rem' : '2.75rem')
+            ->favicon(asset('images/bmc-favicon.png'))
             ->login()
             ->colors([
-                'primary' => Color::Amber,
+                'primary' => Color::Red,
             ])
             ->navigationGroups([
                 'Operasional',

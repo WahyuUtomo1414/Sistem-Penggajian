@@ -1,19 +1,23 @@
-# Tema Sidebar Filament
+# Tema Sidebar & Branding Filament
 
-Status: terimplementasi (`resources/css/filament/dashboard/theme.css` melalui `viteTheme()`, `darkMode(false)` pada `DashboardPanelProvider`). Scope sesuai permintaan: **ambil tema sidebar Sanitra saja, login tetap bawaan Filament**.
+Status: terimplementasi (`resources/css/filament/dashboard/theme.css` melalui `viteTheme()`, `darkMode(false)`, `Color::Red`, logo & favicon BMC pada `DashboardPanelProvider`).
 
-## 1. Acuan yang dipilih
+## 1. Palet & Branding PT Bintang Mandiri Cendrawasih
 
-Dokumen Sanitra memiliki uraian awal sidebar putih dan contoh CSS sidebar hijau tua yang berbeda. Untuk proyek ini pilih **contoh CSS sidebar hijau tua** dari file tersebut: forest green, teks putih, label grup sage dan penanda aktif amber. Jangan mencampurkan dua versi palet.
+Tema diselaraskan dengan logo merah **PT Bintang Mandiri Cendrawasih (BMC)** agar tidak bertabrakan dengan warna merah logo:
 
 | Elemen | Nilai |
 | --- | --- |
-| Latar sidebar/nav/footer | `#052e16` |
+| Latar sidebar/header/nav/footer | `#18181b` (Charcoal Gelap) |
 | Teks/ikon menu | `#ffffff` |
-| Label grup | `rgba(183, 196, 164, 0.78)` |
-| Hover dan item aktif | `rgba(255, 255, 255, 0.12)` |
-| Penanda item aktif | Strip kiri amber `#f59e0b`, 3px |
-| Radius tombol menu | 0.75rem |
+| Label grup | `rgba(212, 212, 216, 0.72)` |
+| Hover dan item aktif | `rgba(255, 255, 255, 0.10)` |
+| Penanda item aktif | Strip kiri merah BMC `#ef4444`, 3px |
+| Primary Filament | `Color::Red` |
+| Halaman Login | Logo BMC + nama `PT Bintang Mandiri Cendrawasih` |
+| Dashboard (Sidebar Header) | Logo BMC saja (dalam kontainer putih membulat) |
+| Favicon | Logo BMC saja (`public/images/bmc-favicon.png`) |
+| Radius tombol menu | `0.75rem` |
 
 ## 2. Batas kustomisasi
 

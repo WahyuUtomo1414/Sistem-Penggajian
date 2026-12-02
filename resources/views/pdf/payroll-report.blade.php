@@ -12,14 +12,14 @@
             padding: 18px;
         }
         .header {
-            border-bottom: 2px solid #052e16;
+            border-bottom: 2px solid #b91c1c;
             padding-bottom: 8px;
             margin-bottom: 12px;
         }
         .company-name {
             font-size: 15px;
             font-weight: bold;
-            color: #052e16;
+            color: #b91c1c;
         }
         .title {
             font-size: 13px;
@@ -53,7 +53,7 @@
             text-align: center;
         }
         .total-row {
-            background-color: #f0fdf4;
+            background-color: #fef2f2;
             font-weight: bold;
         }
         .footer {

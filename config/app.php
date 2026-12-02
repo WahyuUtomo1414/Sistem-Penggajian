@@ -13,7 +13,7 @@ return [
     |
     */
 
-    'name' => env('APP_NAME', 'Sistem Penggajian'),
+    'name' => env('APP_NAME', 'PT Bintang Mandiri Cendrawasih'),
 
     /*
     |--------------------------------------------------------------------------
