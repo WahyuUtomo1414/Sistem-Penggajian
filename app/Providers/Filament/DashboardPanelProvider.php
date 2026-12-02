@@ -33,6 +33,7 @@ class DashboardPanelProvider extends PanelProvider
             ->brandLogoHeight(fn (): string => request()->routeIs('filament.dashboard.auth.*') ? '6rem' : '4rem')
             ->favicon(asset('images/bmc-favicon.png'))
             ->login()
+            ->profile(isSimple: false)
             ->colors([
                 'primary' => Color::Red,
             ])

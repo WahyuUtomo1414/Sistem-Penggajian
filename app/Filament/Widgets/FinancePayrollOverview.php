@@ -10,6 +10,8 @@ use Filament\Widgets\StatsOverviewWidget\Stat;
 
 class FinancePayrollOverview extends StatsOverviewWidget
 {
+    protected static ?int $sort = 1;
+
     public static function canView(): bool
     {
         $user = auth()->user();

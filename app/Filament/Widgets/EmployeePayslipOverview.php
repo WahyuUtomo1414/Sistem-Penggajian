@@ -12,6 +12,8 @@ use Illuminate\Database\Eloquent\Builder;
 
 class EmployeePayslipOverview extends StatsOverviewWidget
 {
+    protected static ?int $sort = 1;
+
     public static function canView(): bool
     {
         $user = auth()->user();
