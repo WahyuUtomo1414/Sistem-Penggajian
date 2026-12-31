@@ -21,16 +21,16 @@ class DemoUserSeeder extends Seeder
         $bootstrapEmail = trim((string) config('payroll.seed.admin_email', ''));
 
         $demoUsers = [
-            ['employee_code' => 'EMP0001', 'email' => 'alya@example.test', 'role' => RoleName::Admin->value],
-            ['employee_code' => 'EMP0002', 'email' => 'bima@example.test', 'role' => RoleName::Finance->value],
-            ['employee_code' => 'EMP0003', 'email' => 'citra@example.test', 'role' => RoleName::Employee->value],
-            ['employee_code' => 'EMP0004', 'email' => 'dimas@example.test', 'role' => RoleName::Employee->value],
-            ['employee_code' => 'EMP0005', 'email' => 'eka@example.test', 'role' => RoleName::Employee->value],
-            ['employee_code' => 'EMP0006', 'email' => 'farhan@example.test', 'role' => RoleName::Employee->value],
-            ['employee_code' => 'EMP0007', 'email' => 'gita@example.test', 'role' => RoleName::Employee->value],
-            ['employee_code' => 'EMP0008', 'email' => 'hadi@example.test', 'role' => RoleName::Employee->value],
-            ['employee_code' => 'EMP0009', 'email' => 'intan@example.test', 'role' => RoleName::Employee->value],
-            ['employee_code' => 'EMP0010', 'email' => 'joko@example.test', 'role' => RoleName::Employee->value],
+            ['employee_code' => 'EMP0001', 'email' => 'alya@bintangmandiricendrawasih.co.id', 'role' => RoleName::Admin->value],
+            ['employee_code' => 'EMP0002', 'email' => 'bima@bintangmandiricendrawasih.co.id', 'role' => RoleName::Finance->value],
+            ['employee_code' => 'EMP0003', 'email' => 'citra@bintangmandiricendrawasih.co.id', 'role' => RoleName::Employee->value],
+            ['employee_code' => 'EMP0004', 'email' => 'dimas@bintangmandiricendrawasih.co.id', 'role' => RoleName::Employee->value],
+            ['employee_code' => 'EMP0005', 'email' => 'eka@bintangmandiricendrawasih.co.id', 'role' => RoleName::Employee->value],
+            ['employee_code' => 'EMP0006', 'email' => 'farhan@bintangmandiricendrawasih.co.id', 'role' => RoleName::Employee->value],
+            ['employee_code' => 'EMP0007', 'email' => 'gita@bintangmandiricendrawasih.co.id', 'role' => RoleName::Employee->value],
+            ['employee_code' => 'EMP0008', 'email' => 'hadi@bintangmandiricendrawasih.co.id', 'role' => RoleName::Employee->value],
+            ['employee_code' => 'EMP0009', 'email' => 'intan@bintangmandiricendrawasih.co.id', 'role' => RoleName::Employee->value],
+            ['employee_code' => 'EMP0010', 'email' => 'joko@bintangmandiricendrawasih.co.id', 'role' => RoleName::Employee->value],
         ];
 
         $actor = Auth::user();
@@ -64,7 +64,7 @@ class DemoUserSeeder extends Seeder
                             'employee_id' => $employee->id,
                             'role' => $role->value,
                         ])
-                        ->log('Akun bootstrap Admin dihubungkan ke data karyawan demo');
+                        ->log('Akun bootstrap Admin dihubungkan ke data karyawan');
 
                     continue;
                 }
@@ -108,7 +108,7 @@ class DemoUserSeeder extends Seeder
                     'role' => $role->value,
                     'active' => true,
                 ])
-                ->log('Akun demo dibuat melalui seeder');
+                ->log('Akun pengguna dibuat');
         }
     }
 }

@@ -43,7 +43,7 @@ Dataset utama mengikuti [contoh lengkap pada task 02](task/02-database-models.md
 
 Kasus negatif seperti karyawan nonaktif/masuk tengah bulan, absensi tidak lengkap, atau nominal tidak valid dibuat di fixture testing terpisah. Tidak menambah karyawan kesebelas atau merusak periode lengkap pada dataset utama. Master/akun/rekap disiapkan pada task 03; batch payroll dilengkapi setelah task 07–09, tanpa mem-bypass service.
 
-Seluruh identitas/rekening fiktif. Jangan memakai data teman/karyawan nyata tanpa kebutuhan. Kredensial demo disampaikan lewat setup lokal, bukan ditulis pada dokumen publik.
+Seluruh identitas, kontak, dan rekening fiktif tetapi ditulis realistis dan lengkap. Jangan memakai data teman/karyawan nyata tanpa kebutuhan. Kredensial demo disampaikan lewat setup lokal, bukan ditulis pada dokumen publik.
 
 ## 4. Menjalankan
 

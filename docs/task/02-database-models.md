@@ -55,7 +55,7 @@ Rumus gaji, generator kode, service transaksi dan resource UI.
 
 Bagian ini adalah **spesifikasi data contoh**, bukan seeder yang sudah dijalankan. Master/akun/absensi dibuat pada task 03; dua batch payroll dilengkapi setelah service task 07–09 tersedia. Gunakan service untuk membuat snapshot dan total, jangan insert hasil penggajian manual untuk melewati alur bisnis.
 
-Seluruh identitas fiktif. Dataset utama berisi tepat **10 karyawan aktif** dan periode **November 2026 (`2026-11-01`)** serta **Desember 2026 (`2026-12-01`)**. Semua karyawan masuk pada `2026-01-01`, tanpa tanggal keluar, sehingga memenuhi syarat gaji bulanan penuh.
+Seluruh identitas fiktif. Dataset utama berisi tepat **10 karyawan aktif** dan periode **November 2026 (`2026-11-01`)** serta **Desember 2026 (`2026-12-01`)**. Seeder juga mengisi riwayat Juni sampai Oktober 2026. Tanggal masuk karyawan antara Maret 2022 dan Februari 2025, tanpa tanggal keluar, sehingga memenuhi syarat gaji bulanan penuh.
 
 ### A. Jabatan dan standar gaji
 
@@ -73,37 +73,37 @@ Jabatan dan role adalah konsep berbeda: jabatan menentukan standar gaji, role me
 
 | Kode karyawan | Nama fiktif | Jabatan | Email login contoh | Role |
 | --- | --- | --- | --- | --- |
-| EMP0001 | Alya Pratama | JOB0001 | alya@example.test | admin |
-| EMP0002 | Bima Saputra | JOB0002 | bima@example.test | finance |
-| EMP0003 | Citra Lestari | JOB0003 | citra@example.test | employee |
-| EMP0004 | Dimas Putra | JOB0003 | dimas@example.test | employee |
-| EMP0005 | Eka Wulandari | JOB0003 | eka@example.test | employee |
-| EMP0006 | Farhan Akbar | JOB0003 | farhan@example.test | employee |
-| EMP0007 | Gita Maharani | JOB0003 | gita@example.test | employee |
-| EMP0008 | Hadi Santoso | JOB0003 | hadi@example.test | employee |
-| EMP0009 | Intan Permata | JOB0003 | intan@example.test | employee |
-| EMP0010 | Joko Firmansyah | JOB0003 | joko@example.test | employee |
+| EMP0001 | Alya Pratama | JOB0001 | alya@bintangmandiricendrawasih.co.id | admin |
+| EMP0002 | Bima Saputra | JOB0002 | bima@bintangmandiricendrawasih.co.id | finance |
+| EMP0003 | Citra Lestari | JOB0003 | citra@bintangmandiricendrawasih.co.id | employee |
+| EMP0004 | Dimas Putra | JOB0003 | dimas@bintangmandiricendrawasih.co.id | employee |
+| EMP0005 | Eka Wulandari | JOB0003 | eka@bintangmandiricendrawasih.co.id | employee |
+| EMP0006 | Farhan Akbar | JOB0003 | farhan@bintangmandiricendrawasih.co.id | employee |
+| EMP0007 | Gita Maharani | JOB0003 | gita@bintangmandiricendrawasih.co.id | employee |
+| EMP0008 | Hadi Santoso | JOB0003 | hadi@bintangmandiricendrawasih.co.id | employee |
+| EMP0009 | Intan Permata | JOB0003 | intan@bintangmandiricendrawasih.co.id | employee |
+| EMP0010 | Joko Firmansyah | JOB0003 | joko@bintangmandiricendrawasih.co.id | employee |
 
-Dataset lengkap memiliki 10 akun: satu Admin, satu Finance, delapan Karyawan. Akun bootstrap Admin digunakan kembali dan dihubungkan ke EMP0001 setelah master karyawan dibuat; jangan membuat akun Admin kesebelas. Semua akun aktif dan setiap `employee_id` unique. Password berasal konfigurasi/input lokal, tidak ditulis pada dokumen/repo. Telepon, alamat dan rekening boleh null untuk demo ini.
+Dataset lengkap memiliki 10 akun: satu Admin, satu Finance, delapan Karyawan. Akun bootstrap Admin digunakan kembali dan dihubungkan ke EMP0001 setelah master karyawan dibuat; jangan membuat akun Admin kesebelas. Semua akun aktif dan setiap `employee_id` unique. Password berasal konfigurasi/input lokal, tidak ditulis pada dokumen/repo. Telepon, alamat, rekening, dan tanggal masuk terisi lengkap dengan data fiktif yang ditulis di `DemoPayrollSeeder`.
 
 Admin tetap ikut digaji sebagai karyawan tetapi tidak otomatis mendapat menu payroll atau slip pribadi; ikuti matriks izin yang sudah ditetapkan. Finance bisa mengakses slip pribadinya melalui jalur own employee, selain akses global Finance.
 
 #### Contoh input seeder user
 
-Target file: `database/seeders/DemoUserSeeder.php`, dipanggil setelah master karyawan dan role tersedia. `BootstrapUserSeeder` tetap membuat Admin pertama sebelum penulisan domain. Pada database demo bersih, konfigurasi bootstrap memakai `alya@example.test`; DemoUserSeeder menghubungkan akun tersebut ke EMP0001 dan membuat sembilan akun lainnya.
+Target file: `database/seeders/DemoUserSeeder.php`, dipanggil setelah master karyawan dan role tersedia. `BootstrapUserSeeder` tetap membuat Admin pertama sebelum penulisan domain. Pada database demo bersih, konfigurasi bootstrap memakai `alya@bintangmandiricendrawasih.co.id`; DemoUserSeeder menghubungkan akun tersebut ke EMP0001 dan membuat sembilan akun lainnya.
 
 ```php
 $demoUsers = [
-    ['employee_code' => 'EMP0001', 'email' => 'alya@example.test', 'role' => 'admin'],
-    ['employee_code' => 'EMP0002', 'email' => 'bima@example.test', 'role' => 'finance'],
-    ['employee_code' => 'EMP0003', 'email' => 'citra@example.test', 'role' => 'employee'],
-    ['employee_code' => 'EMP0004', 'email' => 'dimas@example.test', 'role' => 'employee'],
-    ['employee_code' => 'EMP0005', 'email' => 'eka@example.test', 'role' => 'employee'],
-    ['employee_code' => 'EMP0006', 'email' => 'farhan@example.test', 'role' => 'employee'],
-    ['employee_code' => 'EMP0007', 'email' => 'gita@example.test', 'role' => 'employee'],
-    ['employee_code' => 'EMP0008', 'email' => 'hadi@example.test', 'role' => 'employee'],
-    ['employee_code' => 'EMP0009', 'email' => 'intan@example.test', 'role' => 'employee'],
-    ['employee_code' => 'EMP0010', 'email' => 'joko@example.test', 'role' => 'employee'],
+    ['employee_code' => 'EMP0001', 'email' => 'alya@bintangmandiricendrawasih.co.id', 'role' => 'admin'],
+    ['employee_code' => 'EMP0002', 'email' => 'bima@bintangmandiricendrawasih.co.id', 'role' => 'finance'],
+    ['employee_code' => 'EMP0003', 'email' => 'citra@bintangmandiricendrawasih.co.id', 'role' => 'employee'],
+    ['employee_code' => 'EMP0004', 'email' => 'dimas@bintangmandiricendrawasih.co.id', 'role' => 'employee'],
+    ['employee_code' => 'EMP0005', 'email' => 'eka@bintangmandiricendrawasih.co.id', 'role' => 'employee'],
+    ['employee_code' => 'EMP0006', 'email' => 'farhan@bintangmandiricendrawasih.co.id', 'role' => 'employee'],
+    ['employee_code' => 'EMP0007', 'email' => 'gita@bintangmandiricendrawasih.co.id', 'role' => 'employee'],
+    ['employee_code' => 'EMP0008', 'email' => 'hadi@bintangmandiricendrawasih.co.id', 'role' => 'employee'],
+    ['employee_code' => 'EMP0009', 'email' => 'intan@bintangmandiricendrawasih.co.id', 'role' => 'employee'],
+    ['employee_code' => 'EMP0010', 'email' => 'joko@bintangmandiricendrawasih.co.id', 'role' => 'employee'],
 ];
 ```
 

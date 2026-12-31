@@ -170,16 +170,116 @@ class DemoPayrollSeeder extends Seeder
     protected function seedEmployees(): void
     {
         $employees = [
-            ['code' => 'EMP0001', 'name' => 'Alya Pratama', 'position_code' => 'JOB0001', 'email' => 'alya@example.test'],
-            ['code' => 'EMP0002', 'name' => 'Bima Saputra', 'position_code' => 'JOB0002', 'email' => 'bima@example.test'],
-            ['code' => 'EMP0003', 'name' => 'Citra Lestari', 'position_code' => 'JOB0003', 'email' => 'citra@example.test'],
-            ['code' => 'EMP0004', 'name' => 'Dimas Putra', 'position_code' => 'JOB0003', 'email' => 'dimas@example.test'],
-            ['code' => 'EMP0005', 'name' => 'Eka Wulandari', 'position_code' => 'JOB0003', 'email' => 'eka@example.test'],
-            ['code' => 'EMP0006', 'name' => 'Farhan Akbar', 'position_code' => 'JOB0003', 'email' => 'farhan@example.test'],
-            ['code' => 'EMP0007', 'name' => 'Gita Maharani', 'position_code' => 'JOB0003', 'email' => 'gita@example.test'],
-            ['code' => 'EMP0008', 'name' => 'Hadi Santoso', 'position_code' => 'JOB0003', 'email' => 'hadi@example.test'],
-            ['code' => 'EMP0009', 'name' => 'Intan Permata', 'position_code' => 'JOB0003', 'email' => 'intan@example.test'],
-            ['code' => 'EMP0010', 'name' => 'Joko Firmansyah', 'position_code' => 'JOB0003', 'email' => 'joko@example.test'],
+            [
+                'code' => 'EMP0001',
+                'name' => 'Alya Pratama',
+                'position_code' => 'JOB0001',
+                'joined_at' => '2022-03-01',
+                'email' => 'alya@bintangmandiricendrawasih.co.id',
+                'phone' => '0837-8125-4401',
+                'address' => 'Jl. Kramat Asem Raya No. 18, Utan Kayu Selatan, Matraman, Jakarta Timur 13120',
+                'bank_name' => 'Bank Mandiri',
+                'bank_account_number' => '1240011837261',
+            ],
+            [
+                'code' => 'EMP0002',
+                'name' => 'Bima Saputra',
+                'position_code' => 'JOB0002',
+                'joined_at' => '2022-06-01',
+                'email' => 'bima@bintangmandiricendrawasih.co.id',
+                'phone' => '0837-8130-2275',
+                'address' => 'Jl. Pahlawan Revolusi No. 42, Pondok Bambu, Duren Sawit, Jakarta Timur 13430',
+                'bank_name' => 'BCA',
+                'bank_account_number' => '5410382917',
+            ],
+            [
+                'code' => 'EMP0003',
+                'name' => 'Citra Lestari',
+                'position_code' => 'JOB0003',
+                'joined_at' => '2023-01-02',
+                'email' => 'citra@bintangmandiricendrawasih.co.id',
+                'phone' => '0837-8147-9036',
+                'address' => 'Jl. Raya Hankam No. 77, Jatirahayu, Pondok Melati, Kota Bekasi 17414',
+                'bank_name' => 'BRI',
+                'bank_account_number' => '038701024519503',
+            ],
+            [
+                'code' => 'EMP0004',
+                'name' => 'Dimas Putra',
+                'position_code' => 'JOB0003',
+                'joined_at' => '2023-02-01',
+                'email' => 'dimas@bintangmandiricendrawasih.co.id',
+                'phone' => '0837-8152-6118',
+                'address' => 'Jl. Raya Bogor Km. 24 No. 9, Cijantung, Pasar Rebo, Jakarta Timur 13770',
+                'bank_name' => 'BCA',
+                'bank_account_number' => '6840291753',
+            ],
+            [
+                'code' => 'EMP0005',
+                'name' => 'Eka Wulandari',
+                'position_code' => 'JOB0003',
+                'joined_at' => '2023-07-03',
+                'email' => 'eka@bintangmandiricendrawasih.co.id',
+                'phone' => '0837-8163-5502',
+                'address' => 'Jl. Margonda Raya No. 215, Kemiri Muka, Beji, Kota Depok 16423',
+                'bank_name' => 'BNI',
+                'bank_account_number' => '0827461935',
+            ],
+            [
+                'code' => 'EMP0006',
+                'name' => 'Farhan Akbar',
+                'position_code' => 'JOB0003',
+                'joined_at' => '2023-10-02',
+                'email' => 'farhan@bintangmandiricendrawasih.co.id',
+                'phone' => '0837-8171-3847',
+                'address' => 'Jl. Bintara Raya No. 31, Bintara, Bekasi Barat, Kota Bekasi 17134',
+                'bank_name' => 'Bank Mandiri',
+                'bank_account_number' => '1560014928370',
+            ],
+            [
+                'code' => 'EMP0007',
+                'name' => 'Gita Maharani',
+                'position_code' => 'JOB0003',
+                'joined_at' => '2024-01-02',
+                'email' => 'gita@bintangmandiricendrawasih.co.id',
+                'phone' => '0837-8184-7290',
+                'address' => 'Jl. Otto Iskandardinata No. 56, Bidara Cina, Jatinegara, Jakarta Timur 13330',
+                'bank_name' => 'BRI',
+                'bank_account_number' => '052301017386509',
+            ],
+            [
+                'code' => 'EMP0008',
+                'name' => 'Hadi Santoso',
+                'position_code' => 'JOB0003',
+                'joined_at' => '2024-05-02',
+                'email' => 'hadi@bintangmandiricendrawasih.co.id',
+                'phone' => '0837-8196-1463',
+                'address' => 'Jl. Raya Condet No. 103, Balekambang, Kramat Jati, Jakarta Timur 13530',
+                'bank_name' => 'BCA',
+                'bank_account_number' => '7390164825',
+            ],
+            [
+                'code' => 'EMP0009',
+                'name' => 'Intan Permata',
+                'position_code' => 'JOB0003',
+                'joined_at' => '2024-09-02',
+                'email' => 'intan@bintangmandiricendrawasih.co.id',
+                'phone' => '0837-8209-8851',
+                'address' => 'Jl. Kalimalang Raya No. 12, Jakasampurna, Bekasi Barat, Kota Bekasi 17145',
+                'bank_name' => 'BNI',
+                'bank_account_number' => '0914738265',
+            ],
+            [
+                'code' => 'EMP0010',
+                'name' => 'Joko Firmansyah',
+                'position_code' => 'JOB0003',
+                'joined_at' => '2025-02-03',
+                'email' => 'joko@bintangmandiricendrawasih.co.id',
+                'phone' => '0837-8218-0639',
+                'address' => 'Jl. Akses UI No. 64, Tugu, Cimanggis, Kota Depok 16451',
+                'bank_name' => 'BRI',
+                'bank_account_number' => '071201009425507',
+            ],
         ];
 
         $positionIds = MsPosition::query()->pluck('id', 'code');
@@ -205,9 +305,14 @@ class DemoPayrollSeeder extends Seeder
                 'code' => $row['code'],
                 'name' => $row['name'],
                 'position_id' => $positionId,
-                'joined_at' => '2026-01-01',
+                'joined_at' => $row['joined_at'],
                 'resigned_at' => null,
                 'email' => $row['email'],
+                'phone' => $row['phone'],
+                'address' => $row['address'],
+                'bank_name' => $row['bank_name'],
+                'bank_account_number' => $row['bank_account_number'],
+                'bank_account_name' => $row['name'],
                 'active' => true,
             ]);
         }
@@ -325,7 +430,7 @@ class DemoPayrollSeeder extends Seeder
                     'permission_days' => $permissionDays,
                     'sick_days' => $sickDays,
                     'absent_days' => $absentDays,
-                    'notes' => 'Rekap absensi demo',
+                    'notes' => 'Rekap absensi bulanan',
                 ]);
             });
         }
@@ -345,10 +450,10 @@ class DemoPayrollSeeder extends Seeder
 
     protected function seedPayrollBatches(): void
     {
-        $finance = User::query()->where('email', 'bima@example.test')->first();
+        $finance = User::query()->where('email', 'bima@bintangmandiricendrawasih.co.id')->first();
 
         if ($finance === null) {
-            throw new RuntimeException('Akun Finance demo (bima@example.test) tidak ditemukan.');
+            throw new RuntimeException('Akun Finance demo (bima@bintangmandiricendrawasih.co.id) tidak ditemukan.');
         }
 
         Auth::setUser($finance);
@@ -367,7 +472,7 @@ class DemoPayrollSeeder extends Seeder
             $this->travelTo($history['paid_on'], function () use ($period, $history, $generateService, $updateDetailService, $approveService, $markPaidService): void {
                 $header = $generateService->execute([
                     'period' => $period,
-                    'notes' => 'Batch penggajian demo '.Carbon::parse($period)->translatedFormat('F Y'),
+                    'notes' => 'Penggajian karyawan '.Carbon::parse($period)->translatedFormat('F Y'),
                 ]);
 
                 foreach ($history['bonuses'] as $employeeCode => $bonus) {
@@ -377,7 +482,7 @@ class DemoPayrollSeeder extends Seeder
                         'bonus' => $bonus,
                         'other_deduction' => '0',
                         'other_deduction_notes' => null,
-                        'notes' => 'Bonus kinerja demo',
+                        'notes' => 'Bonus kinerja',
                     ]);
                 }
 
@@ -389,26 +494,26 @@ class DemoPayrollSeeder extends Seeder
         if (! TransPayrollHd::withTrashed()->whereDate('period', '2026-11-01')->exists()) {
             $novHeader = $generateService->execute([
                 'period' => '2026-11-01',
-                'notes' => 'Batch penggajian demo November 2026',
+                'notes' => 'Penggajian karyawan November 2026',
             ]);
 
             $novAdjustments = [
                 'EMP0003' => [
                     'bonus' => '100000',
                     'other_deduction' => '50000',
-                    'other_deduction_notes' => 'Potongan koreksi administrasi demo',
-                    'notes' => 'Bonus kinerja demo',
+                    'other_deduction_notes' => 'Potongan koreksi administrasi',
+                    'notes' => 'Bonus kinerja',
                 ],
                 'EMP0007' => [
                     'bonus' => '200000',
                     'other_deduction' => '0',
                     'other_deduction_notes' => null,
-                    'notes' => 'Bonus kinerja demo',
+                    'notes' => 'Bonus kinerja',
                 ],
                 'EMP0009' => [
                     'bonus' => '0',
                     'other_deduction' => '100000',
-                    'other_deduction_notes' => 'Potongan koreksi administrasi demo',
+                    'other_deduction_notes' => 'Potongan koreksi administrasi',
                     'notes' => null,
                 ],
             ];
@@ -427,7 +532,7 @@ class DemoPayrollSeeder extends Seeder
         if (! TransPayrollHd::withTrashed()->whereDate('period', '2026-12-01')->exists()) {
             $decHeader = $generateService->execute([
                 'period' => '2026-12-01',
-                'notes' => 'Batch penggajian demo Desember 2026',
+                'notes' => 'Penggajian karyawan Desember 2026',
             ]);
 
             $decAdjustments = [
@@ -435,18 +540,18 @@ class DemoPayrollSeeder extends Seeder
                     'bonus' => '150000',
                     'other_deduction' => '0',
                     'other_deduction_notes' => null,
-                    'notes' => 'Bonus kinerja demo',
+                    'notes' => 'Bonus kinerja',
                 ],
                 'EMP0007' => [
                     'bonus' => '100000',
                     'other_deduction' => '0',
                     'other_deduction_notes' => null,
-                    'notes' => 'Bonus kinerja demo',
+                    'notes' => 'Bonus kinerja',
                 ],
                 'EMP0008' => [
                     'bonus' => '0',
                     'other_deduction' => '25000',
-                    'other_deduction_notes' => 'Potongan koreksi administrasi demo',
+                    'other_deduction_notes' => 'Potongan koreksi administrasi',
                     'notes' => null,
                 ],
             ];

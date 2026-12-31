@@ -12,6 +12,8 @@
 
 Tanggal pengujian: **2 Desember 2026**
 Lingkungan: PHP `8.4.16`, Laravel `13.44.1`, Filament `5.12.3`, MySQL `9.5.0` (`sistem_penggajian`), server lokal `http://127.0.0.1:8099`.
+Catatan: email akun di dokumen ini adalah email saat pengujian. Sejak 31 Desember 2026 domain akun demo diganti menjadi `bintangmandiricendrawasih.co.id`.
+
 Strategi: Pengujian dilakukan **hanya melalui browser** terhadap 3 akun demo fiktif (`alya@example.test`, `bima@example.test`, `citra@example.test`), tanpa unit test / feature test backend (`phpunit` / `artisan test`), sesuai kebijakan [testing.md](testing.md).
 
 ## 1. Ringkasan Hasil Skenario
