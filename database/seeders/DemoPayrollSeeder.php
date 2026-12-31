@@ -16,6 +16,8 @@ use App\Services\Payroll\GeneratePayrollService;
 use App\Services\Payroll\MarkPayrollPaidService;
 use App\Services\Payroll\UpdatePayrollDetailService;
 use App\Services\Shared\PayrollPeriodLockService;
+use Carbon\Carbon;
+use Closure;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
@@ -23,6 +25,81 @@ use RuntimeException;
 
 class DemoPayrollSeeder extends Seeder
 {
+    /**
+     * Riwayat sebelum November 2026. Karyawan yang tidak disebut hadir penuh.
+     * Isi absences per karyawan: [izin, sakit, alpa].
+     *
+     * @var array<string, array{paid_on: string, working_days: int, absences: array<string, array{int, int, int}>, bonuses: array<string, string>}>
+     */
+    protected const HISTORY = [
+        '2026-06-01' => [
+            'paid_on' => '2026-06-30',
+            'working_days' => 22,
+            'absences' => [
+                'EMP0001' => [1, 0, 0],
+                'EMP0003' => [0, 0, 1],
+                'EMP0004' => [1, 1, 0],
+                'EMP0006' => [2, 0, 0],
+                'EMP0008' => [0, 0, 2],
+                'EMP0009' => [0, 1, 0],
+            ],
+            'bonuses' => ['EMP0005' => '100000'],
+        ],
+        '2026-07-01' => [
+            'paid_on' => '2026-07-31',
+            'working_days' => 23,
+            'absences' => [
+                'EMP0002' => [1, 0, 0],
+                'EMP0003' => [0, 0, 2],
+                'EMP0005' => [0, 2, 0],
+                'EMP0007' => [1, 0, 1],
+                'EMP0008' => [0, 0, 3],
+                'EMP0010' => [0, 1, 0],
+            ],
+            'bonuses' => ['EMP0003' => '75000', 'EMP0009' => '100000'],
+        ],
+        '2026-08-01' => [
+            'paid_on' => '2026-08-31',
+            'working_days' => 21,
+            'absences' => [
+                'EMP0001' => [2, 0, 0],
+                'EMP0004' => [1, 0, 1],
+                'EMP0005' => [0, 0, 1],
+                'EMP0006' => [0, 2, 0],
+                'EMP0008' => [1, 0, 2],
+                'EMP0010' => [1, 0, 0],
+            ],
+            'bonuses' => ['EMP0003' => '150000', 'EMP0007' => '150000'],
+        ],
+        '2026-09-01' => [
+            'paid_on' => '2026-09-30',
+            'working_days' => 22,
+            'absences' => [
+                'EMP0002' => [0, 1, 0],
+                'EMP0003' => [0, 2, 0],
+                'EMP0004' => [1, 0, 0],
+                'EMP0007' => [0, 1, 0],
+                'EMP0008' => [1, 0, 1],
+                'EMP0009' => [0, 2, 0],
+                'EMP0010' => [1, 0, 1],
+            ],
+            'bonuses' => ['EMP0006' => '100000'],
+        ],
+        '2026-10-01' => [
+            'paid_on' => '2026-10-30',
+            'working_days' => 22,
+            'absences' => [
+                'EMP0001' => [0, 1, 0],
+                'EMP0003' => [1, 0, 1],
+                'EMP0005' => [1, 0, 0],
+                'EMP0006' => [0, 2, 0],
+                'EMP0008' => [0, 0, 2],
+                'EMP0009' => [2, 1, 0],
+            ],
+            'bonuses' => ['EMP0004' => '100000', 'EMP0010' => '125000'],
+        ],
+    ];
+
     public function run(): void
     {
         if (app()->isProduction()) {
@@ -165,6 +242,52 @@ class DemoPayrollSeeder extends Seeder
             ['EMP0010', '2026-12-01', 23, 20, 1, 1, 1],
         ];
 
+        foreach (self::HISTORY as $period => $history) {
+            $this->travelTo($history['paid_on'], fn () => $this->saveAttendanceRows($this->historyAttendanceRows($period)));
+        }
+
+        $this->saveAttendanceRows($rows);
+    }
+
+    /**
+     * @return list<array{string, string, int, int, int, int, int}>
+     */
+    protected function historyAttendanceRows(string $period): array
+    {
+        $history = self::HISTORY[$period];
+        $rows = [];
+
+        foreach (range(1, 10) as $number) {
+            $code = sprintf('EMP%04d', $number);
+            [$permissionDays, $sickDays, $absentDays] = $history['absences'][$code] ?? [0, 0, 0];
+            $presentDays = $history['working_days'] - $permissionDays - $sickDays - $absentDays;
+
+            $rows[] = [$code, $period, $history['working_days'], $presentDays, $permissionDays, $sickDays, $absentDays];
+        }
+
+        return $rows;
+    }
+
+    /**
+     * Tanggal dimundurkan agar waktu input, pengesahan, dan pembayaran riwayat sesuai periodenya.
+     */
+    protected function travelTo(string $date, Closure $callback): void
+    {
+        $previousNow = Carbon::getTestNow();
+
+        try {
+            Carbon::setTestNow("{$date} 10:00:00");
+            $callback();
+        } finally {
+            Carbon::setTestNow($previousNow);
+        }
+    }
+
+    /**
+     * @param  list<array{string, string, int, int, int, int, int}>  $rows
+     */
+    protected function saveAttendanceRows(array $rows): void
+    {
         $employeeIds = MsEmployee::query()->pluck('id', 'code');
 
         foreach ($rows as [$code, $period, $workingDays, $presentDays, $permissionDays, $sickDays, $absentDays]) {
@@ -234,6 +357,33 @@ class DemoPayrollSeeder extends Seeder
         $updateDetailService = app(UpdatePayrollDetailService::class);
         $approveService = app(ApprovePayrollService::class);
         $markPaidService = app(MarkPayrollPaidService::class);
+
+        // Riwayat Juni sampai Oktober 2026 — paid
+        foreach (self::HISTORY as $period => $history) {
+            if (TransPayrollHd::withTrashed()->whereDate('period', $period)->exists()) {
+                continue;
+            }
+
+            $this->travelTo($history['paid_on'], function () use ($period, $history, $generateService, $updateDetailService, $approveService, $markPaidService): void {
+                $header = $generateService->execute([
+                    'period' => $period,
+                    'notes' => 'Batch penggajian demo '.Carbon::parse($period)->translatedFormat('F Y'),
+                ]);
+
+                foreach ($history['bonuses'] as $employeeCode => $bonus) {
+                    /** @var TransPayrollDt $detail */
+                    $detail = $header->details()->where('employee_code', $employeeCode)->firstOrFail();
+                    $updateDetailService->execute($header, $detail, [
+                        'bonus' => $bonus,
+                        'other_deduction' => '0',
+                        'other_deduction_notes' => null,
+                        'notes' => 'Bonus kinerja demo',
+                    ]);
+                }
+
+                $markPaidService->execute($approveService->execute($header->refresh()), $history['paid_on']);
+            });
+        }
 
         // 1. November 2026 — paid
         if (! TransPayrollHd::withTrashed()->whereDate('period', '2026-11-01')->exists()) {

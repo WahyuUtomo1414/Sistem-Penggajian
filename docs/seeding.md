@@ -35,12 +35,13 @@ Dataset utama mengikuti [contoh lengkap pada task 02](task/02-database-models.md
 
 - Tiga jabatan dan tepat 10 karyawan aktif bergaji penuh.
 - Sepuluh akun: 1 Admin, 1 Finance, 8 Karyawan; bootstrap Admin digunakan kembali.
-- Dua periode: November 2026 dan Desember 2026, masing-masing 10 rekap lengkap (total 20).
-- Setelah service payroll tersedia, dua batch dengan masing-masing 10 detail: November paid, Desember draft.
+- Tujuh periode: Juni sampai Desember 2026, masing-masing 10 rekap lengkap (total 70).
+- Setelah service payroll tersedia, tujuh batch dengan masing-masing 10 detail: Juni sampai November paid, Desember draft.
 - Variasi hadir, izin, sakit, alpa, bonus dan potongan tambahan sesuai tabel task 02.
+- Riwayat Juni sampai Oktober ada di konstanta `HISTORY`. Waktu input, pengesahan, dan pembayarannya dimundurkan ke akhir bulan terkait. Total net berurutan: Rp29.780.000, Rp29.735.000, Rp29.940.000, Rp29.820.000, Rp29.905.000.
 - Total net November Rp29.750.000 dan Desember Rp29.825.000 sebagai acuan verifikasi.
 
-Kasus negatif seperti karyawan nonaktif/masuk tengah bulan, absensi tidak lengkap, atau nominal tidak valid dibuat di fixture testing terpisah. Tidak menambah karyawan kesebelas atau merusak dua periode lengkap pada dataset utama. Master/akun/rekap disiapkan pada task 03; batch payroll dilengkapi setelah task 07–09, tanpa mem-bypass service.
+Kasus negatif seperti karyawan nonaktif/masuk tengah bulan, absensi tidak lengkap, atau nominal tidak valid dibuat di fixture testing terpisah. Tidak menambah karyawan kesebelas atau merusak periode lengkap pada dataset utama. Master/akun/rekap disiapkan pada task 03; batch payroll dilengkapi setelah task 07–09, tanpa mem-bypass service.
 
 Seluruh identitas/rekening fiktif. Jangan memakai data teman/karyawan nyata tanpa kebutuhan. Kredensial demo disampaikan lewat setup lokal, bukan ditulis pada dokumen publik.
 
