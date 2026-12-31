@@ -18,6 +18,7 @@ use Filament\Forms\Components\DatePicker;
 use Filament\Forms\Components\Textarea;
 use Filament\Notifications\Notification;
 use Filament\Resources\Pages\ViewRecord;
+use Filament\Support\Exceptions\Halt;
 use Illuminate\Validation\ValidationException;
 use Livewire\Attributes\On;
 
@@ -25,7 +26,26 @@ class ViewTransPayrollHd extends ViewRecord
 {
     protected static string $resource = TransPayrollHdResource::class;
 
-    #[On('refreshPayrollHeader')]
+    #[On('payrollDetailUpdated')]
+    public function refreshPayrollTotals(): void
+    {
+        $this->getRecord()->refresh();
+    }
+
+    /**
+     * Keep the modal open and show why the service rejected the input.
+     */
+    protected function notifyValidationFailure(ValidationException $exception): never
+    {
+        Notification::make()
+            ->danger()
+            ->title('Validasi gagal')
+            ->body(collect($exception->errors())->flatten()->implode(' '))
+            ->send();
+
+        throw new Halt;
+    }
+
     public function refreshPayrollHeader(): void
     {
         $this->redirect(static::getResource()::getUrl('view', ['record' => $this->getRecord()]), navigate: true);
@@ -200,7 +220,7 @@ class ViewTransPayrollHd extends ViewRecord
                             ->body('Alasan telah dicatat dan rekap absensi kembali dapat dikoreksi.')
                             ->send();
                     } catch (ValidationException $exception) {
-                        throw $exception;
+                        $this->notifyValidationFailure($exception);
                     } catch (DomainException $exception) {
                         Notification::make()
                             ->danger()
@@ -231,7 +251,12 @@ class ViewTransPayrollHd extends ViewRecord
                         ->native(false)
                         ->displayFormat('d/m/Y')
                         ->default(fn (): string => now()->toDateString())
+                        ->minDate(fn () => $this->getRecord()->approved_at?->copy()->startOfDay())
                         ->maxDate(fn () => now()->endOfDay())
+                        ->validationMessages([
+                            'after_or_equal' => 'Tanggal pembayaran aktual tidak boleh sebelum tanggal pengesahan.',
+                            'before_or_equal' => 'Tanggal pembayaran aktual tidak boleh melewati tanggal hari ini.',
+                        ])
                         ->helperText('Tidak boleh melewati hari ini dan tidak boleh sebelum tanggal pengesahan.'),
                 ])
                 ->action(function (array $data): void {
@@ -248,7 +273,7 @@ class ViewTransPayrollHd extends ViewRecord
                             ->body('Slip gaji kini dapat diakses oleh masing-masing karyawan.')
                             ->send();
                     } catch (ValidationException $exception) {
-                        throw $exception;
+                        $this->notifyValidationFailure($exception);
                     } catch (DomainException $exception) {
                         Notification::make()
                             ->danger()

@@ -6,7 +6,6 @@ use App\Models\TransAttendance;
 use App\Models\TransPayrollDt;
 use App\Models\TransPayrollHd;
 use App\Services\Shared\PayrollPeriodLockService;
-use App\Support\PayrollCalculator;
 use DomainException;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
@@ -84,14 +83,7 @@ class RecalculatePayrollService
                 $otherDeductionNotes = $existing?->other_deduction_notes;
                 $notes = $existing?->notes;
 
-                $calculated = PayrollCalculator::calculate(
-                    basicSalary: $position->basic_salary,
-                    positionAllowance: $position->position_allowance,
-                    bonus: $bonus,
-                    absentDays: (int) $attendance->absent_days,
-                    absenceDeductionPerDay: $position->absence_deduction_per_day,
-                    otherDeduction: $otherDeduction,
-                );
+                $calculated = $this->rosterResolver->calculateForEmployee($employee, $attendance, $bonus, $otherDeduction);
 
                 $attributes = [
                     'attendance_id' => $attendance->id,
@@ -155,6 +147,6 @@ class RecalculatePayrollService
                 'updated' => $updated,
                 'partial' => $partialNames,
             ];
-        });
+        }, attempts: 3);
     }
 }

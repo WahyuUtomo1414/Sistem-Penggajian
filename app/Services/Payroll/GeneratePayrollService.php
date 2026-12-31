@@ -9,7 +9,6 @@ use App\Models\TransPayrollDt;
 use App\Models\TransPayrollHd;
 use App\Services\Shared\GenerateCodeService;
 use App\Services\Shared\PayrollPeriodLockService;
-use App\Support\PayrollCalculator;
 use DomainException;
 use Illuminate\Database\QueryException;
 use Illuminate\Support\Facades\Auth;
@@ -99,14 +98,7 @@ class GeneratePayrollService
                     $attendance = $attendances->get($employee->id);
                     $position = $employee->position;
 
-                    $calculated = PayrollCalculator::calculate(
-                        basicSalary: $position->basic_salary,
-                        positionAllowance: $position->position_allowance,
-                        bonus: '0.000000',
-                        absentDays: (int) $attendance->absent_days,
-                        absenceDeductionPerDay: $position->absence_deduction_per_day,
-                        otherDeduction: '0.000000',
-                    );
+                    $calculated = $this->rosterResolver->calculateForEmployee($employee, $attendance);
 
                     TransPayrollDt::query()->create([
                         'payroll_hd_id' => $header->id,
@@ -149,7 +141,7 @@ class GeneratePayrollService
                     ->log('Batch penggajian draft berhasil dibuat');
 
                 return $header->load(['status', 'details']);
-            });
+            }, attempts: 3);
         } catch (QueryException $exception) {
             if (($exception->errorInfo[0] ?? null) === '23000') {
                 throw ValidationException::withMessages([

@@ -192,7 +192,7 @@ class DetailsRelationManager extends RelationManager
                         /** @var TransPayrollDt $record */
                         try {
                             $updated = app(UpdatePayrollDetailService::class)->execute($owner, $record, $data);
-                            $this->dispatch('refreshPayrollHeader');
+                            $this->dispatch('payrollDetailUpdated');
 
                             return $updated;
                         } catch (ValidationException $exception) {

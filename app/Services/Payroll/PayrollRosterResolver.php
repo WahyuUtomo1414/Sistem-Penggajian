@@ -7,9 +7,11 @@ use App\Models\TransAttendance;
 use App\Models\TransPayrollDt;
 use App\Models\TransPayrollHd;
 use App\Support\MoneyFormatter;
+use App\Support\PayrollCalculator;
 use Carbon\CarbonInterface;
 use DomainException;
 use Illuminate\Support\Collection;
+use Illuminate\Validation\ValidationException;
 
 class PayrollRosterResolver
 {
@@ -165,6 +167,33 @@ class PayrollRosterResolver
         }
 
         return $differences;
+    }
+
+    /**
+     * Calculate one employee and name them when the amounts cannot be processed.
+     *
+     * @return array<string, string>
+     */
+    public function calculateForEmployee(
+        MsEmployee $employee,
+        TransAttendance $attendance,
+        string $bonus = '0.000000',
+        string $otherDeduction = '0.000000',
+    ): array {
+        try {
+            return PayrollCalculator::calculate(
+                basicSalary: $employee->position->basic_salary,
+                positionAllowance: $employee->position->position_allowance,
+                bonus: $bonus,
+                absentDays: (int) $attendance->absent_days,
+                absenceDeductionPerDay: $employee->position->absence_deduction_per_day,
+                otherDeduction: $otherDeduction,
+            );
+        } catch (ValidationException $exception) {
+            $messages = collect($exception->errors())->flatten()->implode(' ');
+
+            throw new DomainException("{$employee->code} — {$employee->name}: {$messages}", previous: $exception);
+        }
     }
 
     public function recomputeHeaderTotals(TransPayrollHd $header): TransPayrollHd
