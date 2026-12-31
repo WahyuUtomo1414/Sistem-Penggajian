@@ -6,6 +6,7 @@ use App\Models\TransPayrollDt;
 use App\Services\Payroll\PayrollPdfDataService;
 use App\Services\Payroll\PayrollReportService;
 use Barryvdh\DomPDF\Facade\Pdf;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Auth;
@@ -47,6 +48,10 @@ class PayrollPdfController extends Controller
 
         $period = $request->query('period');
         $status = $request->query('status');
+
+        if ($period !== null && (! is_string($period) || ! Carbon::canBeCreatedFromFormat($period, 'Y-m-d'))) {
+            abort(404);
+        }
 
         $data = $this->reportService->buildReport(
             is_string($period) ? $period : null,

@@ -42,6 +42,13 @@ class PayrollReport extends Page
         $this->status = 'all';
     }
 
+    public function updatedPeriod(): void
+    {
+        if (! array_key_exists($this->period, $this->getPeriodOptions())) {
+            $this->period = now()->startOfMonth()->toDateString();
+        }
+    }
+
     /**
      * @return array<string, string>
      */
