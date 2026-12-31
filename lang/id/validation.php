@@ -1,21 +1,28 @@
 <?php
 
 return [
-    'required' => ':attribute wajib diisi.',
-    'email' => ':attribute harus berupa alamat email yang valid.',
-    'unique' => ':attribute sudah digunakan.',
-    'integer' => ':attribute harus berupa bilangan bulat.',
-    'numeric' => ':attribute harus berupa angka.',
+    'required' => ':Attribute wajib diisi.',
+    'email' => ':Attribute harus berupa alamat email yang valid.',
+    'unique' => ':Attribute sudah digunakan.',
+    'integer' => ':Attribute harus berupa bilangan bulat.',
+    'numeric' => ':Attribute harus berupa angka.',
     'min' => [
-        'numeric' => ':attribute minimal bernilai :min.',
-        'string' => ':attribute minimal terdiri dari :min karakter.',
+        'numeric' => ':Attribute minimal bernilai :min.',
+        'string' => ':Attribute minimal terdiri dari :min karakter.',
     ],
     'max' => [
-        'numeric' => ':attribute maksimal bernilai :max.',
-        'string' => ':attribute maksimal terdiri dari :max karakter.',
+        'numeric' => ':Attribute maksimal bernilai :max.',
+        'string' => ':Attribute maksimal terdiri dari :max karakter.',
     ],
-    'date' => ':attribute harus berupa tanggal yang valid.',
-    'after_or_equal' => ':attribute tidak boleh sebelum :date.',
+    'date' => ':Attribute harus berupa tanggal yang valid.',
+    'in' => ':Attribute yang dipilih tidak valid.',
+    'exists' => ':Attribute yang dipilih tidak valid.',
+    'string' => ':Attribute harus berupa teks.',
+    'boolean' => ':Attribute harus bernilai ya atau tidak.',
+    'same' => ':Attribute harus sama dengan :other.',
+    'current_password' => 'Kata sandi saat ini tidak sesuai.',
+    'before_or_equal' => ':Attribute tidak boleh melewati :date.',
+    'after_or_equal' => ':Attribute tidak boleh sebelum :date.',
 
     'attributes' => [
         'code' => 'Kode',
