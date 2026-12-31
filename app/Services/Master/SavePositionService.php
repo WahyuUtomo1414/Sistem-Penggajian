@@ -91,6 +91,6 @@ class SavePositionService
                 ->log('Data jabatan diperbarui');
 
             return $locked->refresh();
-        });
+        }, attempts: 3);
     }
 }

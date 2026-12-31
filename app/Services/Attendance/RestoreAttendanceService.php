@@ -35,6 +35,6 @@ class RestoreAttendanceService
                 ->log('Rekap absensi dipulihkan');
 
             return $locked->refresh();
-        });
+        }, attempts: 3);
     }
 }

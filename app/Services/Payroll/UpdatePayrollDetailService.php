@@ -100,6 +100,6 @@ class UpdatePayrollDetailService
                 ->log('Komponen slip gaji karyawan diperbarui');
 
             return $lockedDetail->refresh();
-        });
+        }, attempts: 3);
     }
 }

@@ -90,6 +90,6 @@ class ApprovePayrollService
                 ->log('Batch penggajian disahkan');
 
             return $lockedHeader->refresh()->load(['status', 'approvedBy', 'paidBy']);
-        });
+        }, attempts: 3);
     }
 }

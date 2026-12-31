@@ -83,6 +83,6 @@ class MarkPayrollPaidService
                 ->log('Batch penggajian ditandai Dibayar');
 
             return $lockedHeader->refresh()->load(['status', 'approvedBy', 'paidBy']);
-        });
+        }, attempts: 3);
     }
 }

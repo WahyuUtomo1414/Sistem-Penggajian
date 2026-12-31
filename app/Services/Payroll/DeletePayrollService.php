@@ -50,6 +50,6 @@ class DeletePayrollService
                     'details_count' => $affectedCount,
                 ])
                 ->log('Batch penggajian draft dihapus (soft delete)');
-        });
+        }, attempts: 3);
     }
 }

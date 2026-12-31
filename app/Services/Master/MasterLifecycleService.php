@@ -42,6 +42,6 @@ class MasterLifecycleService
                 ->log($restore ? 'Data master dipulihkan' : 'Data master dihapus (soft delete)');
 
             return true;
-        });
+        }, attempts: 3);
     }
 }

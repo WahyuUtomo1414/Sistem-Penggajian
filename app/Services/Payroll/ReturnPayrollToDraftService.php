@@ -69,6 +69,6 @@ class ReturnPayrollToDraftService
                 ->log('Batch penggajian dikembalikan ke Draft');
 
             return $lockedHeader->refresh()->load(['status', 'approvedBy', 'paidBy']);
-        });
+        }, attempts: 3);
     }
 }

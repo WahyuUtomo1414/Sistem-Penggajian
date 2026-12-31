@@ -118,7 +118,7 @@ class SaveEmployeeService
                 ->log('Data karyawan diperbarui');
 
             return $locked->refresh();
-        });
+        }, attempts: 3);
     }
 
     protected function nullableString(mixed $value): ?string

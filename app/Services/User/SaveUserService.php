@@ -165,6 +165,6 @@ class SaveUserService
                 ->log('Akun pengguna baru dibuat');
 
             return $created->refresh();
-        });
+        }, attempts: 3);
     }
 }

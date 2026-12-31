@@ -48,6 +48,6 @@ class UpdatePayrollNotesService
                 ->log('Catatan batch penggajian diperbarui');
 
             return $lockedHeader->refresh();
-        });
+        }, attempts: 3);
     }
 }

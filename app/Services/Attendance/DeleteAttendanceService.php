@@ -33,6 +33,6 @@ class DeleteAttendanceService
                     'period' => $locked->period->toDateString(),
                 ])
                 ->log('Rekap absensi dihapus (soft delete)');
-        });
+        }, attempts: 3);
     }
 }

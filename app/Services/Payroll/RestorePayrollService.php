@@ -75,6 +75,6 @@ class RestorePayrollService
                 'needs_recalculate' => $differences !== [],
                 'differences' => $differences,
             ];
-        });
+        }, attempts: 3);
     }
 }

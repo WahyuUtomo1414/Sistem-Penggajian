@@ -177,7 +177,7 @@ class SaveAttendanceService
                     ->log('Rekap absensi diperbarui');
 
                 return $locked->refresh();
-            });
+            }, attempts: 3);
         } catch (QueryException $exception) {
             if (($exception->errorInfo[0] ?? null) === '23000') {
                 throw ValidationException::withMessages([
