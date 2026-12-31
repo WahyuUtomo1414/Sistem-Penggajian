@@ -3,22 +3,32 @@
 @source '../../../../app/Filament/**/*';
 @source '../../../../resources/views/filament/**/*';
 
-/* Clean White Sidebar + BMC Red Active/Hover Theme (Light Mode Only) */
-.fi-topbar {
-    min-height: 4.5rem;
+/* Sidebar merah BMC dengan tulisan putih; area nama perusahaan menyatu dengan sidebar */
+:root {
+    --bmc-sidebar: #b91c1c;
+    --bmc-sidebar-hover: rgba(255, 255, 255, 0.12);
+    --bmc-sidebar-active: rgba(255, 255, 255, 0.2);
+}
+
+.bmc-brand-name {
+    display: flex;
+    align-items: center;
+    height: 100%;
+    color: #ffffff;
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.25;
+    white-space: nowrap;
 }
 
 @media (min-width: 1024px) {
-    .fi-topbar-start {
-        width: var(--sidebar-width, 20rem);
-        margin-inline-start: -1.5rem;
-        justify-content: center;
-    }
-
-    .fi-topbar-start > a {
-        width: 100%;
-        display: flex;
-        justify-content: center;
+    .fi-topbar {
+        background-image: linear-gradient(
+            to right,
+            var(--bmc-sidebar) 0,
+            var(--bmc-sidebar) var(--sidebar-width, 20rem),
+            #ffffff var(--sidebar-width, 20rem)
+        );
     }
 }
 
@@ -26,59 +36,52 @@
 .fi-sidebar .fi-sidebar-header,
 .fi-sidebar .fi-sidebar-nav,
 .fi-sidebar .fi-sidebar-footer {
-    background-color: #ffffff;
+    background-color: var(--bmc-sidebar);
 }
 
-.fi-sidebar {
-    border-right: 1px solid #e5e7eb;
+.fi-sidebar .fi-sidebar-item-label,
+.fi-sidebar .fi-sidebar-item-icon,
+.fi-sidebar .fi-sidebar-group-collapse-btn,
+.fi-sidebar .fi-sidebar-group-collapse-btn .fi-icon {
+    color: #ffffff;
 }
 
 .fi-sidebar .fi-sidebar-item-label {
-    color: #374151;
     font-weight: 500;
 }
 
-.fi-sidebar .fi-sidebar-item-icon {
-    color: #6b7280;
-}
-
 .fi-sidebar .fi-sidebar-group-label {
-    color: #9ca3af;
+    color: rgba(255, 255, 255, 0.85);
     font-size: 0.72rem;
     font-weight: 600;
     letter-spacing: 0.04em;
     text-transform: uppercase;
 }
 
-.fi-sidebar .fi-sidebar-group-collapse-btn {
-    color: #9ca3af;
-}
-
 .fi-sidebar .fi-sidebar-item-btn,
 .fi-sidebar .fi-sidebar-group-btn {
-    border-radius: 0.625rem;
-    transition: background-color 150ms ease, color 150ms ease;
+    border-radius: 0.75rem;
+    transition: background-color 150ms ease;
 }
 
-/* Hover state (inactive items) */
-.fi-sidebar .fi-sidebar-item:not(.fi-active) > .fi-sidebar-item-btn:hover {
-    background-color: #fef2f2;
+.fi-sidebar .fi-sidebar-item-btn:hover,
+.fi-sidebar .fi-sidebar-item-btn:focus-visible {
+    background-color: var(--bmc-sidebar-hover);
 }
 
-.fi-sidebar .fi-sidebar-item:not(.fi-active) > .fi-sidebar-item-btn:hover .fi-sidebar-item-label,
-.fi-sidebar .fi-sidebar-item:not(.fi-active) > .fi-sidebar-item-btn:hover .fi-sidebar-item-icon {
-    color: #dc2626;
+.fi-sidebar .fi-sidebar-item-btn:focus-visible,
+.fi-sidebar .fi-sidebar-group-collapse-btn:focus-visible {
+    outline: 2px solid #ffffff;
+    outline-offset: -2px;
 }
 
-/* Active item state — solid BMC Red */
+/* Menu aktif dibedakan dengan garis kiri, bukan warna saja */
 .fi-sidebar .fi-sidebar-item.fi-active > .fi-sidebar-item-btn,
 .fi-sidebar .fi-sidebar-item.fi-active > .fi-sidebar-item-btn:hover {
-    background-color: #dc2626;
-    box-shadow: 0 1px 2px rgba(220, 38, 38, 0.25);
+    background-color: var(--bmc-sidebar-active);
+    box-shadow: inset 3px 0 0 #ffffff;
 }
 
-.fi-sidebar .fi-sidebar-item.fi-active > .fi-sidebar-item-btn .fi-sidebar-item-label,
-.fi-sidebar .fi-sidebar-item.fi-active > .fi-sidebar-item-btn .fi-sidebar-item-icon {
-    color: #ffffff;
+.fi-sidebar .fi-sidebar-item.fi-active > .fi-sidebar-item-btn .fi-sidebar-item-label {
     font-weight: 600;
 }

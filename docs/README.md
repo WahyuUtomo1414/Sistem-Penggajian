@@ -13,7 +13,7 @@ Status: **fitur Task 00–12 selesai dan uji menyeluruh lewat browser pada 24 De
 | [permissions.md](permissions.md) | Tiga role dan batas akses sampai tingkat record |
 | [filament-resource.md](filament-resource.md) | Struktur Resource, form, table, infolist, dan action per modul |
 | [filament-lifecycle-hook.md](filament-lifecycle-hook.md) | Pemanggilan service dari Filament dan penanganan error |
-| [filament-custom.md](filament-custom.md) | Tema sidebar putih-merah BMC, branding, dan login bawaan Filament |
+| [filament-custom.md](filament-custom.md) | Tema sidebar merah BMC, branding, dan login bawaan Filament |
 | [filament-features.md](filament-features.md) | Dashboard, laporan, PDF slip, dan activity log |
 | [seeding.md](seeding.md) | Urutan data awal dan data demonstrasi |
 | [testing.md](testing.md) | Skenario penerimaan, hitungan, izin, dan konkurensi |
