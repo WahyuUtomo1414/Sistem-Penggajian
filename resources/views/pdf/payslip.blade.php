@@ -96,6 +96,12 @@
         .text-center {
             text-align: center;
         }
+        .data-table th.text-right {
+            text-align: right;
+        }
+        .data-table th.text-center {
+            text-align: center;
+        }
         .total-row {
             background-color: #f3f4f6;
             font-weight: bold;

@@ -1,5 +1,5 @@
 @php
-    $isAuthPage = request()->routeIs('filament.dashboard.auth.*');
+    $isAuthPage = auth()->guest();
     $companyName = (string) config('app.name', 'PT Bintang Mandiri Cendrawasih');
 @endphp
 

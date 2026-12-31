@@ -30,7 +30,7 @@ class DashboardPanelProvider extends PanelProvider
             ->darkMode(false)
             ->brandName(fn (): string => (string) config('app.name', 'PT Bintang Mandiri Cendrawasih'))
             ->brandLogo(fn () => view('filament.brand-logo'))
-            ->brandLogoHeight(fn (): string => request()->routeIs('filament.dashboard.auth.*') ? '6rem' : '4rem')
+            ->brandLogoHeight(fn (): string => auth()->guest() ? '6rem' : '4rem')
             ->favicon(asset('images/bmc-favicon.png'))
             ->login()
             ->profile(isSimple: false)
