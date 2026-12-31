@@ -21,16 +21,16 @@ class DemoUserSeeder extends Seeder
         $bootstrapEmail = trim((string) config('payroll.seed.admin_email', ''));
 
         $demoUsers = [
-            ['employee_code' => 'EMP0001', 'email' => 'alya@bintangmandiricendrawasih.co.id', 'role' => RoleName::Admin->value],
-            ['employee_code' => 'EMP0002', 'email' => 'bima@bintangmandiricendrawasih.co.id', 'role' => RoleName::Finance->value],
-            ['employee_code' => 'EMP0003', 'email' => 'citra@bintangmandiricendrawasih.co.id', 'role' => RoleName::Employee->value],
-            ['employee_code' => 'EMP0004', 'email' => 'dimas@bintangmandiricendrawasih.co.id', 'role' => RoleName::Employee->value],
-            ['employee_code' => 'EMP0005', 'email' => 'eka@bintangmandiricendrawasih.co.id', 'role' => RoleName::Employee->value],
-            ['employee_code' => 'EMP0006', 'email' => 'farhan@bintangmandiricendrawasih.co.id', 'role' => RoleName::Employee->value],
-            ['employee_code' => 'EMP0007', 'email' => 'gita@bintangmandiricendrawasih.co.id', 'role' => RoleName::Employee->value],
-            ['employee_code' => 'EMP0008', 'email' => 'hadi@bintangmandiricendrawasih.co.id', 'role' => RoleName::Employee->value],
-            ['employee_code' => 'EMP0009', 'email' => 'intan@bintangmandiricendrawasih.co.id', 'role' => RoleName::Employee->value],
-            ['employee_code' => 'EMP0010', 'email' => 'joko@bintangmandiricendrawasih.co.id', 'role' => RoleName::Employee->value],
+            ['employee_code' => 'EMP0001', 'email' => 'alya@bmc.co.id', 'role' => RoleName::Admin->value],
+            ['employee_code' => 'EMP0002', 'email' => 'bima@bmc.co.id', 'role' => RoleName::Finance->value],
+            ['employee_code' => 'EMP0003', 'email' => 'citra@bmc.co.id', 'role' => RoleName::Employee->value],
+            ['employee_code' => 'EMP0004', 'email' => 'dimas@bmc.co.id', 'role' => RoleName::Employee->value],
+            ['employee_code' => 'EMP0005', 'email' => 'eka@bmc.co.id', 'role' => RoleName::Employee->value],
+            ['employee_code' => 'EMP0006', 'email' => 'farhan@bmc.co.id', 'role' => RoleName::Employee->value],
+            ['employee_code' => 'EMP0007', 'email' => 'gita@bmc.co.id', 'role' => RoleName::Employee->value],
+            ['employee_code' => 'EMP0008', 'email' => 'hadi@bmc.co.id', 'role' => RoleName::Employee->value],
+            ['employee_code' => 'EMP0009', 'email' => 'intan@bmc.co.id', 'role' => RoleName::Employee->value],
+            ['employee_code' => 'EMP0010', 'email' => 'joko@bmc.co.id', 'role' => RoleName::Employee->value],
         ];
 
         $actor = Auth::user();

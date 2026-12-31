@@ -175,7 +175,7 @@ class DemoPayrollSeeder extends Seeder
                 'name' => 'Alya Pratama',
                 'position_code' => 'JOB0001',
                 'joined_at' => '2022-03-01',
-                'email' => 'alya@bintangmandiricendrawasih.co.id',
+                'email' => 'alya@bmc.co.id',
                 'phone' => '0837-8125-4401',
                 'address' => 'Jl. Kramat Asem Raya No. 18, Utan Kayu Selatan, Matraman, Jakarta Timur 13120',
                 'bank_name' => 'Bank Mandiri',
@@ -186,7 +186,7 @@ class DemoPayrollSeeder extends Seeder
                 'name' => 'Bima Saputra',
                 'position_code' => 'JOB0002',
                 'joined_at' => '2022-06-01',
-                'email' => 'bima@bintangmandiricendrawasih.co.id',
+                'email' => 'bima@bmc.co.id',
                 'phone' => '0837-8130-2275',
                 'address' => 'Jl. Pahlawan Revolusi No. 42, Pondok Bambu, Duren Sawit, Jakarta Timur 13430',
                 'bank_name' => 'BCA',
@@ -197,7 +197,7 @@ class DemoPayrollSeeder extends Seeder
                 'name' => 'Citra Lestari',
                 'position_code' => 'JOB0003',
                 'joined_at' => '2023-01-02',
-                'email' => 'citra@bintangmandiricendrawasih.co.id',
+                'email' => 'citra@bmc.co.id',
                 'phone' => '0837-8147-9036',
                 'address' => 'Jl. Raya Hankam No. 77, Jatirahayu, Pondok Melati, Kota Bekasi 17414',
                 'bank_name' => 'BRI',
@@ -208,7 +208,7 @@ class DemoPayrollSeeder extends Seeder
                 'name' => 'Dimas Putra',
                 'position_code' => 'JOB0003',
                 'joined_at' => '2023-02-01',
-                'email' => 'dimas@bintangmandiricendrawasih.co.id',
+                'email' => 'dimas@bmc.co.id',
                 'phone' => '0837-8152-6118',
                 'address' => 'Jl. Raya Bogor Km. 24 No. 9, Cijantung, Pasar Rebo, Jakarta Timur 13770',
                 'bank_name' => 'BCA',
@@ -219,7 +219,7 @@ class DemoPayrollSeeder extends Seeder
                 'name' => 'Eka Wulandari',
                 'position_code' => 'JOB0003',
                 'joined_at' => '2023-07-03',
-                'email' => 'eka@bintangmandiricendrawasih.co.id',
+                'email' => 'eka@bmc.co.id',
                 'phone' => '0837-8163-5502',
                 'address' => 'Jl. Margonda Raya No. 215, Kemiri Muka, Beji, Kota Depok 16423',
                 'bank_name' => 'BNI',
@@ -230,7 +230,7 @@ class DemoPayrollSeeder extends Seeder
                 'name' => 'Farhan Akbar',
                 'position_code' => 'JOB0003',
                 'joined_at' => '2023-10-02',
-                'email' => 'farhan@bintangmandiricendrawasih.co.id',
+                'email' => 'farhan@bmc.co.id',
                 'phone' => '0837-8171-3847',
                 'address' => 'Jl. Bintara Raya No. 31, Bintara, Bekasi Barat, Kota Bekasi 17134',
                 'bank_name' => 'Bank Mandiri',
@@ -241,7 +241,7 @@ class DemoPayrollSeeder extends Seeder
                 'name' => 'Gita Maharani',
                 'position_code' => 'JOB0003',
                 'joined_at' => '2024-01-02',
-                'email' => 'gita@bintangmandiricendrawasih.co.id',
+                'email' => 'gita@bmc.co.id',
                 'phone' => '0837-8184-7290',
                 'address' => 'Jl. Otto Iskandardinata No. 56, Bidara Cina, Jatinegara, Jakarta Timur 13330',
                 'bank_name' => 'BRI',
@@ -252,7 +252,7 @@ class DemoPayrollSeeder extends Seeder
                 'name' => 'Hadi Santoso',
                 'position_code' => 'JOB0003',
                 'joined_at' => '2024-05-02',
-                'email' => 'hadi@bintangmandiricendrawasih.co.id',
+                'email' => 'hadi@bmc.co.id',
                 'phone' => '0837-8196-1463',
                 'address' => 'Jl. Raya Condet No. 103, Balekambang, Kramat Jati, Jakarta Timur 13530',
                 'bank_name' => 'BCA',
@@ -263,7 +263,7 @@ class DemoPayrollSeeder extends Seeder
                 'name' => 'Intan Permata',
                 'position_code' => 'JOB0003',
                 'joined_at' => '2024-09-02',
-                'email' => 'intan@bintangmandiricendrawasih.co.id',
+                'email' => 'intan@bmc.co.id',
                 'phone' => '0837-8209-8851',
                 'address' => 'Jl. Kalimalang Raya No. 12, Jakasampurna, Bekasi Barat, Kota Bekasi 17145',
                 'bank_name' => 'BNI',
@@ -274,7 +274,7 @@ class DemoPayrollSeeder extends Seeder
                 'name' => 'Joko Firmansyah',
                 'position_code' => 'JOB0003',
                 'joined_at' => '2025-02-03',
-                'email' => 'joko@bintangmandiricendrawasih.co.id',
+                'email' => 'joko@bmc.co.id',
                 'phone' => '0837-8218-0639',
                 'address' => 'Jl. Akses UI No. 64, Tugu, Cimanggis, Kota Depok 16451',
                 'bank_name' => 'BRI',
@@ -450,10 +450,10 @@ class DemoPayrollSeeder extends Seeder
 
     protected function seedPayrollBatches(): void
     {
-        $finance = User::query()->where('email', 'bima@bintangmandiricendrawasih.co.id')->first();
+        $finance = User::query()->where('email', 'bima@bmc.co.id')->first();
 
         if ($finance === null) {
-            throw new RuntimeException('Akun Finance demo (bima@bintangmandiricendrawasih.co.id) tidak ditemukan.');
+            throw new RuntimeException('Akun Finance demo (bima@bmc.co.id) tidak ditemukan.');
         }
 
         Auth::setUser($finance);
