@@ -1,16 +1,18 @@
 # Fitur Pendukung Filament
 
-Status: rancangan. Fitur inti Resource ada di [filament-resource.md](filament-resource.md).
+Status: telah diimplementasikan. Fitur inti Resource ada di [filament-resource.md](filament-resource.md); hasil uji ada di [testing-results.md](testing-results.md).
 
 ## 1. Dashboard sederhana per role
 
 | Role | Isi |
 | --- | --- |
-| Admin | Jumlah karyawan aktif dan kelengkapan absensi periode yang dipilih |
-| Finance | Status batch, jumlah karyawan digaji, total gaji bersih periode terpilih |
-| Karyawan | Slip paid terbaru milik sendiri dan tautan riwayat pribadi |
+| Admin | `AdminAttendanceOverview`: jumlah karyawan aktif, jabatan aktif, dan rekap absensi bulan berjalan. `AdminMissingAttendanceTable`: karyawan aktif yang bekerja pada bulan berjalan dan belum direkap |
+| Finance | `FinancePayrollOverview`: status batch, jumlah karyawan digaji, dan total gaji bersih. `FinancePayrollTrendChart`: grafik batang gaji kotor dan bersih 6 periode terakhir. `FinancePayrollHistoryTable`: 5 batch terbaru |
+| Karyawan | `EmployeePayslipOverview`: slip paid terbaru milik sendiri. `EmployeeRecentPayslipsTable`: 5 slip paid terbaru beserta tombol unduh PDF |
 
-Tidak perlu chart kompleks. Widget memakai izin dan query scope masing-masing; jangan memuat total payroll perusahaan lalu menyembunyikannya di Blade untuk Karyawan. Widget Admin tidak memuat nominal payroll.
+Setiap role juga dapat membuka halaman profil bawaan Filament untuk akunnya sendiri. Grafik Finance memuat semua status batch, sehingga angkanya bukan pengeluaran aktual. Grafik, tabel dasbor, dan halaman profil ditambahkan pada commit `354452a`, lalu diuji pada 24 Desember 2026.
+
+Widget memakai izin dan query scope masing-masing; jangan memuat total payroll perusahaan lalu menyembunyikannya di Blade untuk Karyawan. Widget Admin tidak memuat nominal payroll.
 
 ## 2. Slip PDF
 
@@ -27,7 +29,7 @@ Isi minimum:
 
 Draft diberi penanda **DRAFT — Belum Disahkan**; approved diberi **Disahkan — Belum Dicatat Dibayar**; paid menjadi slip final. Tidak membuat tanda tangan digital palsu atau menganggap status paid sebagai bukti transfer bank.
 
-Path target Blade: `resources/views/pdf/payslip.blade.php` dan partial bersama untuk header/footer bila diperlukan. Renderer PDF yang kompatibel dipilih saat implementasi. File tidak disimpan di storage public. Nama unduhan menggunakan nomor slip yang disanitasi, tanpa memasukkan input nama file bebas.
+Path Blade: `resources/views/pdf/payslip.blade.php` dan partial bersama untuk header/footer bila diperlukan. PDF dirender dengan `barryvdh/laravel-dompdf`. File tidak disimpan di storage public. Nama unduhan menggunakan nomor slip yang disanitasi, tanpa memasukkan input nama file bebas.
 
 ## 3. Laporan penggajian
 

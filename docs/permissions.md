@@ -1,6 +1,6 @@
 # Role dan Permission
 
-Status: rancangan. Acuan: [srs.md](srs.md), [database.md](database.md).
+Status: telah diimplementasikan melalui policy dan `RolePermissionSeeder`. Acuan: [srs.md](srs.md), [database.md](database.md).
 
 ## 1. Role tetap
 

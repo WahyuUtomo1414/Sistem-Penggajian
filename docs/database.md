@@ -1,6 +1,6 @@
 # Rancangan Database Sistem Informasi Penggajian
 
-Status: **usulan awal, belum berupa migration atau database terimplementasi**. Disusun 1 Desember 2026.
+Status: **telah diimplementasikan sebagai migration dan model**. Rancangan disusun 1 Desember 2026.
 
 Dokumen ini memberikan gambaran database aplikasi penggajian berbasis Laravel dan Filament untuk skripsi. Acuan teknis adalah file Markdown yang langsung berada di folder `docs` proyek Sanitra, khususnya `database.md`, `architecture.md`, `filament-resource.md`, dan `filament-lifecycle-hook.md`. Tidak memakai dokumen dari subfolder Sanitra.
 

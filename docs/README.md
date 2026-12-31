@@ -1,6 +1,6 @@
 # Dokumentasi Sistem Informasi Penggajian
 
-Status: **fitur Task 00–12 dan dokumen rilis telah diimplementasikan; perbaikan review sudah ditulis, tetapi regresi browser menyeluruh Task 13 serta kesiapan rilis Task 14 masih pending. Deployment ke hosting belum dilakukan.** Hasil browser terdahulu bukan bukti retest perbaikan terbaru; lihat [bug-log.md](bug-log.md).
+Status: **fitur Task 00–12 selesai dan uji menyeluruh lewat browser pada 24 Desember 2026 lulus.** Uji mencakup T-01 sampai T-22, dua sesi serentak, rerun seeder, tampilan dan PDF. Batas pengujian dicatat di [testing-results.md](testing-results.md) bagian 6.4 dan perbaikannya di [bug-log.md](bug-log.md). Deployment ke hosting belum dilakukan.
 
 ## Urutan baca
 
@@ -13,12 +13,15 @@ Status: **fitur Task 00–12 dan dokumen rilis telah diimplementasikan; perbaika
 | [permissions.md](permissions.md) | Tiga role dan batas akses sampai tingkat record |
 | [filament-resource.md](filament-resource.md) | Struktur Resource, form, table, infolist, dan action per modul |
 | [filament-lifecycle-hook.md](filament-lifecycle-hook.md) | Pemanggilan service dari Filament dan penanganan error |
-| [filament-custom.md](filament-custom.md) | Tema sidebar Sanitra; login bawaan Filament |
+| [filament-custom.md](filament-custom.md) | Tema sidebar putih-merah BMC, branding, dan login bawaan Filament |
 | [filament-features.md](filament-features.md) | Dashboard, laporan, PDF slip, dan activity log |
 | [seeding.md](seeding.md) | Urutan data awal dan data demonstrasi |
 | [testing.md](testing.md) | Skenario penerimaan, hitungan, izin, dan konkurensi |
 | [testing-checklist.md](testing-checklist.md) | Daftar 22 skenario, histori cakupan, urutan full flow dan status retest |
 | [bug-log.md](bug-log.md) | Temuan review, perbaikan, kendala dan status retest aktual |
+| [testing-results.md](testing-results.md) | Hasil aktual pengujian browser per sesi dan batas cakupannya |
+| [user-guide.md](user-guide.md) | Panduan singkat untuk Admin, Finance, dan Karyawan |
+| [deployment.md](deployment.md) | Panduan deployment, backup, dan pemulihan |
 | [implementation.md](implementation.md) | Tahapan pengerjaan dan persiapan menjalankan aplikasi |
 | [task/README.md](task/README.md) | Task implementasi per file, dependensi, target file dan kriteria selesai |
 
@@ -31,7 +34,7 @@ Status: **fitur Task 00–12 dan dokumen rilis telah diimplementasikan; perbaika
 - Snapshot menjaga data slip lama dari perubahan master.
 - Base model menyatukan audit dan soft delete; bukan tabel bernama basemodel.
 - Filament modular, service untuk business logic, Eloquent untuk relasi/cast, enum untuk nilai tetap.
-- Kustomisasi visual hanya sidebar; halaman login menggunakan bawaan Filament.
+- Kustomisasi visual terbatas pada sidebar, area logo topbar, dan branding BMC; halaman login tetap menggunakan komponen bawaan Filament.
 - Pengujian melalui browser saja (manual/black-box atau otomatisasi browser); tanpa unit test/feature test backend.
 
 ## Sumber acuan dan prioritas
@@ -40,4 +43,4 @@ Jurnal JASIKA 2023 tentang penggajian Laravel menjadi referensi penelitian. Doku
 
 Untuk proyek ini, scope di PRD/SRS dan matriks permissions berlaku. Database menjadi acuan schema; architecture menjadi acuan layer dan base model; dokumen Filament mengatur presentasi serta integrasi. Bila ada perbedaan, selaraskan dokumen sebelum implementasi, jangan menyalin fitur bisnis Sanitra yang tidak berkaitan dengan payroll.
 
-Versi API Filament pada contoh Sanitra adalah acuan pola, bukan jaminan versi paket yang sudah terpasang di repo ini. Versi final dan signature API diverifikasi saat instalasi; contoh potongan kode di dokumen bukan kode yang sudah dijalankan.
+Versi API Filament pada contoh Sanitra adalah acuan pola. Versi paket yang terpasang tercatat di [implementation.md](implementation.md) dan `composer.lock`; bila potongan kode di dokumen berbeda dengan kode aplikasi, kode aplikasi yang berlaku.

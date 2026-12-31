@@ -1,6 +1,6 @@
 # Product Requirements: Sistem Informasi Penggajian
 
-Status: rancangan awal, 1 Desember 2026. Acuan teknis: [database.md](database.md) dan [architecture.md](architecture.md).
+Status: rancangan awal 1 Desember 2026 yang kini telah diimplementasikan. Asumsi kebijakan gaji masih perlu dikonfirmasi dengan tempat penelitian. Acuan teknis: [database.md](database.md) dan [architecture.md](architecture.md).
 
 ## 1. Masalah dan tujuan
 

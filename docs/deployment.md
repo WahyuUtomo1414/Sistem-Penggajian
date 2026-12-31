@@ -1,6 +1,6 @@
 # Panduan Deployment & Operasional
 
-Status: **siap rilis (deployment ke server produksi belum dilakukan)**. Dokumen ini menjadi panduan saat aplikasi akan dipublikasikan ke lingkungan hosting/VPS.
+Status: **panduan tersedia; aplikasi belum dinyatakan siap rilis dan deployment ke server produksi belum dilakukan**. Selesaikan dahulu skenario yang tersisa di [testing-results.md](testing-results.md), lalu gunakan dokumen ini saat aplikasi akan dipublikasikan ke hosting/VPS.
 
 ## 1. Prasyarat Server Produksi
 - PHP `>= 8.3` dengan ekstensi: `bcmath`, `ctype`, `dom`, `fileinfo`, `gd`, `intl`, `mbstring`, `openssl`, `pdo_mysql`, `tokenizer`, `xml`, `zip`.

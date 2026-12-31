@@ -1,6 +1,6 @@
 # Rencana Pengujian dan Penerimaan
 
-Status: rencana cakupan pengujian. Sebagian skenario pernah diuji sebelum perbaikan; hasil historis ada di [testing-results.md](testing-results.md). Full flow setelah commit 45c5b8b masih pending. Daftar langkah, variasi yang belum tercatat dan checklist pelaksanaan ada di [testing-checklist.md](testing-checklist.md). Acuan [srs.md](srs.md).
+Status: rencana cakupan pengujian. Rencana ini sudah dijalankan pada 24 Desember 2026; hasil dan batasnya ada di [testing-results.md](testing-results.md) bagian 6. Status per ID ada di [testing-checklist.md](testing-checklist.md). Acuan [srs.md](srs.md).
 
 ## 1. Strategi
 
@@ -58,6 +58,6 @@ Rollback internal dan constraint database tidak seluruhnya dapat dibuktikan dari
 
 ## 5. Visual dan PDF
 
-Periksa Create/Edit/View tiap Resource pada desktop dan mobile, login bawaan, sidebar hijau tua, validasi field/modal dan error service. Render PDF dengan nama panjang, potongan tambahan berketerangan panjang, serta nominal besar; pastikan tidak terpotong, total terbaca dan status draft/final jelas.
+Periksa Create/Edit/View tiap Resource pada desktop dan mobile, login bawaan, sidebar putih-merah BMC, widget dasbor tiap role, halaman profil, validasi field/modal dan error service. Render PDF dengan nama panjang, potongan tambahan berketerangan panjang, serta nominal besar; pastikan tidak terpotong, total terbaca dan status draft/final jelas.
 
 Catat hasil nyata dalam tabel: tanggal, skenario, input, hasil diharapkan, hasil aktual, status dan bukti seperlunya. Jangan menyalin label “lulus” dari rencana ini. Bukti skripsi tidak boleh menampilkan kredensial atau data pribadi nyata.

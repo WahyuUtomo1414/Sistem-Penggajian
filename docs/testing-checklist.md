@@ -1,18 +1,20 @@
 # Daftar Pengujian Sistem Penggajian
 
 Tanggal penyusunan: 2 Desember 2026.
-Versi kode yang perlu diuji ulang: commit **45c5b8b**.
+Diperbarui 24 Desember 2026 berdasarkan uji menyeluruh pada commit **354452a** ditambah perbaikan BUG-05 sampai BUG-15.
 Metode: **browser saja**, tanpa unit test atau feature test backend.
 
 ## 1. Status saat ini
 
-Dokumen ini menjawab apa yang diuji dan apa yang masih perlu diuji. Penyusunannya tidak menjalankan pengujian baru.
+Dokumen ini merangkum apa yang sudah diuji dan apa yang masih perlu diuji. Hasil rinci ada di [testing-results.md](testing-results.md).
 
-- Sejumlah skenario browser pernah tercatat lulus sebelum perbaikan terakhir.
-- Setelah commit 45c5b8b, pemeriksaan yang selesai baru sintaks PHP, formatter Pint dan tinjauan kode.
-- **Pengujian ulang full flow pada kode terakhir belum dijalankan. Belum dapat dinyatakan lulus semua.**
-- Delapan ID belum mempunyai hasil eksplisit pada laporan browser terdahulu: T-02, T-03, T-06, T-07, T-08, T-10, T-13 dan T-17.
-- Empat belas ID lainnya mempunyai catatan pengujian tertentu, tetapi belum tentu seluruh variasi pada ID tersebut sudah dicoba. Contohnya T-01 mencatat login berhasil dan akses anonim, belum mencatat password salah atau akun nonaktif.
+| Status | ID / area |
+| --- | --- |
+| Lulus pada uji 24 Desember 2026 | T-01 sampai T-22, dua sesi serentak, rerun seeder, tampilan desktop dan ponsel, PDF ekstrem |
+| Lulus setelah perbaikan | T-20, dasbor, rekap absensi serentak (lihat [bug-log.md](bug-log.md)) |
+| Belum diuji | Penambahan karyawan baru serentak dengan pengesahan, rollback akibat kegagalan server, browser lain, hosting |
+
+Lulus berarti variasi yang tercatat sudah dicoba, bukan seluruh variasi pada ID tersebut. Variasi lengkapnya ada di testing-results.md bagian 6.
 
 Sumber histori: [testing-results.md](testing-results.md). Detail temuan/perbaikan: [bug-log.md](bug-log.md). Rancangan aturan pengujian: [testing.md](testing.md).
 
@@ -27,9 +29,9 @@ Sumber histori: [testing-results.md](testing-results.md). Detail temuan/perbaika
 
 ## 3. Matriks pengujian utama
 
-**Seluruh baris di bawah berstatus retest pending untuk commit 45c5b8b.** Kolom histori hanya merangkum laporan sebelumnya, bukan pengesahan versi terbaru.
+Kolom terakhir merangkum sesi pertama, sebelum perbaikan `45c5b8b`. Hasil terbaru setiap ID ada di [testing-results.md](testing-results.md) bagian 6.
 
-| ID | Actor | Yang perlu dicoba di browser | Hasil yang diharapkan | Histori yang tercatat |
+| ID | Actor | Yang perlu dicoba di browser | Hasil yang diharapkan | Histori sesi pertama |
 | --- | --- | --- | --- | --- |
 | T-01 | Semua | Buka dashboard tanpa login; login tiga role; password salah; akun nonaktif | Anonim menuju login, kredensial salah/nonaktif ditolak, role masuk ke menu yang sesuai | Login tiga role dan redirect anonim lulus; variasi gagal belum dicatat |
 | T-02 | Admin | Buat akun Karyawan tanpa employee; pilih employee yang sudah mempunyai akun | Penyimpanan ditolak, tidak ada akun/relasi ganda | Belum ada hasil eksplisit |
@@ -89,16 +91,16 @@ Nilai dataset di atas berlaku jika input demo tidak berubah. Setelah sengaja men
 
 ## 6. Pengujian tambahan
 
-| Area | Cara memeriksa | Status retest |
+| Area | Cara memeriksa | Status |
 | --- | --- | --- |
-| Dua generate periode sama | Dua sesi Finance menekan Generate hampir bersamaan; cek tidak ada batch ganda | Pending |
-| Dua edit detail | Dua sesi Finance menyimpan detail berbeda pada batch sama; cek kedua perubahan dan jumlah total | Pending |
-| Save absensi vs pengesahan | Admin dan Finance menyimpan hampir bersamaan; sumber tidak boleh berubah diam-diam setelah disahkan | Pending |
-| Perubahan roster/master vs pengesahan | Ubah data eligible atau standar gaji saat Finance mengesahkan; cek konsistensi snapshot dan penolakan bila sumber berubah | Pending |
-| Dua tandai dibayar | Dua sesi Finance mengirim aksi pada batch approved; cek tidak ada perubahan metadata final/ganda | Pending |
-| Visual desktop/mobile | Login standar, sidebar hijau tua, drawer, form/modal, tabel dan validasi | Pernah tercatat lulus; retest pending |
-| PDF panjang | Nama panjang, catatan panjang dan nominal besar tidak terpotong; draft/final berlabel benar | Belum ada hasil visual rinci; pending |
-| Hapus/pulihkan master | Master fiktif tanpa referensi dihapus/dipulihkan; cek dua event dan actor pada log | Pending setelah perbaikan |
+| Dua generate periode sama | Dua sesi Finance menekan Generate hampir bersamaan; cek tidak ada batch ganda | Lulus 24 Desember 2026 |
+| Dua edit detail | Dua sesi Finance menyimpan detail berbeda pada batch sama; cek kedua perubahan dan jumlah total | Lulus 24 Desember 2026 |
+| Save absensi vs pengesahan | Admin dan Finance menyimpan hampir bersamaan; sumber tidak boleh berubah diam-diam setelah disahkan | Lulus 24 Desember 2026 |
+| Perubahan roster/master vs pengesahan | Ubah data eligible atau standar gaji saat Finance mengesahkan; cek konsistensi snapshot dan penolakan bila sumber berubah | Lulus 24 Desember 2026 untuk gaji jabatan dan penonaktifan karyawan |
+| Dua tandai dibayar | Dua sesi Finance mengirim aksi pada batch approved; cek tidak ada perubahan metadata final/ganda | Lulus 24 Desember 2026 |
+| Visual desktop/mobile | Login standar, sidebar putih-merah BMC, dasbor, profil, drawer, form/modal, tabel dan validasi | Lulus 24 Desember 2026 |
+| PDF panjang | Nama panjang, catatan panjang dan nominal besar tidak terpotong; draft/final berlabel benar | Lulus 24 Desember 2026 |
+| Hapus/pulihkan master | Master fiktif tanpa referensi dihapus/dipulihkan; cek dua event dan actor pada log | Lulus untuk jabatan dan karyawan |
 
 Klik berurutan tidak membuktikan konkurensi. Catat jika pengiriman request tidak bertepatan atau bukti timing tidak cukup; jangan mengklaim lock terbukti hanya karena percobaan biasa berhasil.
 
@@ -108,8 +110,8 @@ Klik berurutan tidak membuktikan konkurensi. Catat jika pengiriman request tidak
 | --- | --- | --- |
 | Sintaks PHP | 102 file app/seeder valid pada sesi perbaikan | Tidak membuktikan hitungan, izin atau transaksi saat aplikasi berjalan |
 | Pint | Formatter dijalankan pada file PHP yang berubah | Tidak membuktikan perilaku fitur |
-| Tinjauan kode | Parser, lock seeder dan log lifecycle master diperbaiki pada 45c5b8b | Tetap memerlukan retest browser |
-| Rerun seeder | Belum dijalankan setelah perbaikan | Pemeriksaan operasional tersendiri pada lingkungan demo; tidak tersedia lewat UI dan bukan pengganti full flow |
+| Tinjauan kode | Parser, lock seeder dan log lifecycle master diperbaiki pada 45c5b8b | Parser dan log master lulus retest pada `6b15998`; rerun seeder lulus 24 Desember 2026 |
+| Rerun seeder | Dijalankan 3 kali pada 24 Desember 2026, isi tabel tidak berubah | Pemeriksaan operasional tersendiri pada lingkungan demo; tidak tersedia lewat UI dan bukan pengganti full flow |
 
 Tidak ada unit test, feature test backend atau endpoint pemicu error khusus yang diperlukan untuk menjalankan checklist browser ini.
 
@@ -119,6 +121,6 @@ Isi satu baris untuk setiap variasi penting, bukan satu label Lulus untuk semua 
 
 | ID / variasi | Tanggal / commit | Role / periode fixture | Input dan langkah singkat | Hasil aktual | Bukti | Status |
 | --- | --- | --- | --- | --- | --- | --- |
-| Belum diisi | — | — | — | — | — | Belum diuji |
+| Hasil yang sudah ada dicatat di [testing-results.md](testing-results.md) | — | — | — | — | — | — |
 
 Status yang digunakan: **Lulus**, **Gagal**, **Terhalang**, atau **Belum diuji**. Bug yang ditemukan dicatat pada bug-log, diperbaiki, kemudian skenario yang gagal dan alur terkait diuji ulang. Full flow tidak ditutup sebelum cakupan yang disepakati memiliki hasil aktual dan keterbatasannya dicatat.

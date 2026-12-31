@@ -1,6 +1,6 @@
 # Software Requirements Specification
 
-Status: rancangan implementasi. Scope: [prd.md](prd.md), schema: [database.md](database.md).
+Status: telah diimplementasikan; cakupan uji ada di [testing-results.md](testing-results.md). Scope: [prd.md](prd.md), schema: [database.md](database.md).
 
 ## 1. Kebutuhan fungsional
 

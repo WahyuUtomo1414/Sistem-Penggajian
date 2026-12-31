@@ -1,6 +1,6 @@
 # Lifecycle Hook Filament dan Service
 
-Status: kontrak implementasi. Ikuti [architecture.md](architecture.md) dan [filament-resource.md](filament-resource.md). Cuplikan adalah pola konseptual; cocokkan API pada versi terpasang.
+Status: telah diimplementasikan. Ikuti [architecture.md](architecture.md) dan [filament-resource.md](filament-resource.md). Cuplikan adalah pola konseptual; kode aplikasi yang berlaku bila ada perbedaan.
 
 ## 1. Pembagian tanggung jawab
 

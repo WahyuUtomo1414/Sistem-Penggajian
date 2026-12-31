@@ -1,6 +1,6 @@
 # Data Awal dan Data Demonstrasi
 
-Status: seeder telah diimplementasikan. Rerun setelah perbaikan review belum diverifikasi pada sesi ini. Acuan [database.md](database.md) dan [permissions.md](permissions.md).
+Status: seeder telah diimplementasikan. Rerun seeder pada 24 Desember 2026 tidak mengubah data yang sudah ada. Acuan [database.md](database.md) dan [permissions.md](permissions.md).
 
 Catatan perbaikan review 2 Desember 2026: DemoPayrollSeeder mengunci periode sebelum memeriksa rekap; periode approved/paid dan rekap existing dilewati. Rekap baru pada periode terbuka dibuat melalui SaveAttendanceService. Master terhapus tidak dipulihkan diam-diam. Seeder memulihkan actor autentikasi pemanggil dalam finally. Lihat [bug-log.md](bug-log.md) untuk status verifikasi aktual.
 
@@ -17,7 +17,7 @@ User tidak mewarisi BaseDomainModel sehingga akun bootstrap dapat dibuat sebelum
 
 ## 2. Kontrak seeder
 
-| Seeder usulan | Tanggung jawab |
+| Seeder | Tanggung jawab |
 | --- | --- |
 | BootstrapUserSeeder | Akun awal dari input/config lokal aman, tanpa password tetap pada repo |
 | RolePermissionSeeder | Permission sesuai matriks, satu role per akun |
@@ -46,4 +46,4 @@ Seluruh identitas/rekening fiktif. Jangan memakai data teman/karyawan nyata tanp
 
 ## 4. Menjalankan
 
-Tahap saat ini hanya dokumentasi. Ketika implementasi siap, jalankan migration/seeder pada database development yang sudah dipastikan benar. Jangan memakai migrate:fresh, refresh atau wipe pada database berisi data yang harus dipertahankan. Pisahkan konfigurasi database demo/testing dari data penggunaan nyata.
+Jalankan migration/seeder pada database development yang sudah dipastikan benar. Jangan memakai migrate:fresh, refresh atau wipe pada database berisi data yang harus dipertahankan. Pisahkan konfigurasi database demo/testing dari data penggunaan nyata.

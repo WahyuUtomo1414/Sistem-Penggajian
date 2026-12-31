@@ -1,6 +1,6 @@
 # Arsitektur Aplikasi Penggajian
 
-Status: pola arsitektur telah diimplementasikan; perbaikan review terbaru menunggu verifikasi browser. Scope [prd.md](prd.md), schema [database.md](database.md).
+Status: pola arsitektur telah diimplementasikan; hasil dan batas pengujian ada di [testing-results.md](testing-results.md). Scope [prd.md](prd.md), schema [database.md](database.md).
 
 ## 1. Prinsip
 
@@ -16,7 +16,7 @@ Gunakan monolit Laravel dengan satu panel Filament. Tidak membutuhkan repository
 | Support | Formatter dan kalkulasi murni | Tidak memiliki side effect |
 | Blade PDF | Menampilkan snapshot slip | Tidak menghitung ulang payroll |
 
-## 2. Struktur direktori usulan
+## 2. Struktur direktori
 
 ```text
 app/
@@ -32,6 +32,7 @@ app/
     MsPosition.php
     MsEmployee.php
     MsStatus.php
+    SysCodeSequence.php
     TransAttendance.php
     TransPayrollHd.php
     TransPayrollDt.php
@@ -42,10 +43,15 @@ app/
     NotifiesServiceErrors.php
   Services/
     Master/MasterLifecycleService.php
+    Master/SaveEmployeeService.php
+    Master/SavePositionService.php
     Attendance/SaveAttendanceService.php
     Attendance/DeleteAttendanceService.php
     Attendance/RestoreAttendanceService.php
     Payroll/GeneratePayrollService.php
+    Payroll/PayrollPdfDataService.php
+    Payroll/PayrollReportService.php
+    Payroll/PayrollRosterResolver.php
     Payroll/RecalculatePayrollService.php
     Payroll/UpdatePayrollDetailService.php
     Payroll/UpdatePayrollNotesService.php
@@ -56,6 +62,7 @@ app/
     Payroll/RestorePayrollService.php
     Shared/GenerateCodeService.php
     Shared/PayrollPeriodLockService.php
+    User/SaveUserService.php
   Support/
     PayrollCalculator.php
     MoneyFormatter.php
@@ -63,8 +70,11 @@ app/
   Filament/
     Resources/
     Pages/
+      ActivityLog.php
       MyPayslips.php
       PayrollReport.php
+    Support/
+      MasterLifecycleActions.php
     Widgets/
   Http/Controllers/PayrollPdfController.php
   Providers/Filament/DashboardPanelProvider.php
@@ -76,7 +86,7 @@ resources/
   css/filament/dashboard/theme.css
 ```
 
-Semua path adalah target implementasi. Detail struktur Resource ada pada [filament-resource.md](filament-resource.md).
+Struktur di atas mengikuti kode saat ini. Detail struktur Resource ada pada [filament-resource.md](filament-resource.md).
 
 ## 3. Base model: satu tempat untuk audit
 
@@ -95,7 +105,7 @@ Illuminate\Database\Eloquent\Model
             └── TransPayrollDt
 ```
 
-Contoh kontrak, bukan file PHP yang sudah dibuat:
+Contoh kontrak yang disederhanakan; kode aktual ada di `app/Models`:
 
 ```php
 abstract class BaseDomainModel extends Model
@@ -185,7 +195,7 @@ Entry point service berbentuk `execute(...)`. Input tervalidasi, actor terotoris
 
 Header belum ada saat generate pertama. Karena itu lock header saja tidak cukup untuk menyinkronkan generate dengan penyimpanan absensi.
 
-Gunakan `PayrollPeriodLockService` yang mengunci baris sequence `PAY + tahun + bulan` dalam transaksi caller; penguncian tidak selalu menaikkan counter. Jika baris belum ada, buat secara aman dengan constraint unique dan retry yang terbatas. Ini memakai tabel yang sudah direncanakan, tanpa tabel lock tambahan.
+Gunakan `PayrollPeriodLockService` yang mengunci baris sequence `PAY + tahun + bulan` dalam transaksi caller; penguncian tidak selalu menaikkan counter. Jika baris belum ada, buat secara aman dengan constraint unique. Transaksi service tulis diulang sampai 3 kali bila MySQL melaporkan deadlock. Ini memakai tabel yang sudah direncanakan, tanpa tabel lock tambahan.
 
 Urutan mutasi payroll/absensi: **lock periode → lock header jika ada → sumber karyawan/jabatan/absensi sesuai urutan ID → detail**. Request lain pada periode sama menunggu, lalu membaca ulang status. Perubahan master menyimpan row lewat transaksi; pengesahan memeriksa ulang sumber dengan locking read sehingga perubahan nominal yang mendahului pengesahan terdeteksi. Konsistensi roster saat ada penambahan/perubahan masa kerja bersamaan wajib dicakup pemeriksaan implementasi dan uji konkurensi, bukan diasumsikan aman hanya dari lock header.
 

@@ -1,6 +1,8 @@
 # Task 12 — Tema Sidebar
 
-Status: [x] Selesai (build Vite & verifikasi visual desktop/mobile lulus pada Task 13). Dependensi: 11.
+Status: [x] Selesai (build Vite & verifikasi visual tema awal lulus pada Task 13; tema putih-merah diperiksa 24 Desember 2026). Dependensi: 11.
+
+> Catatan: palet hijau pada task ini adalah rancangan awal. Sejak commit `adc4519`, tema aktual adalah sidebar putih dengan aksen merah BMC. Acuan yang berlaku ada di [filament-custom.md](../filament-custom.md).
 
 ## Tujuan dan acuan
 

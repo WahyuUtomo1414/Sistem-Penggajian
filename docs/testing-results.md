@@ -1,12 +1,12 @@
 # Hasil Pengujian Penerimaan (Browser-Only)
 
-## Status pengujian ulang setelah review
+## Ringkasan status terkini
 
-Perbaikan BUG-01 sampai BUG-04 sedang dituntaskan pada 2 Desember 2026; lihat [bug-log.md](bug-log.md). **Seluruh hasil Lulus di bawah adalah hasil sesi sebelumnya, bukan hasil retest kode yang baru diperbaiki.**
-
-Full flow T-01–T-22, visual/PDF dan konkurensi dua sesi perlu dijalankan ulang. Laporan sesi terdahulu belum mencatat hasil eksplisit T-02, T-03, T-06, T-07, T-08, T-10, T-13 dan T-17. Ketiadaan catatan tidak dianggap lulus maupun otomatis gagal.
-
-Pada sesi perbaikan ini, browser belum dapat dipakai karena server lokal ditolak membuka port, launch Chromium lokal gagal, dan browser bawaan tidak tersedia. Tidak ada skenario baru yang ditandai Lulus. Lint PHP dan Pint hanya pemeriksaan kode, bukan pengujian perilaku aplikasi.
+- **Bagian 1–4** adalah hasil sesi pertama, sebelum perbaikan `45c5b8b`.
+- **Bagian 5** adalah retest pada commit `6b15998`. Semua skenario yang dijalankan pada sesi itu lulus.
+- T-04, T-05, T-09, T-11, T-14, T-15 dan T-22 tidak tercatat diulang pada `6b15998`, tetapi sudah diulang pada bagian 6.
+- **Bagian 6** adalah uji menyeluruh 24 Desember 2026 pada database terpisah. T-01 sampai T-22, konkurensi dua sesi, rerun seeder, tampilan dan PDF ekstrem sudah dijalankan. Sebelas temuan diperbaiki dan diuji ulang.
+- Tema putih-merah, halaman profil dan widget dasbor (`adc4519`–`354452a`) sudah diperiksa pada bagian 6. Hasil visual sidebar hijau pada bagian 1 dan sidebar gelap pada bagian 5 adalah histori tampilan lama.
 
 ---
 
@@ -76,7 +76,81 @@ Pengujian ulang dilakukan pada `http://127.0.0.1:8099/dashboard` (PHP `8.4.16`, 
 | T-20 (filter Disahkan) | Finance | Filter `Laporan Penggajian` Des 2026 + status `Disahkan` | Menampilkan judul `Disahkan (Belum Dicatat Dibayar)` dengan total `Rp29.825.000` | Lulus |
 | T-21 (ubah peran Admin terakhir) | Admin | Ubah peran `alya@example.test` menjadi `Finance` | Ditolak (`Tidak dapat menonaktifkan atau mengubah peran Admin aktif terakhir.`) | Lulus |
 
-### Sisa Batas Pengujian yang Belum Dieksekusi
+### Sisa Batas Pengujian pada Sesi `6b15998`
+
+Ketiga butir berikut sudah dijalankan pada bagian 6.
 - **T-07 (karyawan masa kerja parsial)**: belum diuji dengan fixture karyawan masuk/keluar tengah bulan agar dataset acuan 10 karyawan tetap bersih.
 - **T-13 (tandai dibayar tanggal valid via UI)**: belum dieksekusi pada periode terpisah di luar dataset November/Desember (Desember dipertahankan tetap `Draft` untuk demo).
 - **Konkurensi dua sesi serentak (race condition)** dan **rerun CLI seeder (BUG-02)**: belum dijalankan dalam sesi browser tunggal ini.
+
+---
+
+## 6. Uji Menyeluruh Browser — 24 Desember 2026
+
+Kode yang diuji: commit `354452a` ditambah perbaikan BUG-05 sampai BUG-15 (belum di-commit saat pengujian). Lingkungan: PHP `8.4`, Laravel `13.44.1`, Filament `5.12.3`, MySQL, server lokal dengan 6 worker agar request dapat berjalan paralel. Data berada di database terpisah `sistem_penggajian_uji`. Sidik jari sepuluh tabel database demo `sistem_penggajian` sama sebelum dan sesudah pengujian.
+
+Metode: browser saja, tanpa unit test atau feature test. Sebagian input dan klik dijalankan dengan skrip di dalam halaman agar banyak variasi dan dua sesi dapat dikirim serentak. Database hanya dibaca untuk mencocokkan hasil.
+
+### 6.1 Skenario T-01 sampai T-22
+
+| ID | Variasi yang dijalankan | Hasil aktual | Status |
+| --- | --- | --- | --- |
+| T-01 | 9 URL anonim termasuk PDF; sandi salah; akun nonaktif; akun dinonaktifkan saat sesinya masih terbuka; logout | Anonim diarahkan ke login; kredensial ditolak; sesi akun nonaktif langsung dibalas 403 di semua halaman, PDF dan simpan profil; setelah logout PDF kembali meminta login | Lulus |
+| T-02 | Tanpa karyawan, karyawan sudah punya akun, email ganda beda huruf besar, sandi pendek, peran palsu | Semua ditolak | Lulus |
+| T-03 | Negatif, `1500.5`, `1.000`, `1,500`, `1e6`, huruf, kosong, terlalu besar; teks terlalu panjang; tanggal tidak ada; keluar sebelum masuk | Semua ditolak, tidak ada data rusak tersimpan | Lulus |
+| T-04, T-05 | Rekap ganda; jumlah tidak cocok; negatif; pecahan; 0 dan 32 hari; rekap ganda saat data lama terhapus | Semua ditolak dengan pesan | Lulus |
+| T-06 | Generate saat rekap kurang | Batal seluruhnya, tidak ada batch parsial | Lulus |
+| T-07 | Oktober 2026: masuk 1 Okt, keluar 31 Okt, masuk 15 Okt, keluar 20 Okt, nonaktif, belum masuk | Hanya 12 karyawan penuh yang masuk. Dua karyawan parsial disebut dalam peringatan | Lulus |
+| T-08 | Generate ulang periode yang sudah ada | Ditolak | Lulus |
+| T-09 | Potongan tanpa alasan, alasan spasi, bersih negatif, `1.500`, `-5`; bersih nol; catatan berisi `<script>` | Input salah ditolak dan modal tetap terbuka; bersih nol diterima; skrip tampil sebagai teks; total sesuai hitungan manual | Lulus |
+| T-10 | Sumber berubah lalu sahkan; Hitung Ulang | Pengesahan ditolak; Hitung Ulang mempertahankan bonus dan potongan | Lulus |
+| T-11, T-14 | Aksi dari halaman lama dan request langsung pada batch disahkan dan dibayar | Tidak ada data yang berubah | Lulus |
+| T-12 | Alasan kosong, spasi, valid | Dua pertama ditolak; yang valid membersihkan metadata pengesahan | Lulus |
+| T-13 | Sebelum pengesahan, besok, kosong, bukan tanggal, hari ini | Hanya tanggal valid diterima; batch menjadi Dibayar dengan metadata lengkap | Lulus |
+| T-15, T-16 | Slip dan PDF milik sendiri, orang lain, draft, disahkan, batch terhapus | Hanya slip sendiri yang sudah dibayar dapat dibuka; lainnya 403 atau 404 | Lulus |
+| T-17 | Nama karyawan, nama jabatan dan gaji diubah setelah dibayar | Slip lama tidak berubah | Lulus |
+| T-18 | Hapus draft, generate, pulihkan | Generate ditolak; draft pulih utuh | Lulus |
+| T-19 | Hapus dan pulihkan jabatan, karyawan dan rekap absensi; hapus master yang dipakai | Berhasil untuk data tanpa riwayat; tombol Hapus tidak tersedia untuk master yang dipakai; log Admin tidak memuat payroll | Lulus |
+| T-20 | Laporan semua status, draft, disahkan, dibayar; periode ngawur | Total sesuai filter; periode ngawur ditangani (BUG-06) | Lulus setelah perbaikan |
+| T-21 | Nonaktifkan dan ganti peran Admin terakhir | Ditolak | Lulus |
+| T-22 | Matriks URL tiga peran; ganti peran saat sesi terbuka; memaksa peran lewat request profil | Hak akses mengikuti peran terbaru seketika; peran tidak dapat diubah dari profil | Lulus |
+
+Halaman profil: email milik orang lain, sandi saat ini salah, konfirmasi berbeda dan sandi pendek ditolak. Mengganti nama dan sandi berhasil; setelah itu sandi lama ditolak dan sandi baru dapat dipakai login.
+
+### 6.2 Dua sesi serentak
+
+Dua sesi login terpisah mengirim aksi pada waktu yang sama. Kolom selisih adalah beda waktu kirim di browser.
+
+| Percobaan | Selisih kirim | Hasil | Status |
+| --- | --- | --- | --- |
+| Dua rekap absensi, karyawan berbeda, bulan baru | 7 ronde, 0–360 ms | Semua tersimpan. MySQL mencatat 1 deadlock yang diulang otomatis (BUG-11) | Lulus setelah perbaikan |
+| Dua rekap absensi, karyawan sama | 3 ronde, 250–350 ms | Satu tersimpan, satu ditolak dengan pesan | Lulus, tumpang tindih tidak pasti |
+| Dua karyawan baru | 4 ronde, 0 ms | Delapan kode berurutan tanpa duplikat | Lulus |
+| Dua generate Januari 2027 | 0 ms | Satu batch; sesi lain menerima pesan batch sudah tersedia | Lulus |
+| Dua edit slip berbeda | 2 ronde 0 ms; 2 ronde tidak bertepatan | Semua perubahan tersimpan; total batch sama dengan jumlah rincian | Lulus |
+| Dua edit slip yang sama | 0 ms | Simpanan terakhir yang berlaku; total tetap cocok | Lulus |
+| Edit slip dan Hitung Ulang | 0 ms | Keduanya berhasil; bonus tidak hilang | Lulus |
+| Edit slip dan Sahkan | 0 ms | Disahkan; edit tidak mengubah data | Lulus |
+| Ubah absensi dan Sahkan | 0 ms | Disahkan; ubah absensi ditolak (403) | Lulus |
+| Ubah gaji jabatan dan Sahkan | 0 ms | Disahkan dengan gaji lama; gaji baru tersimpan untuk periode berikutnya | Lulus |
+| Nonaktifkan karyawan dan Sahkan | 3 ronde, 0 ms | Perubahan karyawan selesai lebih dulu; pengesahan ditolak dan menyebut karyawan yang keluar dari roster | Lulus |
+| Dua Tandai Dibayar | 0 ms | Satu catatan pembayaran | Lulus |
+
+### 6.3 Seeder, tampilan dan PDF
+
+| Area | Hasil aktual | Status |
+| --- | --- | --- |
+| Rerun seeder (BUG-02) | Dijalankan 3 kali. Sidik jari semua tabel tetap sama, termasuk saat ada draft dan rekap yang sengaja dihapus | Lulus |
+| Dasbor tiga peran | Kartu, grafik dan tabel tampil; dua kesalahan data ditemukan (BUG-12, BUG-13) | Lulus setelah perbaikan |
+| Desktop 1440 px dan ponsel 375 px | Sidebar putih-merah dan menu ponsel tampil benar; 8 halaman Finance tidak melebar melewati layar | Lulus |
+| PDF ekstrem | Nama 113 karakter, nominal Rp999.999.999.999, alasan dan catatan panjang tidak terpotong; slip berlanjut ke halaman kedua | Lulus |
+| Total nominal besar | Total bersih Rp2.000.048.830.431 sama antara batch, rincian, layar dan PDF | Lulus |
+
+### 6.4 Batas pengujian
+
+- Waktu kirim request diukur di browser. Urutan proses di dalam server disimpulkan dari hasil akhirnya, bukan diamati langsung.
+- Pada balapan absensi dan gaji jabatan, Sahkan selesai lebih dulu; pada balapan karyawan, perubahan data selesai lebih dulu. Kombinasi lainnya tidak muncul dalam percobaan.
+- Penambahan karyawan baru yang serentak dengan pengesahan belum dicoba; yang diuji adalah penonaktifan karyawan.
+- Rollback akibat kegagalan server di tengah proses tidak dapat dipicu lewat UI, sehingga belum terverifikasi.
+- Pengujian memakai Chromium bawaan alat uji. Safari, Firefox, ponsel fisik dan hosting belum dicoba.
+- Tidak ada uji beban dan tidak ada pengukuran efisiensi atau kepuasan pengguna.

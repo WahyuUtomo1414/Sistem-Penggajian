@@ -1,6 +1,6 @@
 # Task 13 — Pengujian Penerimaan Menyeluruh
 
-Status: [ ] Pengujian ulang full flow dan konkurensi browser pending setelah perbaikan review. Hasil terdahulu tetap dicatat di `docs/testing-results.md`; kendala terbaru di `docs/bug-log.md`. Dependensi: 00–12.
+Status: [x] Selesai 24 Desember 2026. Hasil dan batas pengujian ada di `docs/testing-results.md` bagian 6. Dependensi: 00–12.
 
 ## Tujuan dan acuan
 
@@ -26,10 +26,10 @@ Membuktikan alur end-to-end sesuai kebutuhan, memperbaiki kegagalan dan menyedia
 
 ## Kriteria selesai
 
-- [ ] Semua skenario wajib memiliki hasil nyata dan bukti seperlunya.
-- [ ] Tidak ada kegagalan hitungan, otorisasi, histori snapshot atau konsistensi status yang belum selesai.
-- [ ] Percobaan konkurensi memakai dua sesi browser pada aplikasi MySQL; hasil berurutan tidak diklaim membuktikan lock. Jika request tidak bertepatan, batas tersebut dicatat.
-- [ ] PDF, UI dan error service diperiksa secara visual.
-- [ ] Laporan membedakan lulus, gagal, belum diuji dan keterbatasan; tidak mengklaim efisiensi tanpa pengukuran.
+- [x] Semua skenario wajib memiliki hasil nyata dan bukti seperlunya.
+- [x] Tidak ada kegagalan hitungan, otorisasi, histori snapshot atau konsistensi status yang belum selesai.
+- [x] Percobaan konkurensi memakai dua sesi browser pada aplikasi MySQL; hasil berurutan tidak diklaim membuktikan lock. Jika request tidak bertepatan, batas tersebut dicatat.
+- [x] PDF, UI dan error service diperiksa secara visual.
+- [x] Laporan membedakan lulus, gagal, belum diuji dan keterbatasan; tidak mengklaim efisiensi tanpa pengukuran.
 
 Di luar task: mengarang hasil penelitian atau menjalankan tes terhadap database produksi.

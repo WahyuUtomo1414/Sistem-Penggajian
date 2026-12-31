@@ -38,3 +38,5 @@ Melengkapi rekap Finance, dashboard sederhana per role dan penelusuran aktivitas
 - [ ] Log aksi penting benar-benar tersedia dari transaksi bisnis dan tidak bisa diubah melalui panel.
 
 Di luar task: ekspor Excel, email, analytics historis kompleks.
+
+> Pembaruan: commit `354452a` menambahkan grafik tren sederhana dan tabel ringkas pada dasbor. Kondisi terbaru ada di [filament-features.md](../filament-features.md).

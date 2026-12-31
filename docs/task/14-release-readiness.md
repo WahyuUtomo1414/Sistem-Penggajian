@@ -1,6 +1,6 @@
 # Task 14 — Persiapan Rilis dan Serah Terima
 
-Status: [ ] README, user guide dan deployment guide tersedia; kesiapan rilis menunggu pengujian ulang Task 13 setelah perbaikan review. Deployment produksi belum dilakukan. Dependensi: 13.
+Status: [ ] README, user guide dan deployment guide tersedia; pengujian Task 13 selesai. Setup dari checkout bersih dan deployment produksi belum dilakukan. Dependensi: 13.
 
 ## Tujuan dan acuan
 

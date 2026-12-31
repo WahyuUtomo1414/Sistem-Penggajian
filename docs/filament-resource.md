@@ -1,6 +1,6 @@
 # Standar Filament Resource Penggajian
 
-Status: spesifikasi implementasi, belum ada Resource yang dibuat. Diadaptasi dari `docs/filament-resource.md` Sanitra sesuai permintaan pemilik, dengan scope penggajian yang lebih sederhana.
+Status: Resource telah diimplementasikan di `app/Filament/Resources`. Spesifikasi ini diadaptasi dari `docs/filament-resource.md` Sanitra sesuai permintaan pemilik, dengan scope penggajian yang lebih sederhana.
 
 Acuan: [database.md](database.md), [architecture.md](architecture.md), [permissions.md](permissions.md), [filament-lifecycle-hook.md](filament-lifecycle-hook.md). Contoh struktur mengikuti pola Filament modular pada acuan Sanitra; namespace/signature final dicocokkan dengan versi yang dipasang.
 

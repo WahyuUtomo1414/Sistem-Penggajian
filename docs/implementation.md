@@ -1,6 +1,6 @@
 # Tahapan Implementasi dan Persiapan Operasional
 
-Status: fitur dan dokumen operasional telah dibuat. Perbaikan review sedang dituntaskan; pengujian ulang browser menyeluruh belum dapat dijalankan pada lingkungan sesi ini. Lihat [README.md](README.md) dan [bug-log.md](bug-log.md).
+Status: fitur dan dokumen operasional telah dibuat. Retest browser pada commit `6b15998` sudah dijalankan dengan cakupan yang belum lengkap. Lihat [testing-results.md](testing-results.md) dan [bug-log.md](bug-log.md).
 
 ## 1. Inventaris awal
 
@@ -14,7 +14,7 @@ Status aktual (Task 00 selesai):
   - `barryvdh/laravel-dompdf` `v3.1.2`
   - `laravel/boost` `v2.11.1` (dev)
 - Panel Filament `dashboard` (`/dashboard`) menggunakan login standar bawaan Filament, locale `id`, timezone `Asia/Jakarta`, tanpa registrasi publik.
-- Jalankan aplikasi lokal: `/opt/homebrew/opt/php@8.4/bin/php artisan serve --port=8000` lalu buka `http://127.0.0.1:8000/dashboard`.
+- Jalankan aplikasi lokal: `/opt/homebrew/opt/php@8.4/bin/php artisan serve --port=8099` lalu buka `http://127.0.0.1:8099/dashboard`.
 
 ## 2. Urutan pekerjaan
 
