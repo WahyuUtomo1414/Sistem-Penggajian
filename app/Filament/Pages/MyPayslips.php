@@ -74,7 +74,7 @@ class MyPayslips extends Page implements HasTable
     {
         return $table
             ->query($this->getScopedQuery())
-            ->defaultSort('id', 'desc')
+            ->defaultSort('header.period', 'desc')
             ->emptyStateHeading('Belum ada slip gaji yang sudah dibayar.')
             ->emptyStateDescription('Slip gaji akan muncul di sini setelah penggajian periode berjalan disahkan dan ditandai dibayar oleh Finance.')
             ->columns([

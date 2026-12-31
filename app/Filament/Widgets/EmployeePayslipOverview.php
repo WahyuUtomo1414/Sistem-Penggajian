@@ -38,7 +38,7 @@ class EmployeePayslipOverview extends StatsOverviewWidget
                             ->where('code', PayrollStatus::Paid->value);
                     });
             })
-            ->latest('id')
+            ->latestPeriod()
             ->first();
 
         if ($latestPaid === null) {

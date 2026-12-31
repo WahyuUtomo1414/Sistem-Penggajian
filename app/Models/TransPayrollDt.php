@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class TransPayrollDt extends BaseTransactionModel
@@ -29,6 +30,22 @@ class TransPayrollDt extends BaseTransactionModel
             'total_deduction' => 'decimal:6',
             'net_salary' => 'decimal:6',
         ];
+    }
+
+    /**
+     * Newest payroll period first, regardless of when the batch was created.
+     *
+     * @param  Builder<TransPayrollDt>  $query
+     * @return Builder<TransPayrollDt>
+     */
+    public function scopeLatestPeriod(Builder $query): Builder
+    {
+        return $query->orderByDesc(
+            TransPayrollHd::query()
+                ->withTrashed()
+                ->select('period')
+                ->whereColumn('trans_payroll_hd.id', 'trans_payroll_dt.payroll_hd_id')
+        );
     }
 
     /**

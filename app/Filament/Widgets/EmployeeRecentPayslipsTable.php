@@ -44,7 +44,7 @@ class EmployeeRecentPayslipsTable extends TableWidget
                                     ->where('code', PayrollStatus::Paid->value);
                             });
                     })
-                    ->latest('id')
+                    ->latestPeriod()
                     ->limit(5)
             )
             ->emptyStateHeading('Belum ada slip gaji yang sudah dibayar.')
