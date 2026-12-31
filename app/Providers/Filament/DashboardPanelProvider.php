@@ -9,7 +9,6 @@ use Filament\Http\Middleware\DispatchServingFilamentEvent;
 use Filament\Pages\Dashboard;
 use Filament\Panel;
 use Filament\PanelProvider;
-use Filament\Support\Colors\Color;
 use Filament\Widgets\AccountWidget;
 use Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse;
 use Illuminate\Cookie\Middleware\EncryptCookies;
@@ -35,7 +34,19 @@ class DashboardPanelProvider extends PanelProvider
             ->login()
             ->profile(isSimple: false)
             ->colors([
-                'primary' => Color::Red,
+                'primary' => [
+                    50 => '#fcf3f5',
+                    100 => '#f8e4e9',
+                    200 => '#f1cbd5',
+                    300 => '#e3a1b2',
+                    400 => '#cb6a83',
+                    500 => '#b03d5c',
+                    600 => '#8f1d3f',
+                    700 => '#7a1633',
+                    800 => '#651029',
+                    900 => '#530d22',
+                    950 => '#330612',
+                ],
             ])
             ->navigationGroups([
                 'Operasional',

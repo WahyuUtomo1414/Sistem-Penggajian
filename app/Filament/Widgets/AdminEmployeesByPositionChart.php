@@ -45,7 +45,7 @@ class AdminEmployeesByPositionChart extends ChartWidget
                 [
                     'label' => 'Karyawan aktif',
                     'data' => $positions->map(fn (MsPosition $position): int => (int) $position->getAttribute('employees_count'))->all(),
-                    'backgroundColor' => '#dc2626',
+                    'backgroundColor' => '#8f1d3f',
                     'borderWidth' => 0,
                     'borderRadius' => 4,
                     'maxBarThickness' => 28,

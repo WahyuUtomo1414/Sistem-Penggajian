@@ -46,7 +46,7 @@ class AdminAbsenceTrendChart extends ChartWidget
         $series = [
             ['label' => 'Izin', 'column' => 'permission_total', 'color' => '#2563eb'],
             ['label' => 'Sakit', 'column' => 'sick_total', 'color' => '#eda100'],
-            ['label' => 'Alpa', 'column' => 'absent_total', 'color' => '#dc2626'],
+            ['label' => 'Alpa', 'column' => 'absent_total', 'color' => '#8f1d3f'],
         ];
 
         return [

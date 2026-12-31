@@ -60,7 +60,7 @@ class EmployeeSalaryTrendChart extends ChartWidget
                 [
                     'label' => 'Gaji Bersih',
                     'data' => $payslips->map(fn (TransPayrollDt $payslip): int => MoneyFormatter::toWholeRupiahInt($payslip->net_salary))->all(),
-                    'backgroundColor' => '#dc2626',
+                    'backgroundColor' => '#8f1d3f',
                     'borderWidth' => 0,
                     'borderRadius' => 4,
                     'maxBarThickness' => 56,

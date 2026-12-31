@@ -3,9 +3,9 @@
 @source '../../../../app/Filament/**/*';
 @source '../../../../resources/views/filament/**/*';
 
-/* Sidebar merah BMC dengan tulisan putih; area nama perusahaan menyatu dengan sidebar */
+/* Sidebar burgundi dengan tulisan putih; area nama perusahaan menyatu dengan sidebar */
 :root {
-    --bmc-sidebar: #b91c1c;
+    --bmc-sidebar: #6b1029;
     --bmc-sidebar-hover: rgba(255, 255, 255, 0.12);
     --bmc-sidebar-active: rgba(255, 255, 255, 0.2);
 }

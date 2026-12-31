@@ -52,8 +52,8 @@ class FinancePayrollTrendChart extends ChartWidget
                 [
                     'label' => 'Gaji Bersih (Rp)',
                     'data' => $batches->map(fn (TransPayrollHd $batch): int => MoneyFormatter::toWholeRupiahInt($batch->total_net))->all(),
-                    'backgroundColor' => 'rgba(220, 38, 38, 0.85)',
-                    'borderColor' => '#dc2626',
+                    'backgroundColor' => '#8f1d3f',
+                    'borderColor' => '#8f1d3f',
                     'borderRadius' => 6,
                 ],
             ],

@@ -58,6 +58,6 @@ Rollback internal dan constraint database tidak seluruhnya dapat dibuktikan dari
 
 ## 5. Visual dan PDF
 
-Periksa Create/Edit/View tiap Resource pada desktop dan mobile, login bawaan, sidebar merah BMC, widget dasbor tiap role, halaman profil, validasi field/modal dan error service. Render PDF dengan nama panjang, potongan tambahan berketerangan panjang, serta nominal besar; pastikan tidak terpotong, total terbaca dan status draft/final jelas.
+Periksa Create/Edit/View tiap Resource pada desktop dan mobile, login bawaan, sidebar burgundi, widget dasbor tiap role, halaman profil, validasi field/modal dan error service. Render PDF dengan nama panjang, potongan tambahan berketerangan panjang, serta nominal besar; pastikan tidak terpotong, total terbaca dan status draft/final jelas.
 
 Catat hasil nyata dalam tabel: tanggal, skenario, input, hasil diharapkan, hasil aktual, status dan bukti seperlunya. Jangan menyalin label “lulus” dari rencana ini. Bukti skripsi tidak boleh menampilkan kredensial atau data pribadi nyata.
