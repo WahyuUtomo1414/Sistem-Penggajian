@@ -24,8 +24,9 @@ Panduan singkat ini menjelaskan alur operasional utama untuk ketiga peran penggu
 
 ## 3. Peran Karyawan (`employee`)
 1. Masuk ke `/dashboard` — widget **Dasbor** menampilkan slip gaji terbaru, grafik gaji bersih, dan daftar 5 slip terakhir yang sudah berstatus **Dibayar**, lengkap dengan tombol unduh PDF.
-2. Buka menu **Slip Gaji Saya (`/dashboard/my-payslips`)** untuk melihat daftar slip pribadi yang sudah dibayar, membuka modal **Detail**, atau mengunduh **PDF Slip Gaji** privat.
-3. Slip berstatus **Draft**/**Disahkan** dan slip milik karyawan lain tidak dapat dilihat maupun diunduh.
+2. Buka menu **Data Saya (`/dashboard/my-profile`)** untuk melihat identitas, masa kerja, kontak, dan rekening sendiri. Halaman ini hanya untuk dilihat; perbaikan data dilakukan Admin. Menu yang sama tersedia bagi Admin dan Finance yang akunnya terhubung ke karyawan.
+3. Buka menu **Slip Gaji Saya (`/dashboard/my-payslips`)** untuk melihat daftar slip pribadi yang sudah dibayar, membuka modal **Detail**, atau mengunduh **PDF Slip Gaji** privat.
+4. Slip berstatus **Draft**/**Disahkan** dan slip milik karyawan lain tidak dapat dilihat maupun diunduh.
 
 ## 4. Profil Akun
 Setiap pengguna dapat membuka halaman profil dari menu akun untuk memperbarui data akunnya sendiri.

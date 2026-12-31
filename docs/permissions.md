@@ -23,12 +23,13 @@ Satu akun satu role. UI hanya memilih tiga role yang disediakan. Matriks di sini
 | Karyawan | List/view/create/edit, nonaktif, delete/restore jika belum dipakai | List/view | Tidak |
 | Rekap absensi | List/view/create/edit/delete/restore jika belum terkunci | List/view | Tidak |
 | Payroll header/detail | Tidak | List/view dan aksi bisnis sesuai status | Tidak |
+| Data Saya | View data sendiri jika employee_id terisi | View data sendiri jika employee_id terisi | View data sendiri |
 | Slip Gaji Saya | Tidak kecuali kelak ditetapkan akses pribadi | Ya jika employee_id terisi | Ya |
 | Laporan | Tidak | Lihat/cetak | Tidak |
 | Activity log | Perubahan master, absensi, akun; tanpa payload payroll | Aksi payroll milik domain Finance | Tidak |
 | Status / sequence | Tidak ada menu edit | Tidak ada menu edit | Tidak |
 
-Data Finance yang boleh dilihat pada resource master mencakup standar gaji, rekening, dan rekap yang diperlukan untuk payroll. Akun/password/role tidak termasuk. Karyawan tidak mendapat list master karyawan dan tidak dapat menjelajah slip rekan kerja.
+Data Finance yang boleh dilihat pada resource master mencakup standar gaji, rekening, dan rekap yang diperlukan untuk payroll. Akun/password/role tidak termasuk. Data Saya tidak memakai permission khusus: halaman hanya membaca karyawan milik akun yang login, tanpa ubah atau hapus. Karyawan tidak mendapat list master karyawan dan tidak dapat menjelajah slip rekan kerja.
 
 ## 3. Permission bisnis
 

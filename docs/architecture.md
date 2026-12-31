@@ -72,6 +72,7 @@ app/
     Pages/
       ActivityLog.php
       MyPayslips.php
+      MyProfile.php
       PayrollReport.php
     Support/
       MasterLifecycleActions.php

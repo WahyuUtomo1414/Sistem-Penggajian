@@ -32,7 +32,7 @@ class MyPayslips extends Page implements HasTable
 
     protected static ?string $slug = 'my-payslips';
 
-    protected static ?int $navigationSort = 1;
+    protected static ?int $navigationSort = 2;
 
     protected string $view = 'filament.pages.my-payslips';
 

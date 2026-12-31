@@ -21,7 +21,8 @@ Acuan: [database.md](database.md), [architecture.md](architecture.md), [permissi
 | TransAttendance | Rekap Absensi | attendance | Operasional | 1 | Admin, Finance baca |
 | TransPayrollHd | Penggajian | payrolls | Keuangan | 1 | Finance |
 | PayrollReport Page | Laporan Penggajian | payroll-report | Keuangan | 2 | Finance |
-| MyPayslips Page | Slip Gaji Saya | my-payslips | Pribadi | 1 | Karyawan; Finance jika terhubung employee |
+| MyProfile Page | Data Saya | my-profile | Pribadi | 1 | Semua peran yang terhubung employee |
+| MyPayslips Page | Slip Gaji Saya | my-payslips | Pribadi | 2 | Karyawan; Finance jika terhubung employee |
 | MsEmployee | Karyawan | employees | Master Data | 1 | Admin, Finance baca |
 | MsPosition | Jabatan | positions | Master Data | 2 | Admin, Finance baca |
 | User | Pengguna | users | Pengguna | 1 | Admin |
@@ -207,6 +208,10 @@ Table: nama, email, role, karyawan terkait, aktif. Admin tidak memiliki aksi del
 Page tabel read-only dari TransPayrollDt dengan scope own employee dan header paid. Kolom periode, kode slip, gaji bersih; action Detail dan Unduh PDF. Detail memuat snapshot pendapatan/potongan/absensi. Filter periode saja; tidak ada pemilih karyawan atau total perusahaan.
 
 Gunakan query yang sama batas kepemilikannya untuk tabel, detail dan download; Page permission saja tidak cukup. Finance yang terhubung karyawan memakai jalur pribadi yang sama, terpisah dari resource Finance global.
+
+### 6.8 MyProfile Page
+
+Infolist read-only data karyawan milik akun yang login: identitas, masa kerja, kontak, dan rekening. Isinya memakai `MsEmployeeInfolist::profileSections()`, sama dengan halaman detail karyawan tetapi tanpa Audit Data. Karyawan diambil dari akun, bukan dari parameter URL. Tidak ada tombol ubah atau hapus.
 
 ## 7. Audit, soft delete, action dan filter
 

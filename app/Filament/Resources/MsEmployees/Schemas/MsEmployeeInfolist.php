@@ -12,6 +12,19 @@ class MsEmployeeInfolist
     public static function configure(Schema $schema): Schema
     {
         return $schema->components([
+            ...self::profileSections(),
+            self::auditSection(),
+        ]);
+    }
+
+    /**
+     * Data karyawan tanpa jejak audit, dipakai juga oleh halaman Data Saya.
+     *
+     * @return list<Section>
+     */
+    public static function profileSections(): array
+    {
+        return [
             Section::make('Identitas Karyawan')
                 ->columnSpanFull()
                 ->columns(['default' => 1, 'lg' => 2])
@@ -69,33 +82,36 @@ class MsEmployeeInfolist
                         ->label('Nama Pemilik Rekening')
                         ->placeholder('—'),
                 ]),
+        ];
+    }
 
-            Section::make('Audit Data')
-                ->columnSpanFull()
-                ->columns(['default' => 1, 'lg' => 2])
-                ->schema([
-                    TextEntry::make('createdBy.name')
-                        ->label('Dibuat Oleh')
-                        ->placeholder('—'),
-                    TextEntry::make('created_at')
-                        ->label('Waktu Dibuat')
-                        ->dateTime('d/m/Y H:i')
-                        ->placeholder('—'),
-                    TextEntry::make('updatedBy.name')
-                        ->label('Diubah Oleh')
-                        ->placeholder('—'),
-                    TextEntry::make('updated_at')
-                        ->label('Waktu Diubah')
-                        ->dateTime('d/m/Y H:i')
-                        ->placeholder('—'),
-                    TextEntry::make('deletedBy.name')
-                        ->label('Dihapus Oleh')
-                        ->placeholder('—'),
-                    TextEntry::make('deleted_at')
-                        ->label('Waktu Dihapus')
-                        ->dateTime('d/m/Y H:i')
-                        ->placeholder('—'),
-                ]),
-        ]);
+    protected static function auditSection(): Section
+    {
+        return Section::make('Audit Data')
+            ->columnSpanFull()
+            ->columns(['default' => 1, 'lg' => 2])
+            ->schema([
+                TextEntry::make('createdBy.name')
+                    ->label('Dibuat Oleh')
+                    ->placeholder('—'),
+                TextEntry::make('created_at')
+                    ->label('Waktu Dibuat')
+                    ->dateTime('d/m/Y H:i')
+                    ->placeholder('—'),
+                TextEntry::make('updatedBy.name')
+                    ->label('Diubah Oleh')
+                    ->placeholder('—'),
+                TextEntry::make('updated_at')
+                    ->label('Waktu Diubah')
+                    ->dateTime('d/m/Y H:i')
+                    ->placeholder('—'),
+                TextEntry::make('deletedBy.name')
+                    ->label('Dihapus Oleh')
+                    ->placeholder('—'),
+                TextEntry::make('deleted_at')
+                    ->label('Waktu Dihapus')
+                    ->dateTime('d/m/Y H:i')
+                    ->placeholder('—'),
+            ]);
     }
 }
