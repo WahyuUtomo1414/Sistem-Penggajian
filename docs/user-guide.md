@@ -3,7 +3,7 @@
 Panduan singkat ini menjelaskan alur operasional utama untuk ketiga peran pengguna pada panel `/dashboard`.
 
 ## 1. Peran Admin (`admin`)
-1. **Dasbor (`/dashboard`)**: lihat jumlah karyawan dan jabatan aktif, kelengkapan rekap bulan berjalan, grafik ketidakhadiran dan karyawan per jabatan, serta daftar karyawan yang belum direkap.
+1. **Dasbor (`/dashboard`)**: lihat jumlah karyawan dan jabatan aktif, kelengkapan rekap bulan berjalan, grafik ketidakhadiran, komposisi kehadiran, dan karyawan per jabatan, serta daftar karyawan yang belum direkap.
 2. **Master Jabatan (`/dashboard/positions`)**: tambahkan/ubah nama jabatan, gaji pokok, tunjangan jabatan, dan tarif potongan alpa per hari (Rupiah bulat nonnegatif). Jika jabatan sudah dipakai karyawan, gunakan tombol nonaktif (`Aktif = false`) alih-alih menghapus.
 3. **Master Karyawan (`/dashboard/employees`)**: lengkapi nama, jabatan aktif, tanggal masuk, tanggal keluar (opsional), kontak, dan rekening bank. Kode karyawan (`EMP0001`, dst.) dibuat otomatis saat disimpan.
 4. **Pengguna (`/dashboard/users`)**: buat akun login, tetapkan satu peran (`Admin`, `Finance`, atau `Karyawan`), dan kaitkan `Karyawan Terkait` (wajib untuk peran `Karyawan`, 1 karyawan maksimal 1 akun). Akun tidak dihapus melainkan dinonaktifkan; sistem menolak menonaktifkan/mengubah peran Admin aktif terakhir.

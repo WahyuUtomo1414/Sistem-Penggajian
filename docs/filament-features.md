@@ -6,7 +6,7 @@ Status: telah diimplementasikan. Fitur inti Resource ada di [filament-resource.m
 
 | Role | Isi |
 | --- | --- |
-| Admin | `AdminAttendanceOverview`: jumlah karyawan aktif, jabatan aktif, dan rekap absensi bulan berjalan. `AdminAbsenceTrendChart`: grafik hari izin, sakit, dan alpa 6 bulan terakhir. `AdminEmployeesByPositionChart`: grafik karyawan aktif per jabatan. `AdminMissingAttendanceTable`: karyawan aktif yang bekerja pada bulan berjalan dan belum direkap |
+| Admin | `AdminAttendanceOverview`: jumlah karyawan aktif, jabatan aktif, dan rekap absensi bulan berjalan. `AdminAbsenceTrendChart`: grafik garis hari izin, sakit, dan alpa 6 bulan terakhir. `AdminAttendanceCompositionChart`: donat komposisi hadir, izin, sakit, dan alpa pada bulan terakhir yang direkap. `AdminEmployeesByPositionChart`: grafik karyawan aktif per jabatan. `AdminMissingAttendanceTable`: karyawan aktif yang bekerja pada bulan berjalan dan belum direkap |
 | Finance | `FinancePayrollOverview`: status batch, jumlah karyawan digaji, dan total gaji bersih. `FinancePayrollTrendChart`: grafik batang gaji kotor dan bersih 6 periode terakhir. `FinancePayrollHistoryTable`: 5 batch terbaru |
 | Karyawan | `EmployeePayslipOverview`: slip paid terbaru milik sendiri. `EmployeeSalaryTrendChart`: grafik gaji bersih 6 slip paid terakhir milik sendiri. `EmployeeRecentPayslipsTable`: 5 slip paid terbaru beserta tombol unduh PDF |
 

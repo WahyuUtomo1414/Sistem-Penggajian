@@ -3,6 +3,7 @@
 namespace App\Filament\Widgets;
 
 use App\Models\TransAttendance;
+use Carbon\CarbonInterface;
 use Filament\Support\RawJs;
 use Filament\Widgets\ChartWidget;
 
@@ -13,6 +14,8 @@ class AdminAbsenceTrendChart extends ChartWidget
     protected ?string $heading = 'Ketidakhadiran per Bulan';
 
     protected ?string $description = 'Total hari izin, sakit, dan alpa, 6 bulan terakhir.';
+
+    protected int|string|array $columnSpan = 'full';
 
     protected ?string $maxHeight = '260px';
 
@@ -25,39 +28,55 @@ class AdminAbsenceTrendChart extends ChartWidget
 
     protected function getType(): string
     {
-        return 'bar';
+        return 'line';
     }
 
     protected function getData(): array
     {
-        $periods = TransAttendance::query()
+        $currentPeriod = now()->startOfMonth();
+
+        $rows = TransAttendance::query()
             ->select('period')
             ->selectRaw('SUM(permission_days) as permission_total')
             ->selectRaw('SUM(sick_days) as sick_total')
             ->selectRaw('SUM(absent_days) as absent_total')
-            ->whereDate('period', '<=', now()->startOfMonth()->toDateString())
+            ->whereDate('period', '>=', $currentPeriod->copy()->subMonths(5)->toDateString())
+            ->whereDate('period', '<=', $currentPeriod->toDateString())
             ->groupBy('period')
-            ->orderByDesc('period')
-            ->limit(6)
+            ->orderBy('period')
             ->get()
-            ->reverse()
-            ->values();
+            ->keyBy(fn (TransAttendance $row): string => $row->period->format('Y-m'));
+
+        if ($rows->isEmpty()) {
+            return [];
+        }
+
+        // Bulan tanpa rekap di tengah rentang tetap tampil sebagai celah agar jarak waktunya benar.
+        $periods = collect($rows->first()->period->monthsUntil($rows->last()->period)->toArray());
 
         $series = [
-            ['label' => 'Izin', 'column' => 'permission_total', 'color' => '#2563eb'],
-            ['label' => 'Sakit', 'column' => 'sick_total', 'color' => '#eda100'],
-            ['label' => 'Alpa', 'column' => 'absent_total', 'color' => '#8f1d3f'],
+            ['label' => 'Izin', 'column' => 'permission_total', 'color' => '#2563eb', 'point' => 'circle'],
+            ['label' => 'Sakit', 'column' => 'sick_total', 'color' => '#eda100', 'point' => 'triangle'],
+            ['label' => 'Alpa', 'column' => 'absent_total', 'color' => '#8f1d3f', 'point' => 'rect'],
         ];
 
         return [
-            'labels' => $periods->map(fn (TransAttendance $row): string => $row->period->translatedFormat('M Y'))->all(),
+            'labels' => $periods->map(fn (CarbonInterface $period): string => $period->translatedFormat('M Y'))->all(),
             'datasets' => array_map(fn (array $item): array => [
                 'label' => $item['label'],
-                'data' => $periods->map(fn (TransAttendance $row): int => (int) $row->getAttribute($item['column']))->all(),
+                'data' => $periods->map(function (CarbonInterface $period) use ($rows, $item): ?int {
+                    $total = $rows->get($period->format('Y-m'))?->getAttribute($item['column']);
+
+                    return $total === null ? null : (int) $total;
+                })->all(),
+                'borderColor' => $item['color'],
                 'backgroundColor' => $item['color'],
-                'borderWidth' => 0,
-                'borderRadius' => 4,
-                'maxBarThickness' => 28,
+                'borderWidth' => 2,
+                'pointStyle' => $item['point'],
+                'pointRadius' => 5,
+                'pointHoverRadius' => 7,
+                'fill' => false,
+                'tension' => 0,
             ], $series),
         ];
     }
@@ -67,17 +86,20 @@ class AdminAbsenceTrendChart extends ChartWidget
         return RawJs::make(<<<'JS'
             {
                 locale: 'id-ID',
+                aspectRatio: window.innerWidth < 640 ? 1.2 : 2,
                 interaction: { mode: 'index', intersect: false },
                 plugins: {
+                    legend: { labels: { usePointStyle: true, boxWidth: 8, boxHeight: 8, padding: 16 } },
                     tooltip: {
+                        usePointStyle: true,
                         callbacks: {
                             label: (item) => `${item.dataset.label}: ${item.formattedValue} hari`,
                         },
                     },
                 },
                 scales: {
-                    x: { grid: { display: false } },
-                    y: { beginAtZero: true, ticks: { precision: 0 } },
+                    x: { offset: true, grid: { display: false } },
+                    y: { beginAtZero: true, grace: 1, ticks: { precision: 0 } },
                 },
             }
         JS);

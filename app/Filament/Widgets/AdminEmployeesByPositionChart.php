@@ -9,7 +9,7 @@ use Illuminate\Database\Eloquent\Builder;
 
 class AdminEmployeesByPositionChart extends ChartWidget
 {
-    protected static ?int $sort = 3;
+    protected static ?int $sort = 4;
 
     protected ?string $heading = 'Karyawan per Jabatan';
 
@@ -59,6 +59,7 @@ class AdminEmployeesByPositionChart extends ChartWidget
         return RawJs::make(<<<'JS'
             {
                 indexAxis: 'y',
+                aspectRatio: 1,
                 locale: 'id-ID',
                 plugins: {
                     legend: { display: false },
