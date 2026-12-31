@@ -7,12 +7,12 @@ Status: fitur dan dokumen operasional telah dibuat. Retest browser pada commit `
 Status aktual (Task 00 selesai):
 - Runtime lokal: PHP 8.4.16 (`/opt/homebrew/opt/php@8.4/bin/php`), Composer 2.9.3, MySQL 9.5.0 (`sistem_penggajian`).
 - Paket terpasang (verifikasi `composer.lock`):
-  - `laravel/framework` `v13.44.1`
-  - `filament/filament` `v5.12.3` (`livewire/livewire` `v4.4.10`)
-  - `spatie/laravel-permission` `v8.5.2`
-  - `spatie/laravel-activitylog` `v5.1.6`
+  - `laravel/framework` `v13.50.0`
+  - `filament/filament` `v5.12.7` (`livewire/livewire` `v4.4.14`)
+  - `spatie/laravel-permission` `v8.6.7`
+  - `spatie/laravel-activitylog` `v5.1.9`
   - `barryvdh/laravel-dompdf` `v3.1.2`
-  - `laravel/boost` `v2.11.1` (dev)
+  - `laravel/boost` `v2.11.2` (dev)
 - Panel Filament `dashboard` (`/dashboard`) menggunakan login standar bawaan Filament, locale `id`, timezone `Asia/Jakarta`, tanpa registrasi publik.
 - Jalankan aplikasi lokal: `/opt/homebrew/opt/php@8.4/bin/php artisan serve --port=8099` lalu buka `http://127.0.0.1:8099/dashboard`.
 

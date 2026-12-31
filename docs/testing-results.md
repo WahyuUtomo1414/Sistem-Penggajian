@@ -154,3 +154,19 @@ Dua sesi login terpisah mengirim aksi pada waktu yang sama. Kolom selisih adalah
 - Rollback akibat kegagalan server di tengah proses tidak dapat dipicu lewat UI, sehingga belum terverifikasi.
 - Pengujian memakai Chromium bawaan alat uji. Safari, Firefox, ponsel fisik dan hosting belum dicoba.
 - Tidak ada uji beban dan tidak ada pengukuran efisiensi atau kepuasan pengguna.
+
+## 7. Uji Ulang Setelah Pembaruan Paket — 31 Desember 2026
+
+Paket diperbarui untuk menutup celah keamanan, termasuk celah kritis pada Livewire `4.4.10`. Lingkungan: PHP `8.4`, Laravel `13.50.0`, Filament `5.12.7`, Livewire `4.4.14`, MySQL `9.5.0`, salinan proyek terpisah dengan database `sistem_penggajian_rilis`.
+
+| Area | Hasil aktual | Status |
+| --- | --- | --- |
+| Instalasi dari awal, `APP_ENV=production` | Composer tanpa paket dev, build, migration dan tiga seeder berhasil; seeder demo menolak dijalankan | Lulus |
+| Instalasi dari awal, `APP_ENV=staging` | Akun dan data demo terbuat | Lulus |
+| Hak akses tiga peran dan tamu | URL terlarang dibalas 403; tamu diarahkan ke login; slip milik orang lain ditolak | Lulus |
+| Alur Finance | Edit slip, potongan tanpa alasan ditolak, sahkan, kembali ke draft, sahkan lagi, tandai dibayar | Lulus |
+| Total dan PDF | Total batch sama dengan jumlah rincian; PDF slip dan laporan terbuka | Lulus |
+| Absensi serentak | 3 ronde, masing-masing 3 karyawan pada bulan baru; 9 rekap tersimpan | Lulus |
+| Log aplikasi | Tidak ada error | Lulus |
+
+Batas: ini uji ulang alur utama, bukan pengulangan seluruh skenario bagian 6. MariaDB dan hosting belum diuji. `composer audit` masih melaporkan satu celah tingkat sedang pada `openspout/openspout` saat membaca berkas XLSX; aplikasi tidak memiliki fitur impor berkas.

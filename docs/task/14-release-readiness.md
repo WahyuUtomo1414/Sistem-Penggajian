@@ -1,6 +1,6 @@
 # Task 14 — Persiapan Rilis dan Serah Terima
 
-Status: [ ] README, user guide dan deployment guide tersedia; pengujian Task 13 selesai. Setup dari checkout bersih dan deployment produksi belum dilakukan. Dependensi: 13.
+Status: [ ] README, user guide dan deployment guide tersedia; pengujian Task 13 dan setup dari checkout bersih selesai. Deployment ke hosting dan uji MariaDB belum dilakukan. Dependensi: 13.
 
 ## Tujuan dan acuan
 
@@ -32,7 +32,7 @@ Dokumen deployment/user-guide dibuat pada tahap ini setelah cara menjalankan akt
 
 ## Kriteria selesai
 
-- [ ] Setup lokal sesuai kode aktual dapat diikuti dari awal.
+- [x] Setup lokal sesuai kode aktual dapat diikuti dari awal.
 - [ ] Panduan pengguna cukup untuk menjalankan satu periode demo tanpa penjelasan kode.
 - [ ] Backup/pemulihan dan pemeriksaan hosting terdokumentasi dengan batas yang jelas.
 - [ ] Tidak ada data rahasia di file yang dibagikan.
