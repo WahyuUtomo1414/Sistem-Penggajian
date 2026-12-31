@@ -30,11 +30,12 @@ class AdminMissingAttendanceTable extends TableWidget
 
         return $table
             ->heading("Karyawan Belum Direkap Absensinya ({$periodLabel})")
-            ->description('Daftar karyawan aktif yang belum memiliki rekap absensi pada bulan berjalan.')
+            ->description('Karyawan aktif yang bekerja pada bulan berjalan dan belum memiliki rekap absensi.')
             ->query(
                 MsEmployee::query()
                     ->with('position')
                     ->where('active', true)
+                    ->employedDuring($currentPeriod)
                     ->whereDoesntHave('attendances', function (Builder $query) use ($currentPeriod): void {
                         $query->whereDate('period', $currentPeriod->toDateString());
                     })

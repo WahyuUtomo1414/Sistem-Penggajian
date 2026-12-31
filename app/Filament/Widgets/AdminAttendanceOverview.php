@@ -4,9 +4,9 @@ namespace App\Filament\Widgets;
 
 use App\Models\MsEmployee;
 use App\Models\MsPosition;
-use App\Models\TransAttendance;
 use Filament\Widgets\StatsOverviewWidget;
 use Filament\Widgets\StatsOverviewWidget\Stat;
+use Illuminate\Database\Eloquent\Builder;
 
 class AdminAttendanceOverview extends StatsOverviewWidget
 {
@@ -26,9 +26,14 @@ class AdminAttendanceOverview extends StatsOverviewWidget
 
         $activeEmployees = MsEmployee::query()->where('active', true)->count();
         $activePositions = MsPosition::query()->where('active', true)->count();
-        $attendanceCount = TransAttendance::query()
-            ->whereDate('period', $currentPeriod->toDateString())
+        $expectedEmployees = MsEmployee::query()
+            ->where('active', true)
+            ->employedDuring($currentPeriod);
+        $expectedCount = (clone $expectedEmployees)->count();
+        $recordedCount = (clone $expectedEmployees)
+            ->whereHas('attendances', fn (Builder $query) => $query->whereDate('period', $currentPeriod->toDateString()))
             ->count();
+        $isComplete = $expectedCount > 0 && $recordedCount === $expectedCount;
 
         return [
             Stat::make('Karyawan Aktif', "{$activeEmployees} orang")
@@ -37,11 +42,11 @@ class AdminAttendanceOverview extends StatsOverviewWidget
             Stat::make('Jabatan Aktif', "{$activePositions} jabatan")
                 ->description('Master jabatan tersedia')
                 ->color('info'),
-            Stat::make("Rekap Absensi ({$periodLabel})", "{$attendanceCount} / {$activeEmployees}")
-                ->description($attendanceCount >= $activeEmployees && $activeEmployees > 0
+            Stat::make("Rekap Absensi ({$periodLabel})", "{$recordedCount} / {$expectedCount}")
+                ->description($isComplete
                     ? 'Seluruh rekap bulan berjalan lengkap'
                     : 'Masih ada karyawan yang belum direkap')
-                ->color($attendanceCount >= $activeEmployees && $activeEmployees > 0 ? 'success' : 'warning'),
+                ->color($isComplete ? 'success' : 'warning'),
         ];
     }
 }
