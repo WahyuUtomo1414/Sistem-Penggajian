@@ -6,9 +6,9 @@ Status: telah diimplementasikan. Fitur inti Resource ada di [filament-resource.m
 
 | Role | Isi |
 | --- | --- |
-| Admin | `AdminAttendanceOverview`: jumlah karyawan aktif, jabatan aktif, dan rekap absensi bulan berjalan. `AdminMissingAttendanceTable`: karyawan aktif yang bekerja pada bulan berjalan dan belum direkap |
+| Admin | `AdminAttendanceOverview`: jumlah karyawan aktif, jabatan aktif, dan rekap absensi bulan berjalan. `AdminAbsenceTrendChart`: grafik hari izin, sakit, dan alpa 6 bulan terakhir. `AdminEmployeesByPositionChart`: grafik karyawan aktif per jabatan. `AdminMissingAttendanceTable`: karyawan aktif yang bekerja pada bulan berjalan dan belum direkap |
 | Finance | `FinancePayrollOverview`: status batch, jumlah karyawan digaji, dan total gaji bersih. `FinancePayrollTrendChart`: grafik batang gaji kotor dan bersih 6 periode terakhir. `FinancePayrollHistoryTable`: 5 batch terbaru |
-| Karyawan | `EmployeePayslipOverview`: slip paid terbaru milik sendiri. `EmployeeRecentPayslipsTable`: 5 slip paid terbaru beserta tombol unduh PDF |
+| Karyawan | `EmployeePayslipOverview`: slip paid terbaru milik sendiri. `EmployeeSalaryTrendChart`: grafik gaji bersih 6 slip paid terakhir milik sendiri. `EmployeeRecentPayslipsTable`: 5 slip paid terbaru beserta tombol unduh PDF |
 
 Setiap role juga dapat membuka halaman profil bawaan Filament untuk akunnya sendiri. Grafik Finance memuat semua status batch, sehingga angkanya bukan pengeluaran aktual. Grafik, tabel dasbor, dan halaman profil ditambahkan pada commit `354452a`, lalu diuji pada 24 Desember 2026.
 

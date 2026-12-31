@@ -3,7 +3,7 @@
 Panduan singkat ini menjelaskan alur operasional utama untuk ketiga peran pengguna pada panel `/dashboard`.
 
 ## 1. Peran Admin (`admin`)
-1. **Dasbor (`/dashboard`)**: lihat jumlah karyawan dan jabatan aktif, kelengkapan rekap bulan berjalan, serta daftar karyawan yang belum direkap.
+1. **Dasbor (`/dashboard`)**: lihat jumlah karyawan dan jabatan aktif, kelengkapan rekap bulan berjalan, grafik ketidakhadiran dan karyawan per jabatan, serta daftar karyawan yang belum direkap.
 2. **Master Jabatan (`/dashboard/positions`)**: tambahkan/ubah nama jabatan, gaji pokok, tunjangan jabatan, dan tarif potongan alpa per hari (Rupiah bulat nonnegatif). Jika jabatan sudah dipakai karyawan, gunakan tombol nonaktif (`Aktif = false`) alih-alih menghapus.
 3. **Master Karyawan (`/dashboard/employees`)**: lengkapi nama, jabatan aktif, tanggal masuk, tanggal keluar (opsional), kontak, dan rekening bank. Kode karyawan (`EMP0001`, dst.) dibuat otomatis saat disimpan.
 4. **Pengguna (`/dashboard/users`)**: buat akun login, tetapkan satu peran (`Admin`, `Finance`, atau `Karyawan`), dan kaitkan `Karyawan Terkait` (wajib untuk peran `Karyawan`, 1 karyawan maksimal 1 akun). Akun tidak dihapus melainkan dinonaktifkan; sistem menolak menonaktifkan/mengubah peran Admin aktif terakhir.
@@ -23,7 +23,7 @@ Panduan singkat ini menjelaskan alur operasional utama untuk ketiga peran penggu
 8. **Laporan & Cetak PDF (`/dashboard/payroll-report`)**: pilih periode dan status (`Dibayar`, `Disahkan`, `Draft`, atau `Semua Status`), lalu klik **Cetak Rekap PDF**.
 
 ## 3. Peran Karyawan (`employee`)
-1. Masuk ke `/dashboard` — widget **Dasbor** menampilkan slip gaji terbaru dan daftar 5 slip terakhir yang sudah berstatus **Dibayar**, lengkap dengan tombol unduh PDF.
+1. Masuk ke `/dashboard` — widget **Dasbor** menampilkan slip gaji terbaru, grafik gaji bersih, dan daftar 5 slip terakhir yang sudah berstatus **Dibayar**, lengkap dengan tombol unduh PDF.
 2. Buka menu **Slip Gaji Saya (`/dashboard/my-payslips`)** untuk melihat daftar slip pribadi yang sudah dibayar, membuka modal **Detail**, atau mengunduh **PDF Slip Gaji** privat.
 3. Slip berstatus **Draft**/**Disahkan** dan slip milik karyawan lain tidak dapat dilihat maupun diunduh.
 
